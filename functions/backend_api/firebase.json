@@ -1,0 +1,22 @@
+{
+  "functions": {
+    "source": ".",
+    "runtime": "python311",
+    "timeout": "540s",
+    "memory": "2GB",
+    "ignore": [
+      "node_modules",
+      ".git",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "__pycache__",
+      "*.pyc",
+      ".pytest_cache",
+      "venv",
+      "env",
+      "test_*.py",
+      "coverage_report.json",
+      "test_audit_results.json"
+    ]
+  }
+}
