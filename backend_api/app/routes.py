@@ -1,9 +1,8 @@
 from flask import Blueprint, request, jsonify
 from .storage import save_uploaded_file
 from .services.assessment import assess_requirement
-from .services.pdf_parser import parse_pdf, pdf_to_text
+from .services.pdf_parser import parse_pdf_sections
 import os
-import uuid
 from datetime import datetime
 
 bp = Blueprint("routes", __name__)
@@ -11,8 +10,10 @@ bp = Blueprint("routes", __name__)
 ALLOWED_EXTENSIONS = {"pdf"}
 
 def allowed_file(filename):
+    """Check if the uploaded file has an allowed extension (PDF)."""
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
 
+# 1. Upload MOE endpoint
 @bp.route("/moe/upload", methods=["POST"])
 def upload_moe():
     file = request.files.get("file")
@@ -26,7 +27,10 @@ def upload_moe():
         return jsonify({"error": "Invalid file type, only PDF allowed"}), 400
 
     try:
+        # Save the uploaded file
         file_path = save_uploaded_file(file)
+
+        # Parse PDF to extract sections and page-level text/word positions
         sections, pages_info = parse_pdf_sections(file_path)
         if not sections:
             return jsonify({"error": "Failed to parse PDF: No text found"}), 400
@@ -40,10 +44,10 @@ def upload_moe():
         "uploadedAt": datetime.utcnow().isoformat() + "Z",
         "sectionCount": len(sections),
         "sections": sections,
-        "pages_info": pages_info  # ページごとのテキストと単語位置情報
+        "pages_info": pages_info  # Page-level text and word position info
     })
 
-# 2. Audit API
+# 2. Audit API endpoint
 @bp.route("/audits", methods=["POST"])
 def start_audit():
     data = request.json
@@ -56,11 +60,12 @@ def start_audit():
         return jsonify({"error": f"MOE file not found for id {moe_id}"}), 404
 
     try:
+        # Parse PDF to extract sections and page-level text/word positions
         sections, pages_info = parse_pdf_sections(file_path)
     except Exception as e:
         return jsonify({"error": f"Failed to parse PDF: {str(e)}"}), 500
 
-    # Dummy Data: 選択された要件に対してAIアセスメントを実行
+    # Run AI assessment for the selected requirements
     findings = []
     for req_id in selected_requirement_ids:
         result = assess_requirement(req_id, sections)
