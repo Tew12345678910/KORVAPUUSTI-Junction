@@ -44,8 +44,8 @@ export function NavUser() {
           >
             <Skeleton className="h-8 w-8 rounded-full" />
             <div className="flex-1 space-y-2">
-              <Skeleton className="h-3 w-24 bg-white/10" />
-              <Skeleton className="h-3 w-32 bg-white/10" />
+              <Skeleton className="h-3 w-24 bg-black/10" />
+              <Skeleton className="h-3 w-32 bg-black/10" />
             </div>
             <Skeleton className="h-5 w-5 bg-white/10" />
           </SidebarMenuButton>
@@ -70,16 +70,16 @@ export function NavUser() {
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size="lg"
-              className="data-[state=open]:bg-white/10 text-white hover:bg-white/5"
+              className="data-[state=open]:bg-black/10 text-black hover:bg-black/5"
             >
               <Avvvatar value={userData.email} size={32} style="shape" />
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{userData.name}</span>
-                <span className="text-white/60 truncate text-xs">
+                <span className="text-black/60 truncate text-xs">
                   {userData.email}
                 </span>
               </div>
-              <MoreVertical className="ml-auto size-4 text-white/60" />
+              <MoreVertical className="ml-auto size-4 text-black/60" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent

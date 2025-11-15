@@ -81,6 +81,47 @@ def start_audit():
         "pages_info": pages_info  # Page-level text with positions for highlights
     })
 
+# 3. Upload Regulation endpoint
+@bp.route("/regulation/upload", methods=["POST"])
+def upload_regulation():
+    file = request.files.get("file")
+    version_label = request.form.get("versionLabel", "v1.0")
+
+    if not file:
+        return jsonify({"error": "Missing file"}), 400
+
+    if not allowed_file(file.filename):
+        return jsonify({"error": "Invalid file type, only PDF allowed"}), 400
+
+    try:
+        # Save uploaded PDF
+        file_path = save_uploaded_file(file, folder="regulations")
+
+        # Extract pages text
+        from .services.pdf_parser import parse_pdf_sections
+        sections, pages_info = parse_pdf_sections(file_path)
+        if not sections:
+            return jsonify({"error": "Failed to parse PDF: No text found"}), 400
+
+        # Mock AI processing: convert sections into requirements
+        from .services.assessment import extract_requirements_from_sections
+        requirements = extract_requirements_from_sections(sections)
+
+    except Exception as e:
+        return jsonify({"error": f"Failed to process PDF: {str(e)}"}), 500
+
+    regulation_id = "reg_001"  # 仮ID。DB連携ならここで生成
+
+    return jsonify({
+        "regulationId": regulation_id,
+        "versionLabel": version_label,
+        "uploadedAt": datetime.utcnow().isoformat() + "Z",
+        "requirementCount": len(requirements),
+        "requirements": requirements,
+        "pages_info": pages_info
+    })
+
+# TEST
 @bp.route("/ping")
 def ping():
     return "pong"

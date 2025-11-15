@@ -17,6 +17,10 @@ export default function SetupPage() {
     "idle" | "running" | "success" | "error"
   >("idle");
   const [message, setMessage] = useState("");
+  const [auditStatus, setAuditStatus] = useState<
+    "idle" | "running" | "success" | "error"
+  >("idle");
+  const [auditMessage, setAuditMessage] = useState("");
 
   const runSchema = async () => {
     setStatus("running");
@@ -42,6 +46,32 @@ export default function SetupPage() {
     }
   };
 
+  const seedAudits = async () => {
+    setAuditStatus("running");
+    setAuditMessage("Seeding audit data...");
+
+    try {
+      const response = await fetch("/api/seed-audits", {
+        method: "POST",
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setAuditStatus("success");
+        setAuditMessage(
+          `Successfully seeded ${data.audits} audits and ${data.clauses} audit clauses!`
+        );
+      } else {
+        setAuditStatus("error");
+        setAuditMessage(data.error || "Failed to seed audit data");
+      }
+    } catch (error) {
+      setAuditStatus("error");
+      setAuditMessage("Network error: " + (error as Error).message);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-8">
       <Card className="w-full max-w-2xl">
@@ -58,49 +88,102 @@ export default function SetupPage() {
             <ul className="list-disc list-inside space-y-1 text-sm">
               <li>profiles table (user information)</li>
               <li>audits table (audit records)</li>
+              <li>audit_clauses table (clause evaluations)</li>
+              <li>audit_clause_findings table (detailed findings)</li>
+              <li>clauses table (regulation clauses)</li>
+              <li>organizations table (organization records)</li>
               <li>Row Level Security policies</li>
               <li>Auto-update triggers</li>
             </ul>
           </div>
 
-          {status === "idle" && (
-            <Button onClick={runSchema} className="w-full" size="lg">
-              Setup Database Now
-            </Button>
-          )}
+          <div className="space-y-3">
+            <div>
+              <h3 className="font-semibold mb-2">
+                Step 1: Setup Database Schema
+              </h3>
+              {status === "idle" && (
+                <Button onClick={runSchema} className="w-full" size="lg">
+                  Setup Database Now
+                </Button>
+              )}
 
-          {status === "running" && (
-            <Button disabled className="w-full" size="lg">
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Setting up database...
-            </Button>
-          )}
+              {status === "running" && (
+                <Button disabled className="w-full" size="lg">
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Setting up database...
+                </Button>
+              )}
 
-          {status === "success" && (
-            <Alert className="bg-green-50 border-green-200">
-              <CheckCircle2 className="h-4 w-4 text-green-600" />
-              <AlertDescription className="text-green-800">
-                {message}
-              </AlertDescription>
-            </Alert>
-          )}
+              {status === "success" && (
+                <Alert className="bg-green-50 border-green-200">
+                  <CheckCircle2 className="h-4 w-4 text-green-600" />
+                  <AlertDescription className="text-green-800">
+                    {message}
+                  </AlertDescription>
+                </Alert>
+              )}
 
-          {status === "error" && (
-            <Alert className="bg-red-50 border-red-200">
-              <XCircle className="h-4 w-4 text-red-600" />
-              <AlertDescription className="text-red-800">
-                {message}
-              </AlertDescription>
-            </Alert>
-          )}
+              {status === "error" && (
+                <Alert className="bg-red-50 border-red-200">
+                  <XCircle className="h-4 w-4 text-red-600" />
+                  <AlertDescription className="text-red-800">
+                    {message}
+                  </AlertDescription>
+                </Alert>
+              )}
+            </div>
 
-          {status === "success" && (
-            <div className="space-y-2">
-              <Button variant="outline" asChild className="w-full">
-                <a href="/">Go to Login Page</a>
+            <div>
+              <h3 className="font-semibold mb-2">
+                Step 2: Seed Mock Audit Data
+              </h3>
+              {auditStatus === "idle" && (
+                <Button
+                  onClick={seedAudits}
+                  className="w-full"
+                  size="lg"
+                  variant="outline"
+                  disabled={status !== "success"}
+                >
+                  Seed Audit Data
+                </Button>
+              )}
+
+              {auditStatus === "running" && (
+                <Button disabled className="w-full" size="lg" variant="outline">
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Seeding data...
+                </Button>
+              )}
+
+              {auditStatus === "success" && (
+                <Alert className="bg-green-50 border-green-200">
+                  <CheckCircle2 className="h-4 w-4 text-green-600" />
+                  <AlertDescription className="text-green-800">
+                    {auditMessage}
+                  </AlertDescription>
+                </Alert>
+              )}
+
+              {auditStatus === "error" && (
+                <Alert className="bg-red-50 border-red-200">
+                  <XCircle className="h-4 w-4 text-red-600" />
+                  <AlertDescription className="text-red-800">
+                    {auditMessage}
+                  </AlertDescription>
+                </Alert>
+              )}
+            </div>
+          </div>
+
+          {status === "success" && auditStatus === "success" && (
+            <div className="space-y-2 pt-4">
+              <Button asChild className="w-full">
+                <a href="/audits">Go to Audits</a>
               </Button>
               <p className="text-sm text-center text-muted-foreground">
-                Your database is ready! You can now create an account.
+                Your database is ready with mock data!
               </p>
             </div>
           )}

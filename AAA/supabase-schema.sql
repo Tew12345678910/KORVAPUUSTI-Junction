@@ -76,3 +76,38 @@ CREATE TRIGGER set_updated_at
   BEFORE UPDATE ON audits
   FOR EACH ROW
   EXECUTE FUNCTION handle_updated_at();
+
+-- Create clauses table
+CREATE TABLE clauses (
+  id TEXT PRIMARY KEY,
+  type TEXT NOT NULL CHECK (type IN ('IR', 'AMC', 'GM')),
+  status TEXT NOT NULL CHECK (status IN ('Compliant', 'Partial', 'Missing', 'Inconclusive')) DEFAULT 'Inconclusive',
+  confidence TEXT,
+  linked_sections TEXT,
+  findings INTEGER DEFAULT 0,
+  regulation_text TEXT,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL
+);
+
+-- Enable Row Level Security for clauses
+ALTER TABLE clauses ENABLE ROW LEVEL SECURITY;
+
+-- Create policy for clauses (allow all users to read)
+CREATE POLICY "Anyone can view clauses"
+  ON clauses FOR SELECT
+  USING (true);
+
+CREATE POLICY "Authenticated users can insert clauses"
+  ON clauses FOR INSERT
+  WITH CHECK (auth.uid() IS NOT NULL);
+
+CREATE POLICY "Authenticated users can update clauses"
+  ON clauses FOR UPDATE
+  USING (auth.uid() IS NOT NULL);
+
+-- Create trigger for updated_at on clauses
+CREATE TRIGGER set_updated_at
+  BEFORE UPDATE ON clauses
+  FOR EACH ROW
+  EXECUTE FUNCTION handle_updated_at();

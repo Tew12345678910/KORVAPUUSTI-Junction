@@ -1,18 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { AuditorDashboard } from "@/components/AuditorDashboard";
-import { NewAuditWizard } from "@/components/NewAuditWizard";
-import { AuditDetail } from "@/components/AuditDetail";
+import { AuditorDashboard } from "./components/AuditorDashboard";
+import { NewAuditWizard } from "./NewAuditWizard";
 import { useAuth } from "@/lib/auth/auth-provider";
-import { redirect } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 
 export default function AuditsPage() {
   const { user, loading } = useAuth();
-  const [view, setView] = useState<"dashboard" | "audit-detail">("dashboard");
-  const [selectedAuditId, setSelectedAuditId] = useState<string | null>(null);
+  const router = useRouter();
   const [isNewAuditModalOpen, setIsNewAuditModalOpen] = useState(false);
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
 
   if (loading) {
     return (
@@ -31,29 +30,23 @@ export default function AuditsPage() {
   };
 
   const handleOpenAudit = (auditId: string) => {
-    setSelectedAuditId(auditId);
-    setView("audit-detail");
+    router.push(`/audits/${auditId}`);
   };
 
   const handleAuditCreated = (auditId: string) => {
     setIsNewAuditModalOpen(false);
-    setSelectedAuditId(auditId);
-    setView("audit-detail");
+    // Trigger a refresh of the dashboard to show the new audit
+    setRefreshTrigger((prev) => prev + 1);
   };
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden">
       <div className="flex-1 overflow-y-auto min-h-screen bg-[#F8FAFC]">
-        {view === "dashboard" && (
-          <AuditorDashboard
-            onNewAudit={handleNewAudit}
-            onOpenAudit={handleOpenAudit}
-          />
-        )}
-
-        {view === "audit-detail" && selectedAuditId && (
-          <AuditDetail auditId={selectedAuditId} />
-        )}
+        <AuditorDashboard
+          onNewAudit={handleNewAudit}
+          onOpenAudit={handleOpenAudit}
+          key={refreshTrigger}
+        />
       </div>
 
       {/* New Audit Modal */}
