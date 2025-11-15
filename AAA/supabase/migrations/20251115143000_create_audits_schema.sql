@@ -106,35 +106,9 @@ CREATE TABLE audit_clauses (
   metadata JSONB
 );
 
--- Create audit_clause_findings table for specific findings
-CREATE TABLE audit_clause_findings (
-  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
-  updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
-  
-  audit_clause_id UUID REFERENCES audit_clauses(id) ON DELETE CASCADE NOT NULL,
-  
-  title TEXT NOT NULL,
-  description TEXT NOT NULL,
-  severity TEXT NOT NULL CHECK (severity IN ('High', 'Medium', 'Low', 'Info')),
-  
-  -- Location in document
-  page_number INTEGER,
-  section_reference TEXT,
-  
-  -- Resolution
-  status TEXT NOT NULL CHECK (status IN ('open', 'acknowledged', 'resolved', 'deferred')) DEFAULT 'open',
-  resolution_notes TEXT,
-  resolved_at TIMESTAMP WITH TIME ZONE,
-  resolved_by UUID REFERENCES auth.users ON DELETE SET NULL,
-  
-  metadata JSONB
-);
-
 -- Enable Row Level Security
 ALTER TABLE audits ENABLE ROW LEVEL SECURITY;
 ALTER TABLE audit_clauses ENABLE ROW LEVEL SECURITY;
-ALTER TABLE audit_clause_findings ENABLE ROW LEVEL SECURITY;
 
 -- Create policies for audits
 DROP POLICY IF EXISTS "Users can view their own audits" ON audits;
@@ -199,55 +173,6 @@ CREATE POLICY "Users can delete audit clauses for their audits"
       SELECT 1 FROM audits
       WHERE audits.id = audit_clauses.audit_id
       AND audits.user_id = auth.uid()
-    )
-  );
-
--- Create policies for audit_clause_findings
-DROP POLICY IF EXISTS "Users can view findings for their audits" ON audit_clause_findings;
-CREATE POLICY "Users can view findings for their audits"
-  ON audit_clause_findings FOR SELECT
-  USING (
-    EXISTS (
-      SELECT 1 FROM audit_clauses ac
-      JOIN audits a ON a.id = ac.audit_id
-      WHERE ac.id = audit_clause_findings.audit_clause_id
-      AND a.user_id = auth.uid()
-    )
-  );
-
-DROP POLICY IF EXISTS "Users can insert findings for their audits" ON audit_clause_findings;
-CREATE POLICY "Users can insert findings for their audits"
-  ON audit_clause_findings FOR INSERT
-  WITH CHECK (
-    EXISTS (
-      SELECT 1 FROM audit_clauses ac
-      JOIN audits a ON a.id = ac.audit_id
-      WHERE ac.id = audit_clause_findings.audit_clause_id
-      AND a.user_id = auth.uid()
-    )
-  );
-
-DROP POLICY IF EXISTS "Users can update findings for their audits" ON audit_clause_findings;
-CREATE POLICY "Users can update findings for their audits"
-  ON audit_clause_findings FOR UPDATE
-  USING (
-    EXISTS (
-      SELECT 1 FROM audit_clauses ac
-      JOIN audits a ON a.id = ac.audit_id
-      WHERE ac.id = audit_clause_findings.audit_clause_id
-      AND a.user_id = auth.uid()
-    )
-  );
-
-DROP POLICY IF EXISTS "Users can delete findings for their audits" ON audit_clause_findings;
-CREATE POLICY "Users can delete findings for their audits"
-  ON audit_clause_findings FOR DELETE
-  USING (
-    EXISTS (
-      SELECT 1 FROM audit_clauses ac
-      JOIN audits a ON a.id = ac.audit_id
-      WHERE ac.id = audit_clause_findings.audit_clause_id
-      AND a.user_id = auth.uid()
     )
   );
 

@@ -1,0 +1,58 @@
+[
+  {
+    "clause_id": "COMP-001",
+    "text": "Mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen."
+  },
+  {
+    "clause_id": "COMP-002",
+    "text": "Laatupäällikön sijaisena toimii vastuullinen johtaja."
+  },
+  {
+    "clause_id": "COMP-003",
+    "text": "Huoltoasiakirjat säilytetään vähintään kolme vuotta siitä päiväyksestä, kun ilma-alus on lentokelpoiseksi kuitattuna lähtenyt."
+  },
+  {
+    "clause_id": "COMP-004",
+    "text": "Huoltotodisteen antajalla tulee olla vähintään 21 vuoden ikä."
+  },
+  {
+    "clause_id": "CONTR-001",
+    "text": "Mittalaitteen kalibrointijakso on kuusi kuukautta."
+  },
+  {
+    "clause_id": "CONTR-002",
+    "text": "Sijaisuuden kesto voi olla enintään kahdeksan viikkoa kerrallaan."
+  },
+  {
+    "clause_id": "CONTR-003",
+    "text": "Huoltoasiakirjat on säilytettävä vähintään viisi vuotta."
+  },
+  {
+    "clause_id": "CONTR-004",
+    "text": "Huoltotodisteen antajan vähimmäisikä on 23 vuotta."
+  },
+  {
+    "clause_id": "CONTR-005",
+    "text": "Toistuvaiskoulutusta on järjestettävä vähintään 12 tuntia vuosittain jokaisella koulutusalueella."
+  },
+  {
+    "clause_id": "GAP-001",
+    "text": "Huoltohenkilöstön on suoritettava vuotuinen fyysinen terveystarkastus."
+  },
+  {
+    "clause_id": "GAP-002",
+    "text": "Kaikki turvallisuusraportit on toimitettava ilmailuviranomaiselle 48 tunnin kuluessa."
+  },
+  {
+    "clause_id": "GAP-003",
+    "text": "Huoltotoiminnassa käytettävät kemikaalit on rekisteröitävä ympäristöviranomaiselle."
+  },
+  {
+    "clause_id": "GAP-004",
+    "text": "Huoltohenkilöstön on käytettävä biometrista tunnistautumista kaikissa huoltotiloissa."
+  },
+  {
+    "clause_id": "GAP-005",
+    "text": "Vanhentunut huoltokirjallisuus on hävitettävä polttamalla."
+  }
+]

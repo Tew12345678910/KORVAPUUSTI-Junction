@@ -1,3 +1,16 @@
 .venv
 __pycache__/
 *.pyc
+node_modules/
+output_texts/
+.env
+.env.local
+.env.*.local
+.vscode/
+.idea/
+.DS_Store
+*.log
+uploads/
+*.sqlite3
+*.db
+*.pem

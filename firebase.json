@@ -1,0 +1,21 @@
+{
+  "functions": [{
+    "source": "functions",
+    "runtime": "python311",
+    "codebase": "default",
+    "ignore": [
+      "node_modules",
+      ".git",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "__pycache__",
+      "*.pyc",
+      ".pytest_cache",
+      "venv",
+      "env",
+      "test_*.py",
+      "coverage_report.json",
+      "test_audit_results.json"
+    ]
+  }]
+}

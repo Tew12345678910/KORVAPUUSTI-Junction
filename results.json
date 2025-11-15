@@ -1,0 +1,1346 @@
+[
+  {
+    "reg_id": "R-001",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Site safety: Personnel operating in the hangar must wear high-visibility clothing and safety boots at all times.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 1,
+        "snippet": "Site safety: Personnel operating in the hangar must wear high-visibility clothing and safety boots at all times.",
+        "match_score": 0.524954075299116
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 7,
+        "snippet": "Personnel: All maintenance staff hold current qualifications recorded in HR and training database.",
+        "match_score": 0.18993308020061636
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.1400199505698695
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 17,
+        "snippet": "Lifting: All lifting gear has inspection dates and certifications available for review.",
+        "match_score": 0.06372588852524531
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 18,
+        "snippet": "Confined space: Confined space entry requires permits, gas checks, and trained standby personnel.",
+        "match_score": 0.05671350185952679
+      }
+    ],
+    "confidence": 0.524954075299116,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-002",
+    "label": "not_allowed",
+    "source_book": "book1.json",
+    "source_line": "Records: Maintenance records are archived and retained for a period of thirty-six months in accordance with company policy.",
+    "fix_suggestion": "No matching evidence found: add or reference a procedure or supporting text in the MOE to satisfy the clause.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 2,
+        "snippet": "Records: Maintenance records are archived and retained for a period of thirty-six months in accordance with company policy.",
+        "match_score": 0.24183739134614368
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 11,
+        "snippet": "Electrical: Routine electrical testing is performed quarterly and records stored in the maintenance system.",
+        "match_score": 0.14117533090581155
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 1,
+        "snippet": "Site safety: Personnel operating in the hangar must wear high-visibility clothing and safety boots at all times.",
+        "match_score": 0.10101777959489625
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 23,
+        "snippet": "Quality: Quality control checks are conducted and logged for each maintenance activity performed.",
+        "match_score": 0.09545454852712251
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 29,
+        "snippet": "Health: Health surveillance is arranged for staff exposed to chemicals and records maintained.",
+        "match_score": 0.09191564471044694
+      }
+    ],
+    "confidence": 0.24183739134614368,
+    "gaps": [
+      {
+        "type": "keyword_missing",
+        "text": "least"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "organisation"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "retain"
+      }
+    ]
+  },
+  {
+    "reg_id": "R-003",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Storage: Hazardous materials are kept in labeled containers inside a locked cabinet; only authorised staff may access them.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 3,
+        "snippet": "Storage: Hazardous materials are kept in labeled containers inside a locked cabinet; only authorised staff may access them.",
+        "match_score": 0.3291371071052497
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 19,
+        "snippet": "Flammable: Flammable substances are stored in cabinets with ventilation and signage.",
+        "match_score": 0.15112942823757383
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 9,
+        "snippet": "Emergency: Emergency exits and routes are kept clear and labeled with routine inspections recorded weekly.",
+        "match_score": 0.13018202350342578
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 12,
+        "snippet": "Waste management: Waste is segregated and disposed in line with environmental procedures with manifests kept.",
+        "match_score": 0.12101876087583033
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 21,
+        "snippet": "Storage: Items are labeled and stored in designated locations to prevent misplacement.",
+        "match_score": 0.10691039877472562
+      }
+    ],
+    "confidence": 0.3291371071052497,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-004",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Tooling: Tools are checked against the tool register before use. Any defects are recorded and reported.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 4,
+        "snippet": "Tooling: Tools are checked against the tool register before use. Any defects are recorded and reported.",
+        "match_score": 0.4535537194149371
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 1,
+        "snippet": "Site safety: Personnel operating in the hangar must wear high-visibility clothing and safety boots at all times.",
+        "match_score": 0.12820463343122512
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 7,
+        "snippet": "Personnel: All maintenance staff hold current qualifications recorded in HR and training database.",
+        "match_score": 0.11575377861779011
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 15,
+        "snippet": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+        "match_score": 0.10423576019232386
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 28,
+        "snippet": "Security: Security incidents are logged and reported to the security manager for action.",
+        "match_score": 0.09794892684831125
+      }
+    ],
+    "confidence": 0.4535537194149371,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-005",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Disposal: Expired materials are removed from storage and clearly marked as disposed following disposal procedure.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 5,
+        "snippet": "Disposal: Expired materials are removed from storage and clearly marked as disposed following disposal procedure.",
+        "match_score": 0.5973693000062494
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.13854015220012955
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 15,
+        "snippet": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+        "match_score": 0.12012651832546595
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 12,
+        "snippet": "Waste management: Waste is segregated and disposed in line with environmental procedures with manifests kept.",
+        "match_score": 0.07170272133629599
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 1,
+        "snippet": "Site safety: Personnel operating in the hangar must wear high-visibility clothing and safety boots at all times.",
+        "match_score": 0.06205245605133112
+      }
+    ],
+    "confidence": 0.5973693000062494,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-006",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Calibration: Calibration schedules for measurement equipment are maintained, and certificates kept on file.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 6,
+        "snippet": "Calibration: Calibration schedules for measurement equipment are maintained, and certificates kept on file.",
+        "match_score": 0.5238551405306913
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 29,
+        "snippet": "Health: Health surveillance is arranged for staff exposed to chemicals and records maintained.",
+        "match_score": 0.19174547483012086
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 2,
+        "snippet": "Records: Maintenance records are archived and retained for a period of thirty-six months in accordance with company policy.",
+        "match_score": 0.1469835941672816
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 30,
+        "snippet": "Suppliers: Supplier qualifications and approval records are kept and reviewed annually.",
+        "match_score": 0.09479131971921222
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.08839994058423208
+      }
+    ],
+    "confidence": 0.5238551405306913,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-007",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Personnel: All maintenance staff hold current qualifications recorded in HR and training database.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 7,
+        "snippet": "Personnel: All maintenance staff hold current qualifications recorded in HR and training database.",
+        "match_score": 0.3259630320574977
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 20,
+        "snippet": "Training: Training records include course name, date, completion status, and trainer identification.",
+        "match_score": 0.2174228158227331
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 30,
+        "snippet": "Suppliers: Supplier qualifications and approval records are kept and reviewed annually.",
+        "match_score": 0.18969283550643673
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 2,
+        "snippet": "Records: Maintenance records are archived and retained for a period of thirty-six months in accordance with company policy.",
+        "match_score": 0.14916841177425788
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 11,
+        "snippet": "Electrical: Routine electrical testing is performed quarterly and records stored in the maintenance system.",
+        "match_score": 0.11694643785371317
+      }
+    ],
+    "confidence": 0.3259630320574977,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-008",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Briefings: Safety briefings are conducted prior to major maintenance activities and recorded.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 8,
+        "snippet": "Briefings: Safety briefings are conducted prior to major maintenance activities and recorded.",
+        "match_score": 0.33056246082646756
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 4,
+        "snippet": "Tooling: Tools are checked against the tool register before use. Any defects are recorded and reported.",
+        "match_score": 0.2086732416605119
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 1,
+        "snippet": "Site safety: Personnel operating in the hangar must wear high-visibility clothing and safety boots at all times.",
+        "match_score": 0.1386436897917897
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 14,
+        "snippet": "Contractors: Contractors are required to sign site rules, receive safety briefings, and are supervised.",
+        "match_score": 0.12399112003518517
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 23,
+        "snippet": "Quality: Quality control checks are conducted and logged for each maintenance activity performed.",
+        "match_score": 0.08892986241793956
+      }
+    ],
+    "confidence": 0.33056246082646756,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-009",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Emergency: Emergency exits and routes are kept clear and labeled with routine inspections recorded weekly.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 9,
+        "snippet": "Emergency: Emergency exits and routes are kept clear and labeled with routine inspections recorded weekly.",
+        "match_score": 0.4193139213905793
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 1,
+        "snippet": "Site safety: Personnel operating in the hangar must wear high-visibility clothing and safety boots at all times.",
+        "match_score": 0.20771193003842037
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 30,
+        "snippet": "Suppliers: Supplier qualifications and approval records are kept and reviewed annually.",
+        "match_score": 0.08863186196353551
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 7,
+        "snippet": "Personnel: All maintenance staff hold current qualifications recorded in HR and training database.",
+        "match_score": 0.0835247965094228
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.08265578910236858
+      }
+    ],
+    "confidence": 0.4193139213905793,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-010",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Access control: Restricted area access requires badge authentication and is logged at entry points.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 10,
+        "snippet": "Access control: Restricted area access requires badge authentication and is logged at entry points.",
+        "match_score": 0.3338566260903287
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 28,
+        "snippet": "Security: Security incidents are logged and reported to the security manager for action.",
+        "match_score": 0.11554294684519842
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.0917755718526923
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 23,
+        "snippet": "Quality: Quality control checks are conducted and logged for each maintenance activity performed.",
+        "match_score": 0.08502123632101853
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 15,
+        "snippet": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+        "match_score": 0.07965414315179149
+      }
+    ],
+    "confidence": 0.3338566260903287,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-011",
+    "label": "not_allowed",
+    "source_book": "book1.json",
+    "source_line": "Electrical: Routine electrical testing is performed quarterly and records stored in the maintenance system.",
+    "fix_suggestion": "No matching evidence found: add or reference a procedure or supporting text in the MOE to satisfy the clause.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 11,
+        "snippet": "Electrical: Routine electrical testing is performed quarterly and records stored in the maintenance system.",
+        "match_score": 0.2601439517478548
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 2,
+        "snippet": "Records: Maintenance records are archived and retained for a period of thirty-six months in accordance with company policy.",
+        "match_score": 0.18786898143658654
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 6,
+        "snippet": "Calibration: Calibration schedules for measurement equipment are maintained, and certificates kept on file.",
+        "match_score": 0.10271216132075132
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 30,
+        "snippet": "Suppliers: Supplier qualifications and approval records are kept and reviewed annually.",
+        "match_score": 0.09553400378537191
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.08909254859428878
+      }
+    ],
+    "confidence": 0.2601439517478548,
+    "gaps": [
+      {
+        "type": "keyword_missing",
+        "text": "equipment"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "periodically"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "retained"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "tested"
+      }
+    ]
+  },
+  {
+    "reg_id": "R-012",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Waste management: Waste is segregated and disposed in line with environmental procedures with manifests kept.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 12,
+        "snippet": "Waste management: Waste is segregated and disposed in line with environmental procedures with manifests kept.",
+        "match_score": 0.3882920029501167
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 5,
+        "snippet": "Disposal: Expired materials are removed from storage and clearly marked as disposed following disposal procedure.",
+        "match_score": 0.13455466951194056
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 2,
+        "snippet": "Records: Maintenance records are archived and retained for a period of thirty-six months in accordance with company policy.",
+        "match_score": 0.08188270525502028
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.07952977179388876
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 15,
+        "snippet": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+        "match_score": 0.06902572982566368
+      }
+    ],
+    "confidence": 0.3882920029501167,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-013",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Software: Safety-critical software versions are stored in version control and archived backups exist.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 13,
+        "snippet": "Software: Safety-critical software versions are stored in version control and archived backups exist.",
+        "match_score": 0.3688667683226702
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 1,
+        "snippet": "Site safety: Personnel operating in the hangar must wear high-visibility clothing and safety boots at all times.",
+        "match_score": 0.0950729389053758
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.0722275259679025
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 8,
+        "snippet": "Briefings: Safety briefings are conducted prior to major maintenance activities and recorded.",
+        "match_score": 0.06484354341220468
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 15,
+        "snippet": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+        "match_score": 0.06268794164727687
+      }
+    ],
+    "confidence": 0.3688667683226702,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-014",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.4030925521539863
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 14,
+        "snippet": "Contractors: Contractors are required to sign site rules, receive safety briefings, and are supervised.",
+        "match_score": 0.34091668111757056
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 1,
+        "snippet": "Site safety: Personnel operating in the hangar must wear high-visibility clothing and safety boots at all times.",
+        "match_score": 0.20077702011651288
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 6,
+        "snippet": "Calibration: Calibration schedules for measurement equipment are maintained, and certificates kept on file.",
+        "match_score": 0.13837929394030213
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 15,
+        "snippet": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+        "match_score": 0.11407323620693814
+      }
+    ],
+    "confidence": 0.4030925521539863,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-015",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 15,
+        "snippet": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+        "match_score": 0.44418023149905667
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 1,
+        "snippet": "Site safety: Personnel operating in the hangar must wear high-visibility clothing and safety boots at all times.",
+        "match_score": 0.1354382649853069
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.11735387357798635
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 4,
+        "snippet": "Tooling: Tools are checked against the tool register before use. Any defects are recorded and reported.",
+        "match_score": 0.07161960010299086
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 8,
+        "snippet": "Briefings: Safety briefings are conducted prior to major maintenance activities and recorded.",
+        "match_score": 0.05405321001533087
+      }
+    ],
+    "confidence": 0.44418023149905667,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-016",
+    "label": "not_allowed",
+    "source_book": "book1.json",
+    "source_line": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+    "fix_suggestion": "No matching evidence found: add or reference a procedure or supporting text in the MOE to satisfy the clause.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.14214579224166418
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 16,
+        "snippet": "PPE: PPE is issued to staff and supervised by line managers; non-compliance is recorded.",
+        "match_score": 0.13325935933835464
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 6,
+        "snippet": "Calibration: Calibration schedules for measurement equipment are maintained, and certificates kept on file.",
+        "match_score": 0.08712237636353848
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 15,
+        "snippet": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+        "match_score": 0.06558892281216208
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 30,
+        "snippet": "Suppliers: Supplier qualifications and approval records are kept and reviewed annually.",
+        "match_score": 0.024337545542913723
+      }
+    ],
+    "confidence": 0.14214579224166418,
+    "gaps": [
+      {
+        "type": "keyword_missing",
+        "text": "enforced"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "equipment"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "personal"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "protective"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "provided"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "usage"
+      }
+    ]
+  },
+  {
+    "reg_id": "R-017",
+    "label": "not_allowed",
+    "source_book": "book1.json",
+    "source_line": "Lifting: All lifting gear has inspection dates and certifications available for review.",
+    "fix_suggestion": "No matching evidence found: add or reference a procedure or supporting text in the MOE to satisfy the clause.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 17,
+        "snippet": "Lifting: All lifting gear has inspection dates and certifications available for review.",
+        "match_score": 0.29029431605980455
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 7,
+        "snippet": "Personnel: All maintenance staff hold current qualifications recorded in HR and training database.",
+        "match_score": 0.11750520549037563
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 2,
+        "snippet": "Records: Maintenance records are archived and retained for a period of thirty-six months in accordance with company policy.",
+        "match_score": 0.10407471366053499
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 6,
+        "snippet": "Calibration: Calibration schedules for measurement equipment are maintained, and certificates kept on file.",
+        "match_score": 0.10176397876288057
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 30,
+        "snippet": "Suppliers: Supplier qualifications and approval records are kept and reviewed annually.",
+        "match_score": 0.09465208605617555
+      }
+    ],
+    "confidence": 0.29029431605980455,
+    "gaps": [
+      {
+        "type": "keyword_missing",
+        "text": "certification"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "current"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "equipment"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "have"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "records"
+      }
+    ]
+  },
+  {
+    "reg_id": "R-018",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Confined space: Confined space entry requires permits, gas checks, and trained standby personnel.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 18,
+        "snippet": "Confined space: Confined space entry requires permits, gas checks, and trained standby personnel.",
+        "match_score": 0.5891279974084715
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 26,
+        "snippet": "Change control: Procedure changes are tracked via the change control board with approvals recorded.",
+        "match_score": 0.09196517295956372
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 1,
+        "snippet": "Site safety: Personnel operating in the hangar must wear high-visibility clothing and safety boots at all times.",
+        "match_score": 0.08103403586525246
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 15,
+        "snippet": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+        "match_score": 0.07876337721968946
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 10,
+        "snippet": "Access control: Restricted area access requires badge authentication and is logged at entry points.",
+        "match_score": 0.058912704154023506
+      }
+    ],
+    "confidence": 0.5891279974084715,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-019",
+    "label": "not_allowed",
+    "source_book": "book1.json",
+    "source_line": "Access control: Restricted area access requires badge authentication and is logged at entry points.",
+    "fix_suggestion": "No matching evidence found: add or reference a procedure or supporting text in the MOE to satisfy the clause.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 10,
+        "snippet": "Access control: Restricted area access requires badge authentication and is logged at entry points.",
+        "match_score": 0.26435653385897906
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 19,
+        "snippet": "Flammable: Flammable substances are stored in cabinets with ventilation and signage.",
+        "match_score": 0.2285192983033114
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.162141473299918
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 15,
+        "snippet": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+        "match_score": 0.14059094316241436
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 3,
+        "snippet": "Storage: Hazardous materials are kept in labeled containers inside a locked cabinet; only authorised staff may access them.",
+        "match_score": 0.13491975612383017
+      }
+    ],
+    "confidence": 0.26435653385897906,
+    "gaps": [
+      {
+        "type": "keyword_missing",
+        "text": "areas"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "flammable"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "storage"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "ventilated"
+      }
+    ]
+  },
+  {
+    "reg_id": "R-020",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Training: Training records include course name, date, completion status, and trainer identification.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 20,
+        "snippet": "Training: Training records include course name, date, completion status, and trainer identification.",
+        "match_score": 0.41558977399136465
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 2,
+        "snippet": "Records: Maintenance records are archived and retained for a period of thirty-six months in accordance with company policy.",
+        "match_score": 0.10504442641555854
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 17,
+        "snippet": "Lifting: All lifting gear has inspection dates and certifications available for review.",
+        "match_score": 0.10199756499932125
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 7,
+        "snippet": "Personnel: All maintenance staff hold current qualifications recorded in HR and training database.",
+        "match_score": 0.10187812461983063
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 30,
+        "snippet": "Suppliers: Supplier qualifications and approval records are kept and reviewed annually.",
+        "match_score": 0.09553400378537191
+      }
+    ],
+    "confidence": 0.41558977399136465,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-021",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Storage: Items are labeled and stored in designated locations to prevent misplacement.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 21,
+        "snippet": "Storage: Items are labeled and stored in designated locations to prevent misplacement.",
+        "match_score": 0.33939307462573254
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 19,
+        "snippet": "Flammable: Flammable substances are stored in cabinets with ventilation and signage.",
+        "match_score": 0.166904151355922
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 12,
+        "snippet": "Waste management: Waste is segregated and disposed in line with environmental procedures with manifests kept.",
+        "match_score": 0.1340512922372436
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 11,
+        "snippet": "Electrical: Routine electrical testing is performed quarterly and records stored in the maintenance system.",
+        "match_score": 0.10313932267823478
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 13,
+        "snippet": "Software: Safety-critical software versions are stored in version control and archived backups exist.",
+        "match_score": 0.10057329658263212
+      }
+    ],
+    "confidence": 0.33939307462573254,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-022",
+    "label": "not_allowed",
+    "source_book": "book1.json",
+    "source_line": "Spills: Spill kits are available and spill response steps are documented and rehearsed.",
+    "fix_suggestion": "No matching evidence found: add or reference a procedure or supporting text in the MOE to satisfy the clause.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 22,
+        "snippet": "Spills: Spill kits are available and spill response steps are documented and rehearsed.",
+        "match_score": 0.11308357184178905
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 12,
+        "snippet": "Waste management: Waste is segregated and disposed in line with environmental procedures with manifests kept.",
+        "match_score": 0.09388981352799046
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.08851086266323158
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 4,
+        "snippet": "Tooling: Tools are checked against the tool register before use. Any defects are recorded and reported.",
+        "match_score": 0.08538967423861349
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 5,
+        "snippet": "Disposal: Expired materials are removed from storage and clearly marked as disposed following disposal procedure.",
+        "match_score": 0.07969462930484798
+      }
+    ],
+    "confidence": 0.11308357184178905,
+    "gaps": [
+      {
+        "type": "keyword_missing",
+        "text": "contained"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "environmental"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "per"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "procedure"
+      },
+      {
+        "type": "keyword_missing",
+        "text": "reported"
+      }
+    ]
+  },
+  {
+    "reg_id": "R-023",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Quality: Quality control checks are conducted and logged for each maintenance activity performed.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 23,
+        "snippet": "Quality: Quality control checks are conducted and logged for each maintenance activity performed.",
+        "match_score": 0.4684083354462025
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 26,
+        "snippet": "Change control: Procedure changes are tracked via the change control board with approvals recorded.",
+        "match_score": 0.09281267225067608
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 22,
+        "snippet": "Spills: Spill kits are available and spill response steps are documented and rehearsed.",
+        "match_score": 0.08476414477134332
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.07231207673675068
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 18,
+        "snippet": "Confined space: Confined space entry requires permits, gas checks, and trained standby personnel.",
+        "match_score": 0.06333402104705232
+      }
+    ],
+    "confidence": 0.4684083354462025,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-024",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Backups: Data backups are performed weekly and restore tests are recorded monthly.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 24,
+        "snippet": "Backups: Data backups are performed weekly and restore tests are recorded monthly.",
+        "match_score": 0.5148690627644401
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 9,
+        "snippet": "Emergency: Emergency exits and routes are kept clear and labeled with routine inspections recorded weekly.",
+        "match_score": 0.08914799264375603
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.08119276593744168
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 13,
+        "snippet": "Software: Safety-critical software versions are stored in version control and archived backups exist.",
+        "match_score": 0.08025226442331015
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 10,
+        "snippet": "Access control: Restricted area access requires badge authentication and is logged at entry points.",
+        "match_score": 0.07857426009660066
+      }
+    ],
+    "confidence": 0.5148690627644401,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-025",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.5133709825206849
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 1,
+        "snippet": "Site safety: Personnel operating in the hangar must wear high-visibility clothing and safety boots at all times.",
+        "match_score": 0.1709978338237067
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 16,
+        "snippet": "PPE: PPE is issued to staff and supervised by line managers; non-compliance is recorded.",
+        "match_score": 0.1548112927712966
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 15,
+        "snippet": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+        "match_score": 0.1342128932285412
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 21,
+        "snippet": "Storage: Items are labeled and stored in designated locations to prevent misplacement.",
+        "match_score": 0.05743231417608667
+      }
+    ],
+    "confidence": 0.5133709825206849,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-026",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Change control: Procedure changes are tracked via the change control board with approvals recorded.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 26,
+        "snippet": "Change control: Procedure changes are tracked via the change control board with approvals recorded.",
+        "match_score": 0.4102159155845643
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 1,
+        "snippet": "Site safety: Personnel operating in the hangar must wear high-visibility clothing and safety boots at all times.",
+        "match_score": 0.1609602956150623
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 15,
+        "snippet": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+        "match_score": 0.09853881862288465
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 28,
+        "snippet": "Security: Security incidents are logged and reported to the security manager for action.",
+        "match_score": 0.0834373634084315
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 12,
+        "snippet": "Waste management: Waste is segregated and disposed in line with environmental procedures with manifests kept.",
+        "match_score": 0.08244037814293821
+      }
+    ],
+    "confidence": 0.4102159155845643,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-027",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Noise: Noise assessments are conducted and control measures applied where levels exceed thresholds.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 27,
+        "snippet": "Noise: Noise assessments are conducted and control measures applied where levels exceed thresholds.",
+        "match_score": 0.3707136303010708
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 15,
+        "snippet": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+        "match_score": 0.12878869415561414
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 26,
+        "snippet": "Change control: Procedure changes are tracked via the change control board with approvals recorded.",
+        "match_score": 0.08667669629289675
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.06753142390611784
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 21,
+        "snippet": "Storage: Items are labeled and stored in designated locations to prevent misplacement.",
+        "match_score": 0.050410230993919364
+      }
+    ],
+    "confidence": 0.3707136303010708,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-028",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Security: Security incidents are logged and reported to the security manager for action.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 28,
+        "snippet": "Security: Security incidents are logged and reported to the security manager for action.",
+        "match_score": 0.6496036165709561
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 15,
+        "snippet": "Incidents: Incident forms must be submitted within 24 hours and entered into the incident management system.",
+        "match_score": 0.15181369561046731
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 4,
+        "snippet": "Tooling: Tools are checked against the tool register before use. Any defects are recorded and reported.",
+        "match_score": 0.10398785196653182
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.06634408538626889
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 21,
+        "snippet": "Storage: Items are labeled and stored in designated locations to prevent misplacement.",
+        "match_score": 0.04952391754765216
+      }
+    ],
+    "confidence": 0.6496036165709561,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-029",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Health: Health surveillance is arranged for staff exposed to chemicals and records maintained.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 29,
+        "snippet": "Health: Health surveillance is arranged for staff exposed to chemicals and records maintained.",
+        "match_score": 0.4140825143624627
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 21,
+        "snippet": "Storage: Items are labeled and stored in designated locations to prevent misplacement.",
+        "match_score": 0.09750514683026901
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 8,
+        "snippet": "Briefings: Safety briefings are conducted prior to major maintenance activities and recorded.",
+        "match_score": 0.0912571364897962
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 19,
+        "snippet": "Flammable: Flammable substances are stored in cabinets with ventilation and signage.",
+        "match_score": 0.08497496617396501
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 14,
+        "snippet": "Contractors: Contractors are required to sign site rules, receive safety briefings, and are supervised.",
+        "match_score": 0.07919574121666248
+      }
+    ],
+    "confidence": 0.4140825143624627,
+    "gaps": []
+  },
+  {
+    "reg_id": "R-030",
+    "label": "allowed",
+    "source_book": "book1.json",
+    "source_line": "Suppliers: Supplier qualifications and approval records are kept and reviewed annually.",
+    "fix_suggestion": "Evidence present.",
+    "evidence_matches": [
+      {
+        "doc_id": "book1.json",
+        "page": 30,
+        "snippet": "Suppliers: Supplier qualifications and approval records are kept and reviewed annually.",
+        "match_score": 0.3225064936437245
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 2,
+        "snippet": "Records: Maintenance records are archived and retained for a period of thirty-six months in accordance with company policy.",
+        "match_score": 0.18135767385219909
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 29,
+        "snippet": "Health: Health surveillance is arranged for staff exposed to chemicals and records maintained.",
+        "match_score": 0.13908179171248183
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 25,
+        "snippet": "Visitors: Visitors must be registered and wear appropriate PPE while on site.",
+        "match_score": 0.08600471055450991
+      },
+      {
+        "doc_id": "book1.json",
+        "page": 6,
+        "snippet": "Calibration: Calibration schedules for measurement equipment are maintained, and certificates kept on file.",
+        "match_score": 0.08525550165614279
+      }
+    ],
+    "confidence": 0.3225064936437245,
+    "gaps": []
+  }
+]

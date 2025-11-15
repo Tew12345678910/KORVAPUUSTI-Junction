@@ -6,7 +6,7 @@ This feature allows users to upload files to their audits and stores them in Sup
 
 ### 1. Run Database Migration
 
-Apply the migration to create the `audit_files` table:
+Apply the migration to create the `audit_file` table:
 
 ```bash
 # If using Supabase CLI
@@ -23,7 +23,7 @@ The migration file is located at: `supabase/migrations/20251115160000_create_aud
 2. Navigate to **Storage** in the sidebar
 3. Click **New bucket**
 4. Create a bucket with these settings:
-   - **Name**: `audit-files`
+   - **Name**: `audit`
    - **Public bucket**: Enable (so files can be accessed via public URLs)
    - **File size limit**: 50 MB (or adjust as needed)
    - **Allowed MIME types**: Leave empty to allow all types, or specify:
@@ -43,7 +43,7 @@ CREATE POLICY "Users can upload files to their own audits"
 ON storage.objects FOR INSERT
 TO authenticated
 WITH CHECK (
-  bucket_id = 'audit-files' AND
+  bucket_id = 'audit' AND
   (storage.foldername(name))[1] IN (
     SELECT id::text FROM audits WHERE user_id = auth.uid()
   )
@@ -57,7 +57,7 @@ CREATE POLICY "Users can view files from their own audits"
 ON storage.objects FOR SELECT
 TO authenticated
 USING (
-  bucket_id = 'audit-files' AND
+  bucket_id = 'audit' AND
   (storage.foldername(name))[1] IN (
     SELECT id::text FROM audits WHERE user_id = auth.uid()
   )
@@ -71,7 +71,7 @@ CREATE POLICY "Users can delete files from their own audits"
 ON storage.objects FOR DELETE
 TO authenticated
 USING (
-  bucket_id = 'audit-files' AND
+  bucket_id = 'audit' AND
   (storage.foldername(name))[1] IN (
     SELECT id::text FROM audits WHERE user_id = auth.uid()
   )
@@ -89,7 +89,7 @@ USING (
 
 Files are organized in the storage bucket using this structure:
 ```
-audit-files/
+audit/
   ├── {audit-id}/
   │   ├── {timestamp}_{filename}.pdf
   │   ├── {timestamp}_{filename}.docx
@@ -98,7 +98,7 @@ audit-files/
 
 ## Database Schema
 
-The `audit_files` table stores metadata about uploaded files:
+The `audit_file` table stores metadata about uploaded files:
 
 - `id`: UUID primary key
 - `created_at`: Timestamp when file was uploaded
