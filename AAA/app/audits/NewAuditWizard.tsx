@@ -1,29 +1,42 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "./ui/card";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import { Label } from "./ui/label";
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "./ui/select";
-import { Checkbox } from "./ui/checkbox";
+} from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Upload, FileText, Check } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
-import { Progress } from "./ui/progress";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Progress } from "@/components/ui/progress";
+import { createClient } from "@/lib/supabase/client";
 
 interface NewAuditWizardProps {
   onBack: () => void;
   onComplete: (auditId: string) => void;
+}
+
+interface Organization {
+  id: string;
+  name: string;
+  code: string;
+  description?: string;
 }
 
 export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
@@ -31,6 +44,8 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisProgress, setAnalysisProgress] = useState(0);
+  const [organizations, setOrganizations] = useState<Organization[]>([]);
+  const [isLoadingOrgs, setIsLoadingOrgs] = useState(true);
 
   const [formData, setFormData] = useState({
     organisation: "",
@@ -39,6 +54,31 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
     moeVersion: "",
     useBaseline: false,
   });
+
+  useEffect(() => {
+    async function fetchOrganizations() {
+      setIsLoadingOrgs(true);
+      try {
+        const supabase = createClient();
+        const { data, error } = await supabase
+          .from("organizations")
+          .select("*")
+          .order("name", { ascending: true });
+
+        if (error) {
+          console.error("Error fetching organizations:", error);
+        } else if (data) {
+          setOrganizations(data);
+        }
+      } catch (error) {
+        console.error("Error fetching organizations:", error);
+      } finally {
+        setIsLoadingOrgs(false);
+      }
+    }
+
+    fetchOrganizations();
+  }, []);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -96,20 +136,23 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
                   onValueChange={(value) =>
                     setFormData({ ...formData, organisation: value })
                   }
+                  disabled={isLoadingOrgs}
                 >
                   <SelectTrigger id="organisation">
-                    <SelectValue placeholder="Select organisation" />
+                    <SelectValue
+                      placeholder={
+                        isLoadingOrgs
+                          ? "Loading organizations..."
+                          : "Select organisation"
+                      }
+                    />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="nordic-aviation">
-                      Nordic Aviation Services Oy
-                    </SelectItem>
-                    <SelectItem value="helsinki-aircraft">
-                      Helsinki Aircraft Maintenance
-                    </SelectItem>
-                    <SelectItem value="finnair-technical">
-                      Finnair Technical Services
-                    </SelectItem>
+                    {organizations.map((org) => (
+                      <SelectItem key={org.id} value={org.code}>
+                        {org.name}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>

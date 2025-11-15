@@ -2,8 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import PDFViewerWithHighlights from "@/components/PDFViewerWithHighlights";
-import AuditErrorPanel from "@/components/AuditErrorPanel";
+import PDFViewerWithHighlights from "./components/PDFViewerWithHighlights";
+import AuditErrorPanel from "./components/AuditErrorPanel";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, Download } from "lucide-react";
 import Link from "next/link";

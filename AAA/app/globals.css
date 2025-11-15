@@ -5,7 +5,6 @@
 @layer base {
   :root {
     /* Brand colors from Traficom */
-    --brand-pesto: 52 45% 31%;
     --brand-pigeon-post: 201 39% 73%;
     --brand-midnight-blue: 217 100% 23%;
 
@@ -21,8 +20,8 @@
     --secondary-foreground: 217 100% 23%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 52 45% 31%; /* Pesto */
-    --accent-foreground: 210 40% 98%;
+    --accent: 0 0% 45%; /* Gray */
+    --accent-foreground: 0 0% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
@@ -31,7 +30,7 @@
     --radius: 0.5rem;
     --chart-1: 217 100% 23%; /* Midnight Blue */
     --chart-2: 201 39% 73%; /* Pigeon Post */
-    --chart-3: 52 45% 31%; /* Pesto */
+    --chart-3: 0 0% 45%; /* Gray */
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --sidebar-background: 0 0% 98%;
@@ -46,7 +45,6 @@
 
   .dark {
     /* Brand colors from Traficom */
-    --brand-pesto: 52 45% 31%;
     --brand-pigeon-post: 201 39% 73%;
     --brand-midnight-blue: 217 100% 23%;
 
@@ -62,7 +60,7 @@
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 52 45% 40%; /* Lighter Pesto for dark mode */
+    --accent: 0 0% 55%; /* Gray for dark mode */
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
@@ -71,7 +69,7 @@
     --ring: 217 100% 35%;
     --chart-1: 217 100% 35%; /* Midnight Blue */
     --chart-2: 201 39% 73%; /* Pigeon Post */
-    --chart-3: 52 45% 40%; /* Pesto */
+    --chart-3: 0 0% 55%; /* Gray */
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
     --sidebar-background: 240 5.9% 10%;

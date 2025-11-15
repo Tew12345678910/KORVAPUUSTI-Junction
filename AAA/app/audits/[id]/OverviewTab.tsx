@@ -1,7 +1,11 @@
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
-import { Badge } from "./ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { AlertTriangle } from "lucide-react";
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "./ui/chart";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 
 const coverageData = [
@@ -72,47 +76,49 @@ export function OverviewTab() {
             <CardTitle>Coverage Analysis</CardTitle>
           </CardHeader>
           <CardContent>
-            <ChartContainer
-              config={{
-                compliant: {
-                  label: "Compliant",
-                  color: "#86efac",
-                },
-                partial: {
-                  label: "Partial",
-                  color: "#fde047",
-                },
-                missing: {
-                  label: "Missing",
-                  color: "#fca5a5",
-                },
-                inconclusive: {
-                  label: "Inconclusive",
-                  color: "#d1d5db",
-                },
-              }}
-              className="h-64"
-            >
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={coverageData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={60}
-                    outerRadius={90}
-                    paddingAngle={2}
-                    dataKey="value"
-                  >
-                    {coverageData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
-                    ))}
-                  </Pie>
-                  <ChartTooltip content={<ChartTooltipContent />} />
-                </PieChart>
-              </ResponsiveContainer>
-            </ChartContainer>
-            <div className="grid grid-cols-2 gap-4 mt-4">
+            <div className="w-full flex justify-center">
+              <ChartContainer
+                config={{
+                  compliant: {
+                    label: "Compliant",
+                    color: "#86efac",
+                  },
+                  partial: {
+                    label: "Partial",
+                    color: "#fde047",
+                  },
+                  missing: {
+                    label: "Missing",
+                    color: "#fca5a5",
+                  },
+                  inconclusive: {
+                    label: "Inconclusive",
+                    color: "#d1d5db",
+                  },
+                }}
+                className="h-64"
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={coverageData}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={60}
+                      outerRadius={90}
+                      paddingAngle={2}
+                      dataKey="value"
+                    >
+                      {coverageData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <ChartTooltip content={<ChartTooltipContent />} />
+                  </PieChart>
+                </ResponsiveContainer>
+              </ChartContainer>
+            </div>
+            <div className="grid grid-cols-2 gap-4 m-4">
               {coverageData.map((item) => (
                 <div key={item.name} className="flex items-center gap-2">
                   <div
