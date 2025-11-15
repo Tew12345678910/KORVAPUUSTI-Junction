@@ -1,35 +1,24 @@
+import os
 import pdfplumber
 
-def parse_pdf_sections(file_path):
-    sections = []  # 後で章やセクションに分ける場合に使う
-    pages_info = []
+def pdf_to_text_files(file_path, output_dir="output_texts"):
+    """
+    Save each page of a PDF as a separate text file.
+
+    Args:
+        file_path (str): Path to the input PDF file.
+        output_dir (str): Directory where text files will be saved.
+    """
+    os.makedirs(output_dir, exist_ok=True)
 
     with pdfplumber.open(file_path) as pdf:
         for i, page in enumerate(pdf.pages, start=1):
-            full_text = page.extract_text() or ""
-            spans = []
-            char_index = 0
+            full_text = page.extract_text() or ""  # Extract full text of the page
+            file_name = os.path.join(output_dir, f"page_{i}.txt")
+            with open(file_name, "w", encoding="utf-8") as f:
+                f.write(full_text)
 
-            # 文字単位で bbox を取得
-            for char in page.chars:
-                spans.append({
-                    "text": char["text"],
-                    "start": char_index,
-                    "end": char_index + 1,
-                    "bbox": [char["x0"], char["top"], char["x1"], char["bottom"]]
-                })
-                char_index += 1
+    print(f"Saved full text of {len(pdf.pages)} pages to '{output_dir}'.")
 
-            pages_info.append({
-                "page_number": i,
-                "spans": spans
-            })
-
-            # とりあえずページごとを1セクションとして追加
-            sections.append({
-                "title": f"Page {i}",
-                "start_page": i,
-                "end_page": i
-            })
-
-    return sections, pages_info
+# Example usage
+pdf_to_text_files("ug.cao_.00024-010.pdf")
