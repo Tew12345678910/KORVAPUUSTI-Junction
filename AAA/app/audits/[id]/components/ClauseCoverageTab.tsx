@@ -1,29 +1,23 @@
 import { useState } from "react";
-import { Card, CardContent } from "./ui/card";
-import { Input } from "./ui/input";
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
-import { Label } from "./ui/label";
-import { Textarea } from "./ui/textarea";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "./ui/select";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "./ui/table";
+} from "@/components/ui/select";
 import { Search } from "lucide-react";
-import { ScrollArea } from "./ui/scroll-area";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { DataTable } from "@/components/data-table";
+import { clauseColumns, Clause } from "./clause-columns";
 
-const mockClauses = [
+const mockClauses: Clause[] = [
   {
     id: "145.A.30(e)",
     type: "IR",
@@ -61,6 +55,62 @@ const mockClauses = [
     type: "IR",
     status: "Missing",
     confidence: "87%",
+    linkedSections: "None",
+    findings: 3,
+  },
+  {
+    id: "145.A.50(a)",
+    type: "AMC",
+    status: "Compliant",
+    confidence: "92%",
+    linkedSections: "2.1.3, 2.1.5",
+    findings: 0,
+  },
+  {
+    id: "145.A.55(b)",
+    type: "IR",
+    status: "Partial",
+    confidence: "78%",
+    linkedSections: "6.2.1",
+    findings: 1,
+  },
+  {
+    id: "145.A.60(c)",
+    type: "AMC",
+    status: "Missing",
+    confidence: "85%",
+    linkedSections: "None",
+    findings: 2,
+  },
+  {
+    id: "145.A.65(a)",
+    type: "IR",
+    status: "Compliant",
+    confidence: "95%",
+    linkedSections: "7.1.1, 7.1.2",
+    findings: 0,
+  },
+  {
+    id: "145.A.70(d)",
+    type: "IR",
+    status: "Partial",
+    confidence: "82%",
+    linkedSections: "8.3.4",
+    findings: 1,
+  },
+  {
+    id: "145.A.75(e)",
+    type: "AMC",
+    status: "Compliant",
+    confidence: "88%",
+    linkedSections: "9.2.1",
+    findings: 0,
+  },
+  {
+    id: "145.A.80(a)",
+    type: "IR",
+    status: "Missing",
+    confidence: "90%",
     linkedSections: "None",
     findings: 3,
   },
@@ -117,47 +167,13 @@ export function ClauseCoverageTab() {
           </div>
         </div>
 
-        <div className="flex-1 overflow-auto">
-          <Table>
-            <TableHeader className="sticky top-0 bg-white z-10">
-              <TableRow>
-                <TableHead>Clause ID</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>AI Confidence</TableHead>
-                <TableHead>Linked MOE Sections</TableHead>
-                <TableHead>Findings</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {mockClauses.map((clause) => (
-                <TableRow
-                  key={clause.id}
-                  className={`cursor-pointer ${
-                    selectedClause.id === clause.id ? "bg-muted/50" : ""
-                  }`}
-                  onClick={() => setSelectedClause(clause)}
-                >
-                  <TableCell>{clause.id}</TableCell>
-                  <TableCell>
-                    <Badge variant="outline">{clause.type}</Badge>
-                  </TableCell>
-                  <TableCell>
-                    <Badge className={getStatusColor(clause.status)}>
-                      {clause.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>{clause.confidence}</TableCell>
-                  <TableCell className="text-sm">{clause.linkedSections}</TableCell>
-                  <TableCell>
-                    {clause.findings > 0 && (
-                      <Badge variant="destructive">{clause.findings}</Badge>
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+        <div className="flex-1 overflow-auto p-4">
+          <DataTable
+            columns={clauseColumns}
+            data={mockClauses}
+            pageSize={10}
+            onRowClick={(clause) => setSelectedClause(clause)}
+          />
         </div>
       </div>
 
@@ -192,7 +208,8 @@ export function ClauseCoverageTab() {
                 <h3 className="mb-3">MOE Matches</h3>
                 {selectedClause.linkedSections === "None" ? (
                   <div className="text-sm text-muted-foreground p-4 bg-red-50 rounded-lg">
-                    No matching sections found in MOE manual. This clause may not be adequately addressed.
+                    No matching sections found in MOE manual. This clause may
+                    not be adequately addressed.
                   </div>
                 ) : (
                   <ScrollArea className="h-32">
@@ -200,13 +217,15 @@ export function ClauseCoverageTab() {
                       <div className="p-3 bg-muted/50 rounded-lg">
                         <div className="text-sm mb-1">Section 3.2.1</div>
                         <p className="text-sm text-muted-foreground">
-                          "All certifying staff must complete initial and recurrent training programs..."
+                          "All certifying staff must complete initial and
+                          recurrent training programs..."
                         </p>
                       </div>
                       <div className="p-3 bg-muted/50 rounded-lg">
                         <div className="text-sm mb-1">Section 3.2.4</div>
                         <p className="text-sm text-muted-foreground">
-                          "Competency assessments are conducted annually to ensure..."
+                          "Competency assessments are conducted annually to
+                          ensure..."
                         </p>
                       </div>
                     </div>
@@ -221,9 +240,18 @@ export function ClauseCoverageTab() {
                 <ul className="space-y-2 text-sm list-disc list-inside text-muted-foreground">
                   {selectedClause.status === "Missing" ? (
                     <>
-                      <li>No explicit reference to recent experience requirements found</li>
-                      <li>Training procedures exist but lack specificity on currency</li>
-                      <li>Recommend adding detailed procedures for maintaining recent experience</li>
+                      <li>
+                        No explicit reference to recent experience requirements
+                        found
+                      </li>
+                      <li>
+                        Training procedures exist but lack specificity on
+                        currency
+                      </li>
+                      <li>
+                        Recommend adding detailed procedures for maintaining
+                        recent experience
+                      </li>
                     </>
                   ) : (
                     <>
@@ -238,7 +266,7 @@ export function ClauseCoverageTab() {
 
             <div className="space-y-4 pt-4 border-t">
               <h3>Auditor Actions</h3>
-              
+
               <div className="space-y-2">
                 <Label htmlFor="severity">Severity</Label>
                 <Select defaultValue="medium">

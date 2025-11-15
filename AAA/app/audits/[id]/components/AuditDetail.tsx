@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Download } from "lucide-react";
-import { OverviewTab } from "./OverviewTab";
+import { OverviewTab } from "../OverviewTab";
 import { ClauseCoverageTab } from "./ClauseCoverageTab";
 import { QuestionsTab } from "./QuestionsTab";
 import { MOEStructureTab } from "./MOEStructureTab";
+import { ReviewTab } from "./ReviewTab";
 
 interface AuditDetailProps {
   auditId: string;
@@ -25,7 +26,9 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
             <div className="flex items-center gap-3 mt-2">
               <span className="text-sm text-muted-foreground">MOE v2.3</span>
               <span className="text-muted-foreground">•</span>
-              <span className="text-sm text-muted-foreground">Part-145 (2024)</span>
+              <span className="text-sm text-muted-foreground">
+                Part-145 (2024)
+              </span>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -40,22 +43,47 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
         </div>
       </div>
 
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col">
+      <Tabs
+        value={activeTab}
+        onValueChange={setActiveTab}
+        className="flex-1 flex flex-col"
+      >
         <div className="border-b bg-white px-6">
           <TabsList className="bg-transparent h-12">
-            <TabsTrigger value="overview" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">
+            <TabsTrigger
+              value="overview"
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+            >
               Overview
             </TabsTrigger>
-            <TabsTrigger value="coverage" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">
+            <TabsTrigger
+              value="coverage"
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+            >
               Clause coverage
             </TabsTrigger>
-            <TabsTrigger value="questions" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">
+            <TabsTrigger
+              value="questions"
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+            >
               Questions
             </TabsTrigger>
-            <TabsTrigger value="structure" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">
+            <TabsTrigger
+              value="structure"
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+            >
               MOE structure
             </TabsTrigger>
-            <TabsTrigger value="notes" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">
+            <TabsTrigger
+              value="review"
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+            >
+              Review
+            </TabsTrigger>
+            <TabsTrigger
+              value="notes"
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+            >
               Notes
             </TabsTrigger>
           </TabsList>
@@ -74,8 +102,13 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
           <TabsContent value="structure" className="m-0 h-full">
             <MOEStructureTab />
           </TabsContent>
+          <TabsContent value="review" className="m-0 h-full">
+            <ReviewTab auditId={auditId} />
+          </TabsContent>
           <TabsContent value="notes" className="m-0 h-full p-8">
-            <div className="text-center text-muted-foreground">Notes coming soon</div>
+            <div className="text-center text-muted-foreground">
+              Notes coming soon
+            </div>
           </TabsContent>
         </div>
       </Tabs>
