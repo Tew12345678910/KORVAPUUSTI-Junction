@@ -53,10 +53,7 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (error) {
-    return NextResponse.json(
-      { error: "Invalid JSON format" },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "Invalid JSON format" }, { status: 400 });
   }
 }
 

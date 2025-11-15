@@ -18,7 +18,6 @@ interface AuditData {
   title: string;
   organization_name: string;
   regulation_name: string;
-  moe_version: string;
   status: string;
   total_clauses: number;
   compliant_clauses: number;

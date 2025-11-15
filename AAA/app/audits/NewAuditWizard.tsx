@@ -17,7 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Upload, FileText, Check } from "lucide-react";
+import { Upload, FileText, Check, X } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -26,10 +26,17 @@ import {
 } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { createClient } from "@/lib/supabase/client";
+import { Badge } from "@/components/ui/badge";
 
 interface NewAuditWizardProps {
   onBack: () => void;
   onComplete: (auditId: string) => void;
+}
+
+interface RegulationSource {
+  source: string;
+  count: number;
+  regulations: any[];
 }
 
 export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
@@ -39,19 +46,58 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
   const [analysisProgress, setAnalysisProgress] = useState(0);
   const [createdAuditId, setCreatedAuditId] = useState<string | null>(null);
   const [isCreatingAudit, setIsCreatingAudit] = useState(false);
+  const [regulationSources, setRegulationSources] = useState<
+    RegulationSource[]
+  >([]);
+  const [loadingSources, setLoadingSources] = useState(true);
 
   const [formData, setFormData] = useState({
     organisation: "",
     title: "",
-    regulation: "",
+    regulations: [] as string[], // Changed to array
     moeVersion: "",
     useBaseline: false,
   });
+
+  // Fetch regulation sources
+  useEffect(() => {
+    const fetchSources = async () => {
+      try {
+        const response = await fetch("/api/regulations/sources");
+        if (response.ok) {
+          const data = await response.json();
+          setRegulationSources(data);
+        }
+      } catch (error) {
+        console.error("Error fetching regulation sources:", error);
+      } finally {
+        setLoadingSources(false);
+      }
+    };
+
+    fetchSources();
+  }, []);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       setUploadedFile(e.target.files[0]);
     }
+  };
+
+  const toggleRegulation = (source: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      regulations: prev.regulations.includes(source)
+        ? prev.regulations.filter((r) => r !== source)
+        : [...prev.regulations, source],
+    }));
+  };
+
+  const removeRegulation = (source: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      regulations: prev.regulations.filter((r) => r !== source),
+    }));
   };
 
   const handleCreateProject = async () => {
@@ -82,8 +128,7 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
           user_id: user.id,
           title: formData.title,
           organization_name: formData.organisation,
-          regulation_name: formData.regulation,
-          moe_version: formData.moeVersion || "v1.0",
+          regulation_names: formData.regulations, // Changed to array
           status: "draft",
           total_clauses: 0,
           compliant_clauses: 0,
@@ -115,14 +160,11 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
     if (!createdAuditId) return;
 
     try {
-      // Update MOE version if provided
-      if (formData.moeVersion || uploadedFile) {
+      // Handle uploaded file if provided
+      if (uploadedFile) {
         const supabase = createClient();
 
         const updateData: any = {};
-        if (formData.moeVersion) {
-          updateData.moe_version = formData.moeVersion;
-        }
 
         const { error: updateError } = await supabase
           .from("audits")
@@ -213,28 +255,74 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="regulation">Regulation set</Label>
-                <Select
-                  value={formData.regulation}
-                  onValueChange={(value) =>
-                    setFormData({ ...formData, regulation: value })
-                  }
-                >
-                  <SelectTrigger id="regulation">
-                    <SelectValue placeholder="Select regulation" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="part-145-2024">
-                      Part-145 (2024)
-                    </SelectItem>
-                    <SelectItem value="part-145-2023">
-                      Part-145 (2023)
-                    </SelectItem>
-                    <SelectItem value="part-145-2022">
-                      Part-145 (2022)
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
+                <Label>Regulation sets</Label>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Select one or more regulation sources for this audit
+                </p>
+
+                {/* Selected regulations display */}
+                {formData.regulations.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    {formData.regulations.map((source) => (
+                      <Badge
+                        key={source}
+                        variant="secondary"
+                        className="pl-3 pr-1 py-1"
+                      >
+                        {source}
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-4 w-4 p-0 ml-2 hover:bg-transparent"
+                          onClick={() => removeRegulation(source)}
+                        >
+                          <X className="h-3 w-3" />
+                        </Button>
+                      </Badge>
+                    ))}
+                  </div>
+                )}
+
+                {/* Regulation source selector */}
+                {loadingSources ? (
+                  <div className="text-sm text-muted-foreground">
+                    Loading regulation sources...
+                  </div>
+                ) : regulationSources.length === 0 ? (
+                  <div className="text-sm text-muted-foreground">
+                    No regulation sources available. Please upload regulations
+                    first.
+                  </div>
+                ) : (
+                  <div className="border rounded-lg p-3 space-y-2 max-h-60 overflow-y-auto">
+                    {regulationSources.map((source) => (
+                      <div
+                        key={source.source}
+                        className="flex items-center space-x-3 p-2 rounded hover:bg-muted/50 cursor-pointer"
+                        onClick={() => toggleRegulation(source.source)}
+                      >
+                        <Checkbox
+                          id={`reg-${source.source}`}
+                          checked={formData.regulations.includes(source.source)}
+                          onCheckedChange={() =>
+                            toggleRegulation(source.source)
+                          }
+                        />
+                        <Label
+                          htmlFor={`reg-${source.source}`}
+                          className="flex-1 cursor-pointer font-normal"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span>{source.source}</span>
+                            <Badge variant="outline" className="ml-2">
+                              {source.count} regulation(s)
+                            </Badge>
+                          </div>
+                        </Label>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="flex gap-4 pt-4">
@@ -246,7 +334,7 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
                   disabled={
                     !formData.organisation ||
                     !formData.title ||
-                    !formData.regulation ||
+                    formData.regulations.length === 0 ||
                     isCreatingAudit
                   }
                   className="bg-[#0F172A] hover:bg-[#1E293B]"

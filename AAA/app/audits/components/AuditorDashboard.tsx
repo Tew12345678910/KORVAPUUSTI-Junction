@@ -90,7 +90,6 @@ export function AuditorDashboard({
           id: audit.id,
           organisation: audit.organization_name || "N/A",
           regulation: audit.regulation_name || "N/A",
-          moeVersion: audit.moe_version || "v1.0",
           status:
             audit.status === "in_progress"
               ? "In Progress"

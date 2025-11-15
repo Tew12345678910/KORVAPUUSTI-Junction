@@ -5,7 +5,14 @@ import { redirect } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Upload, Trash2, FileJson, Loader2 } from "lucide-react";
+import {
+  Upload,
+  Trash2,
+  FileJson,
+  Loader2,
+  ChevronDown,
+  ChevronRight,
+} from "lucide-react";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -18,6 +25,11 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 
 interface Regulation {
   id: string;
@@ -32,12 +44,21 @@ interface Regulation {
   updated_at: string;
 }
 
+interface RegulationSource {
+  source: string;
+  count: number;
+  regulations: Regulation[];
+}
+
 export default function RegulationsPage() {
   const { user, loading } = useAuth();
-  const [regulations, setRegulations] = useState<Regulation[]>([]);
+  const [regulationSources, setRegulationSources] = useState<
+    RegulationSource[]
+  >([]);
   const [loadingRegulations, setLoadingRegulations] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [openSources, setOpenSources] = useState<Set<string>>(new Set());
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -48,16 +69,30 @@ export default function RegulationsPage() {
 
   const fetchRegulations = async () => {
     try {
-      const response = await fetch("/api/regulations");
+      const response = await fetch("/api/regulations/sources");
       if (response.ok) {
         const data = await response.json();
-        setRegulations(data);
+        setRegulationSources(data);
+        // Start with all sources collapsed
+        setOpenSources(new Set());
       }
     } catch (error) {
       console.error("Error fetching regulations:", error);
     } finally {
       setLoadingRegulations(false);
     }
+  };
+
+  const toggleSource = (source: string) => {
+    setOpenSources((prev) => {
+      const newSet = new Set(prev);
+      if (newSet.has(source)) {
+        newSet.delete(source);
+      } else {
+        newSet.add(source);
+      }
+      return newSet;
+    });
   };
 
   const handleFileUpload = async (
@@ -111,7 +146,7 @@ export default function RegulationsPage() {
 
       if (response.ok) {
         toast.success("All regulations deleted successfully");
-        setRegulations([]);
+        setRegulationSources([]);
       } else {
         toast.error("Failed to delete regulations");
       }
@@ -146,7 +181,7 @@ export default function RegulationsPage() {
               </p>
             </div>
             <div className="flex gap-3">
-              {regulations.length > 0 && (
+              {regulationSources.length > 0 && (
                 <Button
                   variant="outline"
                   onClick={() => setShowDeleteDialog(true)}
@@ -188,7 +223,7 @@ export default function RegulationsPage() {
             <div className="flex justify-center items-center h-64">
               <Loader2 className="w-8 h-8 animate-spin" />
             </div>
-          ) : regulations.length === 0 ? (
+          ) : regulationSources.length === 0 ? (
             <Card className="rounded-2xl">
               <CardContent className="flex flex-col items-center justify-center py-16">
                 <FileJson className="w-16 h-16 text-muted-foreground mb-4" />
@@ -209,53 +244,69 @@ export default function RegulationsPage() {
             </Card>
           ) : (
             <div className="space-y-4">
-              <Card className="rounded-2xl">
-                <CardHeader>
-                  <CardTitle className="flex items-center justify-between">
-                    <span>Regulation Library</span>
-                    <Badge variant="secondary">
-                      {regulations.length} regulation(s)
-                    </Badge>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    {regulations.map((regulation) => (
-                      <div
-                        key={regulation.id}
-                        className="p-4 bg-muted/50 rounded-lg hover:bg-muted/70 transition-colors"
-                      >
-                        <div className="flex items-start justify-between">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-2 mb-2">
-                              <h4 className="font-semibold">{regulation.id}</h4>
-                              <Badge variant="outline">
-                                {regulation.version}
-                              </Badge>
-                              {regulation.section && (
-                                <Badge variant="secondary">
-                                  {regulation.section}
-                                </Badge>
-                              )}
-                            </div>
-                            <p className="text-sm font-medium mb-1">
-                              {regulation.title}
-                            </p>
-                            <p className="text-sm text-muted-foreground line-clamp-2">
-                              {regulation.text}
-                            </p>
-                            {regulation.source && (
-                              <p className="text-xs text-muted-foreground mt-2">
-                                Source: {regulation.source}
-                              </p>
+              {regulationSources.map((source) => (
+                <Collapsible
+                  key={source.source}
+                  open={openSources.has(source.source)}
+                  onOpenChange={() => toggleSource(source.source)}
+                >
+                  <Card className="rounded-2xl">
+                    <CollapsibleTrigger asChild>
+                      <CardHeader className="cursor-pointer hover:bg-muted/50 transition-colors">
+                        <CardTitle className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            {openSources.has(source.source) ? (
+                              <ChevronDown className="w-5 h-5" />
+                            ) : (
+                              <ChevronRight className="w-5 h-5" />
                             )}
+                            <span>{source.source}</span>
                           </div>
+                          <Badge variant="secondary">
+                            {source.count} regulation(s)
+                          </Badge>
+                        </CardTitle>
+                      </CardHeader>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent>
+                      <CardContent>
+                        <div className="space-y-3">
+                          {source.regulations.map((regulation) => (
+                            <div
+                              key={regulation.id}
+                              className="p-4 bg-muted/50 rounded-lg hover:bg-muted/70 transition-colors"
+                            >
+                              <div className="flex items-start justify-between">
+                                <div className="flex-1">
+                                  <div className="flex items-center gap-2 mb-2">
+                                    <h4 className="font-semibold">
+                                      {regulation.id}
+                                    </h4>
+                                    <Badge variant="outline">
+                                      {regulation.version}
+                                    </Badge>
+                                    {regulation.section && (
+                                      <Badge variant="secondary">
+                                        {regulation.section}
+                                      </Badge>
+                                    )}
+                                  </div>
+                                  <p className="text-sm font-medium mb-1">
+                                    {regulation.title}
+                                  </p>
+                                  <p className="text-sm text-muted-foreground line-clamp-2">
+                                    {regulation.text}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+                      </CardContent>
+                    </CollapsibleContent>
+                  </Card>
+                </Collapsible>
+              ))}
             </div>
           )}
         </div>
@@ -267,7 +318,8 @@ export default function RegulationsPage() {
             <AlertDialogTitle>Delete All Regulations?</AlertDialogTitle>
             <AlertDialogDescription>
               This action cannot be undone. This will permanently delete all{" "}
-              {regulations.length} regulation(s) from the database.
+              {regulationSources.reduce((sum, source) => sum + source.count, 0)}{" "}
+              regulation(s) from the database.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

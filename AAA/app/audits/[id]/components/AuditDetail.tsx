@@ -23,7 +23,6 @@ interface AuditData {
   title: string;
   organization_name: string;
   regulation_name: string;
-  moe_version: string;
   status: string;
 }
 
@@ -41,9 +40,7 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
       const supabase = createClient();
       const { data, error } = await supabase
         .from("audits")
-        .select(
-          "id, title, organization_name, regulation_name, moe_version, status"
-        )
+        .select("id, title, organization_name, regulation_name, status")
         .eq("id", auditId)
         .single();
 
@@ -111,9 +108,7 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
               {auditData.organization_name}
             </p>
             <div className="flex items-center gap-3 mt-2">
-              <span className="text-sm text-muted-foreground">
-                MOE {auditData.moe_version || "v1.0"}
-              </span>
+              <span className="text-sm text-muted-foreground"></span>
               <span className="text-muted-foreground">•</span>
               <span className="text-sm text-muted-foreground">
                 {auditData.regulation_name}
