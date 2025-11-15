@@ -1,6 +1,6 @@
 "use client";
 
-import { TestBench } from "@/components/TestBench";
+import { TestBench } from "./components/TestBench";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { redirect } from "next/navigation";
 

@@ -1,18 +1,25 @@
-def assess_requirement(requirement_ids, pages_info):
-    # Dummy implementation, later replace with actual AI call
-    findings = []
-    for req_id in requirement_ids:
-        # Example: flag first word on first page
-        if pages_info:
-            first_span = pages_info[0]["spans"][0]
-            findings.append({
-                "requirement_id": req_id,
-                "issue_type": "Example issue",
-                "severity": "high",
-                "page_number": pages_info[0]["page_number"],
-                "char_start": first_span["start"],
-                "char_end": first_span["end"],
-                "bboxes": [first_span["bbox"]],
-                "excerpt": first_span["text"]
-            })
-    return findings
+# services/assessment.py
+import json
+import os
+
+REGULATION_DIR = "regulations"
+
+def load_regulation(regulation_id):
+    # ここでファイル名を正確に指定
+    filename = f"{regulation_id}.json"  # 例: "EASA-145.A.30_summary_2025-11-15.json"
+    path = os.path.join(REGULATION_DIR, filename)
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"Regulation JSON not found: {filename}")
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def assess_requirement(req_id, sections, regulation_id="EASA-145.A.30_summary_2025-11-15"):
+    regulation = load_regulation(regulation_id)
+    # regulation 内の requirements 配列を検索
+    requirement = next((r for r in regulation.get("requirements", []) if r["id"] == req_id), None)
+    if not requirement:
+        return {"requirementId": req_id, "status": "NOT_FOUND"}
+
+    text = " ".join([s["title"] + " " + s.get("text", "") for s in sections])
+    status = "COMPLIANT" if requirement["keyword"].lower() in text.lower() else "MISSING"
+    return {"requirementId": req_id, "status": status, "textMatch": requirement["keyword"]}

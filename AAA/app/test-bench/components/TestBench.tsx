@@ -1,17 +1,23 @@
 import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
-import { Button } from "./ui/button";
-import { Label } from "./ui/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "./ui/select";
+} from "@/components/ui/select";
 import { Upload, FileText, AlertTriangle, CheckCircle2 } from "lucide-react";
-import { Progress } from "./ui/progress";
-import { Badge } from "./ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/components/ui/badge";
 import {
   Table,
   TableBody,
@@ -19,7 +25,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "./ui/table";
+} from "@/components/ui/table";
 
 export function TestBench() {
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
@@ -47,7 +53,8 @@ export function TestBench() {
       clause: "145.A.30(e)",
       title: "Certifying staff - Recent experience",
       severity: "High",
-      description: "No clear procedures for maintaining recent experience found",
+      description:
+        "No clear procedures for maintaining recent experience found",
     },
     {
       clause: "145.A.47(a)",
@@ -69,7 +76,8 @@ export function TestBench() {
         <div className="text-center space-y-2">
           <h1 className="text-3xl">Test your MOE against Part-145</h1>
           <p className="text-muted-foreground">
-            Upload your MOE manual to receive a compliance readiness score before official submission
+            Upload your MOE manual to receive a compliance readiness score
+            before official submission
           </p>
         </div>
 
@@ -77,7 +85,8 @@ export function TestBench() {
           <CardHeader>
             <CardTitle>Quick Compliance Check</CardTitle>
             <CardDescription>
-              This tool provides an indicative assessment only. It does not replace official audit procedures.
+              This tool provides an indicative assessment only. It does not
+              replace official audit procedures.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -85,7 +94,9 @@ export function TestBench() {
               <Label>MOE Manual (PDF)</Label>
               <div
                 className="border-2 border-dashed rounded-xl p-12 text-center hover:border-primary/50 transition-colors cursor-pointer"
-                onClick={() => document.getElementById("test-file-upload")?.click()}
+                onClick={() =>
+                  document.getElementById("test-file-upload")?.click()
+                }
               >
                 {uploadedFile ? (
                   <div className="space-y-2">
@@ -101,10 +112,13 @@ export function TestBench() {
                     <p className="text-muted-foreground">
                       Drag and drop your MOE manual here, or click to browse
                     </p>
-                    <p className="text-sm text-muted-foreground">PDF files only</p>
+                    <p className="text-sm text-muted-foreground">
+                      PDF files only
+                    </p>
                   </div>
                 )}
                 <input
+                  placeholder="file input"
                   id="test-file-upload"
                   type="file"
                   accept=".pdf"
@@ -118,14 +132,23 @@ export function TestBench() {
               <>
                 <div className="space-y-2">
                   <Label htmlFor="regulation">Regulation version</Label>
-                  <Select value={regulationVersion} onValueChange={setRegulationVersion}>
+                  <Select
+                    value={regulationVersion}
+                    onValueChange={setRegulationVersion}
+                  >
                     <SelectTrigger id="regulation">
                       <SelectValue placeholder="Select regulation version" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="part-145-2024">Part-145 (2024)</SelectItem>
-                      <SelectItem value="part-145-2023">Part-145 (2023)</SelectItem>
-                      <SelectItem value="part-145-2022">Part-145 (2022)</SelectItem>
+                      <SelectItem value="part-145-2024">
+                        Part-145 (2024)
+                      </SelectItem>
+                      <SelectItem value="part-145-2023">
+                        Part-145 (2023)
+                      </SelectItem>
+                      <SelectItem value="part-145-2022">
+                        Part-145 (2022)
+                      </SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -162,7 +185,8 @@ export function TestBench() {
                   </div>
                   <h2 className="text-2xl">Readiness Score</h2>
                   <p className="text-muted-foreground max-w-md mx-auto">
-                    Your MOE shows good overall compliance but has some gaps that should be addressed before submission.
+                    Your MOE shows good overall compliance but has some gaps
+                    that should be addressed before submission.
                   </p>
                 </div>
               </CardContent>
@@ -177,7 +201,10 @@ export function TestBench() {
               </CardHeader>
               <CardContent className="space-y-4">
                 {gaps.map((gap) => (
-                  <div key={gap.clause} className="p-4 border rounded-xl space-y-2">
+                  <div
+                    key={gap.clause}
+                    className="p-4 border rounded-xl space-y-2"
+                  >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <span>{gap.clause}</span>
@@ -193,7 +220,9 @@ export function TestBench() {
                       </div>
                     </div>
                     <h4>{gap.title}</h4>
-                    <p className="text-sm text-muted-foreground">{gap.description}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {gap.description}
+                    </p>
                   </div>
                 ))}
               </CardContent>
@@ -219,7 +248,9 @@ export function TestBench() {
                   <TableBody>
                     <TableRow>
                       <TableCell>145.A.30(e)</TableCell>
-                      <TableCell>Certifying staff - Recent experience</TableCell>
+                      <TableCell>
+                        Certifying staff - Recent experience
+                      </TableCell>
                       <TableCell>
                         <Badge className="bg-red-100 text-red-800 hover:bg-red-100">
                           Missing
@@ -265,7 +296,11 @@ export function TestBench() {
             <Card className="rounded-2xl bg-muted/50 border-0">
               <CardContent className="pt-6">
                 <p className="text-sm text-muted-foreground">
-                  <strong>Disclaimer:</strong> This tool provides an automated assessment based on AI analysis and should not be considered as an official compliance determination. The results are indicative only and do not guarantee approval or replace the official audit process conducted by the competent authority.
+                  <strong>Disclaimer:</strong> This tool provides an automated
+                  assessment based on AI analysis and should not be considered
+                  as an official compliance determination. The results are
+                  indicative only and do not guarantee approval or replace the
+                  official audit process conducted by the competent authority.
                 </p>
               </CardContent>
             </Card>
