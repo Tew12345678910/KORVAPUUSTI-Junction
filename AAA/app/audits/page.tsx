@@ -11,6 +11,7 @@ export default function AuditsPage() {
   const { user, loading } = useAuth();
   const router = useRouter();
   const [isNewAuditModalOpen, setIsNewAuditModalOpen] = useState(false);
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
 
   if (loading) {
     return (
@@ -34,7 +35,8 @@ export default function AuditsPage() {
 
   const handleAuditCreated = (auditId: string) => {
     setIsNewAuditModalOpen(false);
-    router.push(`/audits/${auditId}`);
+    // Trigger a refresh of the dashboard to show the new audit
+    setRefreshTrigger((prev) => prev + 1);
   };
 
   return (
@@ -43,6 +45,7 @@ export default function AuditsPage() {
         <AuditorDashboard
           onNewAudit={handleNewAudit}
           onOpenAudit={handleOpenAudit}
+          key={refreshTrigger}
         />
       </div>
 

@@ -171,8 +171,8 @@ export default function AuditReviewDemo() {
     string | undefined
   >();
 
-  // PDF document URL - using the mock MOE PDF
-  const documentUrl = "/moe-example.pdf";
+  // PDF document URL - using the local AI anonyymi MOE PDF
+  const documentUrl = "/AI anonyymi MOE.pdf";
 
   // Handle clicking on a highlight in the PDF
   const handleHighlightClick = (errorId: string, highlightId: string) => {
@@ -226,7 +226,9 @@ export default function AuditReviewDemo() {
           </div>
           <div className="flex items-center gap-2">
             <div className="text-right text-sm">
-              <div className="font-semibold">{mockErrors.length} Issues Found</div>
+              <div className="font-semibold">
+                {mockErrors.length} Issues Found
+              </div>
               <div className="text-muted-foreground">
                 {mockErrors.filter((e) => e.severity === "critical").length}{" "}
                 Critical,{" "}
