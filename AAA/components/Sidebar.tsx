@@ -61,7 +61,6 @@ export function Sidebar() {
             className="mb-3"
             priority
           />
-          <p className="text-sm text-gray-600 mb-2">Part-145 Audit Copilot</p>
           <Badge
             variant="secondary"
             className="bg-primary/10 text-primary border-0 w-fit"

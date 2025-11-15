@@ -3,6 +3,7 @@
 import { useAuth } from "@/lib/auth/auth-provider";
 import { redirect, useParams } from "next/navigation";
 import { AuditDetail } from "./components/AuditDetail";
+import { AppLayout } from "@/components/AppLayout";
 
 export default function AuditDetailPage() {
   const { user, loading } = useAuth();
@@ -22,10 +23,12 @@ export default function AuditDetailPage() {
   }
 
   return (
-    <div className="flex-1 flex flex-col overflow-hidden">
-      <div className="flex-1 overflow-y-auto min-h-screen bg-[#F8FAFC]">
-        <AuditDetail auditId={auditId} />
+    <AppLayout>
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <div className="flex-1 overflow-y-auto min-h-screen bg-[#F8FAFC]">
+          <AuditDetail auditId={auditId} />
+        </div>
       </div>
-    </div>
+    </AppLayout>
   );
 }

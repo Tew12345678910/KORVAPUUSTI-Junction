@@ -48,7 +48,6 @@ export async function POST(request: NextRequest) {
         title: "New Audit",
         organization_name: "Organization",
         regulation_names: ["Regulation"],
-        moe_version: "1.0",
         status: "draft",
       };
 
@@ -81,15 +80,8 @@ export async function POST(request: NextRequest) {
       }
 
       finalAuditId = newAudit.id;
-    } else {
-      // Audit exists, verify user has permission
-      if (audit.user_id !== user.id) {
-        return NextResponse.json(
-          { error: "You don't have permission to upload files to this audit" },
-          { status: 403 }
-        );
-      }
     }
+    // Note: All users can now upload files to any audit
 
     // Now that audit exists, generate file path and upload
     const timestamp = Date.now();

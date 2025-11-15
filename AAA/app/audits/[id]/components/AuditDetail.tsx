@@ -108,9 +108,9 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
   };
 
   const formatFileSize = (bytes: number) => {
-    if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
   };
 
   const getStatusBadge = (status: string) => {
@@ -227,11 +227,16 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
           <div className="flex items-center gap-2 mb-3">
             <FileText className="w-4 h-4 text-muted-foreground" />
             <span className="text-sm font-medium">Uploaded Documents</span>
-            <span className="text-sm text-muted-foreground">({auditFiles.length})</span>
+            <span className="text-sm text-muted-foreground">
+              ({auditFiles.length})
+            </span>
           </div>
           <div className="flex gap-3 overflow-x-auto pb-2">
             {auditFiles.map((file) => (
-              <Card key={file.id} className="flex-shrink-0 w-64 relative group hover:shadow-md transition-shadow">
+              <Card
+                key={file.id}
+                className="flex-shrink-0 w-64 relative group hover:shadow-md transition-shadow"
+              >
                 <button
                   onClick={() => handleDeleteFile(file.id)}
                   className="absolute top-2 right-2 p-1 rounded-full bg-white/80 hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity z-10"
@@ -250,7 +255,10 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
                       <FileText className="w-5 h-5 text-blue-600" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate" title={file.file_name}>
+                      <p
+                        className="text-sm font-medium truncate"
+                        title={file.file_name}
+                      >
                         {file.file_name}
                       </p>
                       <p className="text-xs text-muted-foreground mt-1">

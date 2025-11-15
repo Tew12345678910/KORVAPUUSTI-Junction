@@ -56,7 +56,7 @@ CREATE TABLE audits (
   -- Regulation and version info
   regulation_id TEXT,
   regulation_name TEXT NOT NULL,
-  moe_version TEXT NOT NULL,
+  moe_version TEXT,
   
   -- Status and dates
   status TEXT NOT NULL CHECK (status IN ('draft', 'in_progress', 'completed', 'archived')) DEFAULT 'in_progress',

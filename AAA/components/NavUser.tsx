@@ -29,6 +29,7 @@ export function NavUser() {
     try {
       await signOut();
     } catch (error) {
+      // Silently handle errors during logout to prevent React errors
       console.error("Error signing out:", error);
     }
   };

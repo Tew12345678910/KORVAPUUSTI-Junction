@@ -6,6 +6,7 @@ import { NewAuditWizard } from "./NewAuditWizard";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { redirect, useRouter } from "next/navigation";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { AppLayout } from "@/components/AppLayout";
 
 export default function AuditsPage() {
   const { user, loading } = useAuth();
@@ -40,24 +41,26 @@ export default function AuditsPage() {
   };
 
   return (
-    <div className="flex-1 flex flex-col overflow-hidden">
-      <div className="flex-1 overflow-y-auto min-h-screen bg-[#F8FAFC]">
-        <AuditorDashboard
-          onNewAudit={handleNewAudit}
-          onOpenAudit={handleOpenAudit}
-          key={refreshTrigger}
-        />
-      </div>
-
-      {/* New Audit Modal */}
-      <Dialog open={isNewAuditModalOpen} onOpenChange={setIsNewAuditModalOpen}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
-          <NewAuditWizard
-            onBack={() => setIsNewAuditModalOpen(false)}
-            onComplete={handleAuditCreated}
+    <AppLayout>
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <div className="flex-1 overflow-y-auto min-h-screen bg-[#F8FAFC]">
+          <AuditorDashboard
+            onNewAudit={handleNewAudit}
+            onOpenAudit={handleOpenAudit}
+            key={refreshTrigger}
           />
-        </DialogContent>
-      </Dialog>
-    </div>
+        </div>
+
+        {/* New Audit Modal */}
+        <Dialog open={isNewAuditModalOpen} onOpenChange={setIsNewAuditModalOpen}>
+          <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+            <NewAuditWizard
+              onBack={() => setIsNewAuditModalOpen(false)}
+              onComplete={handleAuditCreated}
+            />
+          </DialogContent>
+        </Dialog>
+      </div>
+    </AppLayout>
   );
 }

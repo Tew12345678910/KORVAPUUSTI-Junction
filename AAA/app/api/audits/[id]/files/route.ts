@@ -30,12 +30,7 @@ export async function GET(
       return NextResponse.json({ error: "Audit not found" }, { status: 404 });
     }
 
-    if (audit.user_id !== user.id) {
-      return NextResponse.json(
-        { error: "You don't have permission to view files for this audit" },
-        { status: 403 }
-      );
-    }
+    // Note: All authenticated users can view files for any audit
 
     // Fetch all files for this audit
     // Note: The migration uses 'audit_file' but the upload route uses 'audit_files'

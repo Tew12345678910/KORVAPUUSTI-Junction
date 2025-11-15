@@ -55,7 +55,6 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
     organisation: "",
     title: "",
     regulations: [] as string[], // Changed to array
-    moeVersion: "",
     useBaseline: false,
   });
 
@@ -389,18 +388,6 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
 
               {uploadedFile && (
                 <>
-                  <div className="space-y-2">
-                    <Label htmlFor="moeVersion">MOE Version</Label>
-                    <Input
-                      id="moeVersion"
-                      placeholder="e.g., v2.3"
-                      value={formData.moeVersion}
-                      onChange={(e) =>
-                        setFormData({ ...formData, moeVersion: e.target.value })
-                      }
-                    />
-                  </div>
-
                   <div className="flex items-center space-x-2">
                     <Checkbox
                       id="baseline"
@@ -433,7 +420,6 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
                 ) : (
                   <Button
                     onClick={handleCompleteAudit}
-                    disabled={!formData.moeVersion}
                     className="bg-[#0F172A] hover:bg-[#1E293B]"
                   >
                     Complete & Run AI Analysis

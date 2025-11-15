@@ -3,6 +3,7 @@
 import { TestBench } from "./components/TestBench";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { redirect } from "next/navigation";
+import { AppLayout } from "@/components/AppLayout";
 
 export default function TestBenchPage() {
   const { user, loading } = useAuth();
@@ -20,10 +21,12 @@ export default function TestBenchPage() {
   }
 
   return (
-    <div className="flex-1 flex flex-col overflow-hidden">
-      <div className="flex-1 overflow-y-auto min-h-screen bg-[#F8FAFC]">
-        <TestBench />
+    <AppLayout>
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <div className="flex-1 overflow-y-auto min-h-screen bg-[#F8FAFC]">
+          <TestBench />
+        </div>
       </div>
-    </div>
+    </AppLayout>
   );
 }

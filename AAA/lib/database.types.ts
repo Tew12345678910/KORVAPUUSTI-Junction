@@ -35,7 +35,7 @@ export interface Database {
           organization_name: string;
           regulation_id: string | null;
           regulation_name: string;
-          moe_version: string;
+          moe_version: string | null;
           status: "draft" | "in_progress" | "completed" | "archived";
           start_date: string | null;
           end_date: string | null;
@@ -58,7 +58,7 @@ export interface Database {
           organization_name: string;
           regulation_id?: string | null;
           regulation_name: string;
-          moe_version: string;
+          moe_version?: string | null;
           status?: "draft" | "in_progress" | "completed" | "archived";
           start_date?: string | null;
           end_date?: string | null;
@@ -81,7 +81,7 @@ export interface Database {
           organization_name?: string;
           regulation_id?: string | null;
           regulation_name?: string;
-          moe_version?: string;
+          moe_version?: string | null;
           status?: "draft" | "in_progress" | "completed" | "archived";
           start_date?: string | null;
           end_date?: string | null;

@@ -30,6 +30,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { AppLayout } from "@/components/AppLayout";
 
 interface Regulation {
   id: string;
@@ -170,7 +171,7 @@ export default function RegulationsPage() {
   }
 
   return (
-    <div className="flex-1 flex flex-col overflow-hidden">
+    <AppLayout>
       <div className="flex-1 overflow-y-auto p-8 min-h-screen bg-[#F8FAFC]">
         <div className="max-w-7xl mx-auto space-y-6">
           <div className="flex justify-between items-center">
@@ -186,17 +187,17 @@ export default function RegulationsPage() {
                   variant="outline"
                   onClick={() => setShowDeleteDialog(true)}
                   className="gap-2"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                    Delete All
+                  </Button>
+                )}
+                <Button
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={uploading}
+                  className="gap-2"
                 >
-                  <Trash2 className="w-4 h-4" />
-                  Delete All
-                </Button>
-              )}
-              <Button
-                onClick={() => fileInputRef.current?.click()}
-                disabled={uploading}
-                className="gap-2"
-              >
-                {uploading ? (
+                  {uploading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
                     Uploading...
@@ -310,29 +311,29 @@ export default function RegulationsPage() {
             </div>
           )}
         </div>
-      </div>
 
-      <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Delete All Regulations?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete all{" "}
-              {regulationSources.reduce((sum, source) => sum + source.count, 0)}{" "}
-              regulation(s) from the database.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleDeleteAll}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-            >
-              Delete All
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </div>
+        <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Delete All Regulations?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This action cannot be undone. This will permanently delete all{" "}
+                {regulationSources.reduce((sum, source) => sum + source.count, 0)}{" "}
+                regulation(s) from the database.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction
+                onClick={handleDeleteAll}
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              >
+                Delete All
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </div>
+    </AppLayout>
   );
 }
