@@ -4,6 +4,7 @@ from flask import Blueprint, request, jsonify
 from .storage import save_uploaded_file
 from .services.assessment import assess_requirement
 from .services.pdf_parser import parse_pdf_sections
+from .services.supabase_service import SupabaseService
 import os
 from datetime import datetime
 
@@ -121,7 +122,139 @@ def upload_regulation():
         "pages_info": pages_info
     })
 
+# 4. Insert AI JSON data into Supabase clauses table
+@bp.route("/supabase/insert-clauses", methods=["POST"])
+def insert_clauses_to_supabase():
+    """
+    Insert regulation clauses (AI-generated JSON) into Supabase
+    
+    Expected JSON format:
+    {
+        "clauses": [
+            {
+                "id": "145.A.7(a)(10)",
+                "title": "Regulation 145.A.7(a)(10)",
+                "text": "regulation text...",
+                "type": "IR",
+                "status": "Compliant",
+                "confidence": 0.95,
+                "linked_sections": "section_refs",
+                "findings": 0,
+                "data": {...}
+            },
+            ...
+        ]
+    }
+    """
+    try:
+        data = request.json
+        clauses = data.get("clauses", [])
+        
+        if not clauses:
+            return jsonify({"error": "No clauses data provided"}), 400
+        
+        # Insert into Supabase
+        result = SupabaseService.insert_clauses(clauses)
+        
+        if result.get("success"):
+            return jsonify({
+                "success": True,
+                "message": f"Successfully inserted {result.get('inserted_count')} clauses",
+                "inserted_count": result.get("inserted_count")
+            }), 201
+        else:
+            return jsonify({
+                "success": False,
+                "error": result.get("error")
+            }), 500
+    
+    except Exception as e:
+        return jsonify({
+            "success": False,
+            "error": f"Failed to insert clauses: {str(e)}"
+        }), 500
+
+# 5. Retrieve clauses from Supabase
+@bp.route("/supabase/get-clauses", methods=["GET"])
+def get_clauses_from_supabase():
+    """
+    Retrieve clauses from Supabase with optional filtering
+    
+    Query parameters:
+    - type: filter by type (IR, AMC, GM)
+    - status: filter by status (Compliant, Partial, Missing, Inconclusive)
+    """
+    try:
+        clause_type = request.args.get("type")
+        status = request.args.get("status")
+        
+        filters = {}
+        if clause_type:
+            filters["type"] = clause_type
+        if status:
+            filters["status"] = status
+        
+        result = SupabaseService.get_clauses(filters if filters else None)
+        
+        if result.get("success"):
+            return jsonify({
+                "success": True,
+                "count": result.get("count"),
+                "clauses": result.get("clauses")
+            }), 200
+        else:
+            return jsonify({
+                "success": False,
+                "error": result.get("error")
+            }), 500
+    
+    except Exception as e:
+        return jsonify({
+            "success": False,
+            "error": f"Failed to retrieve clauses: {str(e)}"
+        }), 500
+
+# 6. Update clause status
+@bp.route("/supabase/update-clause/<clause_id>", methods=["PATCH"])
+def update_clause_status(clause_id):
+    """
+    Update a clause in Supabase
+    
+    Expected JSON:
+    {
+        "status": "Compliant",
+        "confidence": 0.95,
+        "findings": 5
+    }
+    """
+    try:
+        data = request.json
+        
+        if not data:
+            return jsonify({"error": "No update data provided"}), 400
+        
+        result = SupabaseService.update_clause(clause_id, data)
+        
+        if result.get("success"):
+            return jsonify({
+                "success": True,
+                "message": f"Successfully updated clause {clause_id}",
+                "updated": result.get("updated")
+            }), 200
+        else:
+            return jsonify({
+                "success": False,
+                "error": result.get("error")
+            }), 500
+    
+    except Exception as e:
+        return jsonify({
+            "success": False,
+            "error": f"Failed to update clause: {str(e)}"
+        }), 500
+
 # TEST
 @bp.route("/ping")
 def ping():
     return "pong"
+
