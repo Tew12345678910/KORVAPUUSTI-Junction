@@ -1,3 +1,5 @@
+# backend_api/routes.py
+
 from flask import Blueprint, request, jsonify
 from .storage import save_uploaded_file
 from .services.assessment import assess_requirement
@@ -30,7 +32,7 @@ def upload_moe():
         # Save the uploaded file
         file_path = save_uploaded_file(file)
 
-        # Parse PDF to extract sections and page-level text/word positions
+        # Parse PDF to extract sections and page-level text/position info
         sections, pages_info = parse_pdf_sections(file_path)
         if not sections:
             return jsonify({"error": "Failed to parse PDF: No text found"}), 400
@@ -44,7 +46,7 @@ def upload_moe():
         "uploadedAt": datetime.utcnow().isoformat() + "Z",
         "sectionCount": len(sections),
         "sections": sections,
-        "pages_info": pages_info  # Page-level text and word position info
+        "pages_info": pages_info  # Page-level text with character positions and bounding boxes
     })
 
 # 2. Audit API endpoint
@@ -60,7 +62,7 @@ def start_audit():
         return jsonify({"error": f"MOE file not found for id {moe_id}"}), 404
 
     try:
-        # Parse PDF to extract sections and page-level text/word positions
+        # Parse PDF to extract sections and page-level text/position info
         sections, pages_info = parse_pdf_sections(file_path)
     except Exception as e:
         return jsonify({"error": f"Failed to parse PDF: {str(e)}"}), 500
@@ -76,5 +78,5 @@ def start_audit():
         "status": "COMPLETED",
         "findings": findings,
         "sectionCount": len(sections),
-        "pages_info": pages_info
+        "pages_info": pages_info  # Page-level text with positions for highlights
     })
