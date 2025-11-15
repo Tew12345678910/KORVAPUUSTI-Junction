@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -22,6 +22,11 @@ import {
 import { Loader2, Pencil } from "lucide-react";
 import { toast } from "sonner";
 
+interface RegulationSource {
+  source: string;
+  count: number;
+}
+
 interface EditAuditDialogProps {
   auditId: string;
   currentData?: {
@@ -40,12 +45,39 @@ export function EditAuditDialog({
 }: EditAuditDialogProps) {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [regulationSources, setRegulationSources] = useState<
+    RegulationSource[]
+  >([]);
+  const [loadingSources, setLoadingSources] = useState(false);
   const [formData, setFormData] = useState({
     title: currentData?.title || "",
     organization: currentData?.organization || "",
     audit_type: currentData?.audit_type || "",
     status: currentData?.status || "draft",
   });
+
+  useEffect(() => {
+    if (open) {
+      fetchRegulationSources();
+    }
+  }, [open]);
+
+  const fetchRegulationSources = async () => {
+    setLoadingSources(true);
+    try {
+      const response = await fetch("/api/regulations/sources");
+      if (!response.ok) {
+        throw new Error("Failed to fetch regulation sources");
+      }
+      const sources = await response.json();
+      setRegulationSources(sources);
+    } catch (error) {
+      console.error("Error fetching regulation sources:", error);
+      toast.error("Failed to load regulation sources");
+    } finally {
+      setLoadingSources(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -135,20 +167,39 @@ export function EditAuditDialog({
                   onValueChange={(value) =>
                     setFormData({ ...formData, audit_type: value })
                   }
+                  disabled={loadingSources}
                 >
-                  <SelectTrigger id="audit_type">
-                    <SelectValue placeholder="Select regulation" />
+                  <SelectTrigger
+                    id="audit_type"
+                    className="w-full [&>span]:truncate [&>span]:block [&>span]:text-left"
+                  >
+                    <SelectValue
+                      placeholder={
+                        loadingSources ? "Loading..." : "Select regulation"
+                      }
+                    />
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="part-145-2024">
-                      Part-145 (2024)
-                    </SelectItem>
-                    <SelectItem value="part-145-2023">
-                      Part-145 (2023)
-                    </SelectItem>
-                    <SelectItem value="part-145-2022">
-                      Part-145 (2022)
-                    </SelectItem>
+                  <SelectContent className="max-w-[450px]">
+                    {regulationSources.length === 0 && !loadingSources ? (
+                      <SelectItem value="no-sources" disabled>
+                        No regulations available
+                      </SelectItem>
+                    ) : (
+                      regulationSources.map((source) => (
+                        <SelectItem
+                          key={source.source}
+                          value={source.source}
+                          className="max-w-full"
+                        >
+                          <span
+                            className="truncate block"
+                            title={`${source.source} (${source.count} clauses)`}
+                          >
+                            {source.source} ({source.count} clauses)
+                          </span>
+                        </SelectItem>
+                      ))
+                    )}
                   </SelectContent>
                 </Select>
               </div>
@@ -166,8 +217,9 @@ export function EditAuditDialog({
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="draft">Draft</SelectItem>
-                    <SelectItem value="in-progress">In Progress</SelectItem>
+                    <SelectItem value="in_progress">In Progress</SelectItem>
                     <SelectItem value="completed">Completed</SelectItem>
+                    <SelectItem value="archived">Archived</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

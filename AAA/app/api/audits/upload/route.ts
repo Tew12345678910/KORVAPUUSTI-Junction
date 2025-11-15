@@ -120,7 +120,7 @@ export async function POST(request: NextRequest) {
 
     // Save file metadata to database
     const { data: fileRecord, error: dbError } = await supabase
-      .from("audit_file")
+      .from("audit_files")
       .insert({
         audit_id: finalAuditId,
         file_name: file.name,

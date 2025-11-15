@@ -56,7 +56,7 @@ export async function PATCH(
     };
     if (title) updateData.title = title;
     if (organization) updateData.organization_name = organization; // Map to correct column
-    // Note: audit_type doesn't exist in schema, so we skip it
+    if (audit_type) updateData.regulation_names = [audit_type]; // Map audit_type to regulation_names array
     if (status) updateData.status = status;
 
     // Update the audit

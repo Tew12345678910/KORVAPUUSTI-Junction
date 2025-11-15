@@ -4,11 +4,11 @@ import { useState, useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Download } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Download, FileText, X } from "lucide-react";
 import { OverviewTab } from "../OverviewTab";
 import { ClauseCoverageTab } from "./ClauseCoverageTab";
 import { QuestionsTab } from "./QuestionsTab";
-import { MOEStructureTab } from "./MOEStructureTab";
 import { ReviewTab } from "./ReviewTab";
 import { FileUploadButton } from "./FileUploadButton";
 import { EditAuditDialog } from "./EditAuditDialog";
@@ -26,13 +26,24 @@ interface AuditData {
   status: string;
 }
 
+interface AuditFile {
+  id: string;
+  file_name: string;
+  file_url: string;
+  file_size: number;
+  file_type: string;
+  created_at: string;
+}
+
 export function AuditDetail({ auditId }: AuditDetailProps) {
   const [activeTab, setActiveTab] = useState("overview");
   const [auditData, setAuditData] = useState<AuditData | null>(null);
+  const [auditFiles, setAuditFiles] = useState<AuditFile[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchAuditData();
+    fetchAuditFiles();
   }, [auditId]);
 
   const fetchAuditData = async () => {
@@ -55,6 +66,51 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
     } finally {
       setLoading(false);
     }
+  };
+
+  const fetchAuditFiles = async () => {
+    try {
+      const supabase = createClient();
+      const { data, error } = await supabase
+        .from("audit_files")
+        .select("id, file_name, file_url, file_size, file_type, created_at")
+        .eq("audit_id", auditId)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Error fetching files:", error);
+        return;
+      }
+
+      setAuditFiles(data || []);
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
+
+  const handleDeleteFile = async (fileId: string) => {
+    try {
+      const supabase = createClient();
+      const { error } = await supabase
+        .from("audit_files")
+        .delete()
+        .eq("id", fileId);
+
+      if (error) {
+        console.error("Error deleting file:", error);
+        return;
+      }
+
+      fetchAuditFiles();
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
+
+  const formatFileSize = (bytes: number) => {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
   };
 
   const getStatusBadge = (status: string) => {
@@ -96,9 +152,16 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
       <div className="border-b bg-white p-6 space-y-2">
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-2xl">
-              {auditData?.title || "Start Your Audit"}
-            </h1>
+            <div className="flex items-center gap-3">
+              <h1 className="text-2xl">
+                {auditData?.title || "Start Your Audit"}
+              </h1>
+              {statusBadge && (
+                <Badge className={statusBadge.className}>
+                  {statusBadge.label}
+                </Badge>
+              )}
+            </div>
             {auditData ? (
               <>
                 <p className="text-muted-foreground">
@@ -119,11 +182,6 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
             )}
           </div>
           <div className="flex items-end justify-between gap-3">
-            {statusBadge && (
-              <Badge className={statusBadge.className}>
-                {statusBadge.label}
-              </Badge>
-            )}
             <div className="flex items-center gap-3 h-10">
               <EditAuditDialog
                 auditId={auditId}
@@ -142,10 +200,14 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
                         status: "draft",
                       }
                 }
+                onSuccess={fetchAuditData}
               />
               <FileUploadButton
                 auditId={auditId}
-                onUploadSuccess={fetchAuditData}
+                onUploadSuccess={() => {
+                  fetchAuditData();
+                  fetchAuditFiles();
+                }}
               />
               <Button
                 variant="outline"
@@ -159,6 +221,52 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
           </div>
         </div>
       </div>
+
+      {auditFiles.length > 0 && (
+        <div className="border-b bg-white px-6 py-4">
+          <div className="flex items-center gap-2 mb-3">
+            <FileText className="w-4 h-4 text-muted-foreground" />
+            <span className="text-sm font-medium">Uploaded Documents</span>
+            <span className="text-sm text-muted-foreground">({auditFiles.length})</span>
+          </div>
+          <div className="flex gap-3 overflow-x-auto pb-2">
+            {auditFiles.map((file) => (
+              <Card key={file.id} className="flex-shrink-0 w-64 relative group hover:shadow-md transition-shadow">
+                <button
+                  onClick={() => handleDeleteFile(file.id)}
+                  className="absolute top-2 right-2 p-1 rounded-full bg-white/80 hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity z-10"
+                  aria-label="Delete file"
+                >
+                  <X className="w-4 h-4 text-red-600" />
+                </button>
+                <a
+                  href={file.file_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block p-4"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="flex-shrink-0 w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center">
+                      <FileText className="w-5 h-5 text-blue-600" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium truncate" title={file.file_name}>
+                        {file.file_name}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {formatFileSize(file.file_size)}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {new Date(file.created_at).toLocaleDateString()}
+                      </p>
+                    </div>
+                  </div>
+                </a>
+              </Card>
+            ))}
+          </div>
+        </div>
+      )}
 
       <Tabs
         value={activeTab}
@@ -189,25 +297,11 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
               Questions
             </TabsTrigger>
             <TabsTrigger
-              value="structure"
-              disabled={auditNotFound}
-              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              MOE structure
-            </TabsTrigger>
-            <TabsTrigger
               value="review"
               disabled={auditNotFound}
               className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Review
-            </TabsTrigger>
-            <TabsTrigger
-              value="notes"
-              disabled={auditNotFound}
-              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Notes
             </TabsTrigger>
           </TabsList>
         </div>
@@ -234,16 +328,8 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
           <TabsContent value="questions" className="m-0 h-full">
             <QuestionsTab />
           </TabsContent>
-          <TabsContent value="structure" className="m-0 h-full">
-            <MOEStructureTab />
-          </TabsContent>
           <TabsContent value="review" className="m-0 h-full">
             <ReviewTab auditId={auditId} />
-          </TabsContent>
-          <TabsContent value="notes" className="m-0 h-full p-8">
-            <div className="text-center text-muted-foreground">
-              Notes coming soon
-            </div>
           </TabsContent>
         </div>
       </Tabs>
