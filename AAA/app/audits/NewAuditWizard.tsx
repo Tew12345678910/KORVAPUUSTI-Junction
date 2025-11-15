@@ -32,20 +32,13 @@ interface NewAuditWizardProps {
   onComplete: (auditId: string) => void;
 }
 
-interface Organization {
-  id: string;
-  name: string;
-  code: string;
-  description?: string;
-}
-
 export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
   const [step, setStep] = useState(1);
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisProgress, setAnalysisProgress] = useState(0);
-  const [organizations, setOrganizations] = useState<Organization[]>([]);
-  const [isLoadingOrgs, setIsLoadingOrgs] = useState(true);
+  const [createdAuditId, setCreatedAuditId] = useState<string | null>(null);
+  const [isCreatingAudit, setIsCreatingAudit] = useState(false);
 
   const [formData, setFormData] = useState({
     organisation: "",
@@ -55,62 +48,128 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
     useBaseline: false,
   });
 
-  useEffect(() => {
-    async function fetchOrganizations() {
-      setIsLoadingOrgs(true);
-      try {
-        const supabase = createClient();
-        const { data, error } = await supabase
-          .from("organizations")
-          .select("*")
-          .order("name", { ascending: true });
-
-        if (error) {
-          console.error("Error fetching organizations:", error);
-        } else if (data) {
-          setOrganizations(data);
-        }
-      } catch (error) {
-        console.error("Error fetching organizations:", error);
-      } finally {
-        setIsLoadingOrgs(false);
-      }
-    }
-
-    fetchOrganizations();
-  }, []);
-
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       setUploadedFile(e.target.files[0]);
     }
   };
 
-  const handleCreateAudit = () => {
-    setIsAnalyzing(true);
-    setAnalysisProgress(0);
+  const handleCreateProject = async () => {
+    setIsCreatingAudit(true);
+    try {
+      const supabase = createClient();
 
-    const steps = [
-      { progress: 25, delay: 800 },
-      { progress: 50, delay: 1200 },
-      { progress: 75, delay: 1000 },
-      { progress: 100, delay: 800 },
-    ];
+      // Get current user
+      const {
+        data: { user },
+        error: authError,
+      } = await supabase.auth.getUser();
 
-    steps.forEach((stepData, index) => {
-      setTimeout(
-        () => {
-          setAnalysisProgress(stepData.progress);
-          if (stepData.progress === 100) {
-            setTimeout(() => {
-              setIsAnalyzing(false);
-              onComplete("AUD-2024-004");
-            }, 500);
-          }
-        },
-        steps.slice(0, index).reduce((acc, s) => acc + s.delay, stepData.delay)
-      );
-    });
+      if (authError || !user) {
+        console.error("Authentication error:", authError);
+        alert("Please log in to create an audit.");
+        return;
+      }
+
+      // Generate audit ID
+      const auditId = `AUD-${Date.now()}`;
+
+      // Create audit in database
+      const { data: newAudit, error: insertError } = await supabase
+        .from("audits")
+        .insert({
+          id: auditId,
+          user_id: user.id,
+          title: formData.title,
+          organization_name: formData.organisation,
+          regulation_name: formData.regulation,
+          moe_version: formData.moeVersion || "v1.0",
+          status: "draft",
+          total_clauses: 0,
+          compliant_clauses: 0,
+          partial_clauses: 0,
+          missing_clauses: 0,
+          inconclusive_clauses: 0,
+        })
+        .select()
+        .single();
+
+      if (insertError) {
+        console.error("Error creating audit:", insertError);
+        alert(`Failed to create audit: ${insertError.message}`);
+        return;
+      }
+
+      console.log("Created audit:", newAudit);
+      setCreatedAuditId(newAudit.id);
+      setStep(2);
+    } catch (error) {
+      console.error("Error creating audit:", error);
+      alert("An unexpected error occurred. Please try again.");
+    } finally {
+      setIsCreatingAudit(false);
+    }
+  };
+
+  const handleCompleteAudit = async () => {
+    if (!createdAuditId) return;
+
+    try {
+      // Update MOE version if provided
+      if (formData.moeVersion || uploadedFile) {
+        const supabase = createClient();
+
+        const updateData: any = {};
+        if (formData.moeVersion) {
+          updateData.moe_version = formData.moeVersion;
+        }
+
+        const { error: updateError } = await supabase
+          .from("audits")
+          .update(updateData)
+          .eq("id", createdAuditId);
+
+        if (updateError) {
+          console.error("Error updating audit:", updateError);
+        }
+      }
+
+      if (uploadedFile) {
+        // Analyze the uploaded file
+        setIsAnalyzing(true);
+        setAnalysisProgress(0);
+
+        const steps = [
+          { progress: 25, delay: 800 },
+          { progress: 50, delay: 1200 },
+          { progress: 75, delay: 1000 },
+          { progress: 100, delay: 800 },
+        ];
+
+        steps.forEach((stepData, index) => {
+          setTimeout(
+            () => {
+              setAnalysisProgress(stepData.progress);
+              if (stepData.progress === 100) {
+                setTimeout(() => {
+                  setIsAnalyzing(false);
+                  onComplete(createdAuditId);
+                }, 500);
+              }
+            },
+            steps
+              .slice(0, index)
+              .reduce((acc, s) => acc + s.delay, stepData.delay)
+          );
+        });
+      } else {
+        // Complete without file
+        onComplete(createdAuditId);
+      }
+    } catch (error) {
+      console.error("Error completing audit:", error);
+      alert("An error occurred while completing the audit.");
+    }
   };
 
   return (
@@ -118,12 +177,12 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
       <Card className="border-0 shadow-none">
         <CardHeader>
           <CardTitle>
-            {step === 1 ? "Create new audit" : "Upload MOE manual"}
+            {step === 1 ? "Create new audit" : "Upload MOE manual (optional)"}
           </CardTitle>
           <CardDescription>
             {step === 1
-              ? "Step 1 of 2 - Enter audit information"
-              : "Step 2 of 2 - Upload the organisation's MOE manual"}
+              ? "Step 1 of 2 - Enter audit information to create the project"
+              : "Step 2 of 2 - Upload MOE manual now or skip to add it later"}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -131,30 +190,14 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
             <>
               <div className="space-y-2">
                 <Label htmlFor="organisation">Organisation</Label>
-                <Select
+                <Input
+                  id="organisation"
+                  placeholder="Enter organisation name"
                   value={formData.organisation}
-                  onValueChange={(value) =>
-                    setFormData({ ...formData, organisation: value })
+                  onChange={(e) =>
+                    setFormData({ ...formData, organisation: e.target.value })
                   }
-                  disabled={isLoadingOrgs}
-                >
-                  <SelectTrigger id="organisation">
-                    <SelectValue
-                      placeholder={
-                        isLoadingOrgs
-                          ? "Loading organizations..."
-                          : "Select organisation"
-                      }
-                    />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {organizations.map((org) => (
-                      <SelectItem key={org.id} value={org.code}>
-                        {org.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                />
               </div>
 
               <div className="space-y-2">
@@ -199,22 +242,27 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
                   Back
                 </Button>
                 <Button
-                  onClick={() => setStep(2)}
+                  onClick={handleCreateProject}
                   disabled={
                     !formData.organisation ||
                     !formData.title ||
-                    !formData.regulation
+                    !formData.regulation ||
+                    isCreatingAudit
                   }
                   className="bg-[#0F172A] hover:bg-[#1E293B]"
                 >
-                  Next
+                  {isCreatingAudit ? "Creating..." : "Create Project"}
                 </Button>
               </div>
             </>
           ) : (
             <>
               <div className="space-y-4">
-                <Label>MOE Manual (PDF)</Label>
+                <Label>MOE Manual (PDF) - Optional</Label>
+                <p className="text-sm text-muted-foreground">
+                  Upload the MOE manual now to run AI analysis, or skip this
+                  step and add it later.
+                </p>
                 <div
                   className="border-2 border-dashed rounded-xl p-12 text-center hover:border-primary/50 transition-colors cursor-pointer"
                   onClick={() =>
@@ -287,13 +335,22 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
                 <Button variant="outline" onClick={() => setStep(1)}>
                   Back
                 </Button>
-                <Button
-                  onClick={handleCreateAudit}
-                  disabled={!uploadedFile || !formData.moeVersion}
-                  className="bg-[#0F172A] hover:bg-[#1E293B]"
-                >
-                  Create audit & run AI analysis
-                </Button>
+                {!uploadedFile ? (
+                  <Button
+                    onClick={handleCompleteAudit}
+                    className="bg-[#0F172A] hover:bg-[#1E293B]"
+                  >
+                    Skip & Complete
+                  </Button>
+                ) : (
+                  <Button
+                    onClick={handleCompleteAudit}
+                    disabled={!formData.moeVersion}
+                    className="bg-[#0F172A] hover:bg-[#1E293B]"
+                  >
+                    Complete & Run AI Analysis
+                  </Button>
+                )}
               </div>
             </>
           )}
