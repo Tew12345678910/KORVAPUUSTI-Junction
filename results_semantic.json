@@ -1,0 +1,772 @@
+[
+  {
+    "reg_id": "145.A.7(a)(10)",
+    "label": "allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "1.4.1 Vastuullinen johtaja\n**_1.4.1_**  **_Vastuullinen johtaja_**  \n§ vastaa organisaation toiminnasta ja toimiluvista,  \n§ vastaa organisaation toiminnasta ja toimiluvista,  \n§ vastaa, että huollot voidaan rahoittaa ja tehdä normien mukaisesti,  \n§ vastaa, että huollot voidaan rahoittaa ja tehdä normien mukaisesti,  \n§ vastaa organisaation turvallisuus- ja laatupolitiikasta,  \n§ vastaa organisaation turvallisuus- ja laatupolitiikasta,  \n§ vastaa NAA:n ilmoittaminen havaintopoikkeamien käsittel",
+    "fix_suggestion": "No conflicts detected between regulation and MOE.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 1,
+        "snippet": "1.8 YLEISKUVAUS TOIMITILOISTA",
+        "semantic_score": 0.95,
+        "relevance_reason": "This section directly addresses the validity of the approval and the continuous compliance with Part-145 requirements, which is the core of the regulation.",
+        "match_score": 0.95
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 12,
+        "snippet": "1.4.3 Teknillinen johtaja\n**_1.4.3_**  **_Teknillinen johtaja_**  \n§ vastaa korjaamo-, linja- ja laitehuolloista kokonaisuudessaan (ml. sopimukset),  \n§ vastaa korjaamo-, linja- ja laitehuolloista kokonaisuudessaan (ml. sopimukset),  \n§ vastaa, että huollot tehdään hyväksyttyjen normien ja menetelmien mukaisesti,  \n§ vastaa organisaation työnlaajuusstatuksen ja -valmiuksien ylläpidosta,  \n§ vastaa organisaation työnlaajuusstatuksen ja -valmiuksien ylläpidosta,  \n§ vastaa henkilöstön koulutuksesta, pätevyydestä ja riittävyydestä tehtävään työhön,  \n§ vastaa henkilöstön koulutuksesta, pätevyydestä ja riittävyydestä tehtävään työhön,  \n§ vastaa koulutussuunnittelusta ja -seurannasta,  \n§ vastaa koulutussuunnittelusta ja -seurannasta,  \n§ vastaa tyyppikoulutuksen työharjoittelun järjestämisest",
+        "semantic_score": 0.85,
+        "relevance_reason": "The Technical Manager is responsible for maintenance standards and capabilities, which are directly affected by amendments and changes requiring competent authority approval.",
+        "match_score": 0.85
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 11,
+        "snippet": "1.4.1 Vastuullinen johtaja\n**_1.4.1_**  **_Vastuullinen johtaja_**  \n§ vastaa organisaation toiminnasta ja toimiluvista,  \n§ vastaa organisaation toiminnasta ja toimiluvista,  \n§ vastaa, että huollot voidaan rahoittaa ja tehdä normien mukaisesti,  \n§ vastaa, että huollot voidaan rahoittaa ja tehdä normien mukaisesti,  \n§ vastaa organisaation turvallisuus- ja laatupolitiikasta,  \n§ vastaa organisaation turvallisuus- ja laatupolitiikasta,  \n§ vastaa NAA:n ilmoittaminen havaintopoikkeamien käsittelystä ja toimenpiteistä,  \n§ vastaa viime kädessä kaikkien laatupoikkeamien käsittelystä ja korjaavien toimien tekemisestä,  \n§ vastaa viime kädessä kaikkien laatupoikkeamien käsittelystä ja korjaavien toimien tekemisestä,  \n§ vastaa toiminnan edellyttämästä yhteydenpidosta ilmailuviranomaisiin.",
+        "semantic_score": 0.8,
+        "relevance_reason": "The Accountable Manager is responsible for the organization's operations and approvals, including notifying the NAA of deviations, which relates to the amendment approval process.",
+        "match_score": 0.8
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 13,
+        "snippet": "1.4.4 Laatupäällikkö\n**_1.4.4_**  **_Laatupäällikkö_**  \n§ vastaa vaatimusten mukaisuuden valvonnasta,  \n§ vastaa vaatimusten mukaisuuden valvonnasta,  \n§ vastaa organisaation laatujärjestelmästä ja sen palautejärjestelmän valvonnasta,  \n§ vastaa organisaation laatujärjestelmästä ja sen palautejärjestelmän valvonnasta,  \n§ vastaa laatusuunnitelman laatimisesta ja toteutuksesta (ml. laatukoulutus),  \n§ vastaa laatusuunnitelman laatimisesta ja toteutuksesta (ml. laatukoulutus),  \n§ vastaa laaduntarkastuksista ja auditointien järjestämisestä,  \n§ vastaa laaduntarkastuksista ja auditointien järjestämisestä,  \n§ vastaa laatukokousten järjestämisestä (3.1.2c),  \n§ vastaa laatukokousten järjestämisestä (3.1.2c),  \n§ vastaa korjaavien toimien valvonnasta ja tarvittaessa niiden tekemisten kiirehtim",
+        "semantic_score": 0.75,
+        "relevance_reason": "The Quality Manager is responsible for compliance monitoring and the quality system, which ensures that amendments are properly implemented and controlled.",
+        "match_score": 0.75
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 7,
+        "snippet": "1.9.1 Organisaation huoltovalmiudet ja niiden määrittäminen\nHuoltovalmiuksilla tarkoitetaan huolto-organisaation kykyä tehdä huoltoja...",
+        "semantic_score": 0.65,
+        "relevance_reason": "This section defines maintenance capabilities, which are directly related to the scope of work and any changes that might require approval.",
+        "match_score": 0.65
+      }
+    ],
+    "confidence": 1.0,
+    "issue": null,
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 1,
+        "similarity_score": 0.95,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Any amendments that are not included in the scope of the procedure referred to in point (a)(10), as well as any amendments related to the changes listed in point 145.A.85(a), shall be approved by the competent authority.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: Approval by the competent authority for amendments not in the scope of procedure (a)(10) and amendments related to changes listed in 145.A.85(a).\n- MOE states: '1.8 YLEISKUVAUS TOIMITILOISTA' (General Description of Facilities).\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The regulation's topic is the *approval process for specific types of organizational amendments and changes by the competent authority*.\n- The MOE section's topic is the *general description of the organization's physical facilities*.\n- These two topics are entirely unrelated. There is no semantic equivalence between 'amendment approval by competent authority' and 'description of facilities'. The MOE section 1.8 does not assign organizational responsibility or establish a process that would naturally cover the requirement for competent authority approval of amendments.\n- Therefore, the topics do not match.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Since the topics do not match, a direct comparison of requirements for contradiction or stricter compliance is not applicable.\n\nSTEP 4 - FINAL CHECK:\n- The regulation explicitly requires a process for competent authority approval of certain amendments. The MOE section provided is completely silent on this topic, focusing instead on physical facilities. This constitutes a clear gap.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      },
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 12,
+        "similarity_score": 0.85,
+        "ai_analysis": "DEBUG - AI response: ```json\n{\n  \"has_issue\": true,\n  \"issue_type\": \"gap\",\n  \"regulation_requirement\": \"Any amendments that are not included in the scope of the procedure referred to in point (a)(10), as well as any amendments related to the changes listed in point 145.A.85(a), shall be approved by the competent authority.\",\n  \"moe_requirement\": \"Technical Manager is responsible for maintaining the organization's scope of work status and capabilities. (vastaa organisaation työnlaajuusstatuksen ja -valmiuksien ylläpi",
+        "issue_detected": false,
+        "ai_confidence": 0.0
+      },
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 11,
+        "similarity_score": 0.8,
+        "ai_analysis": "ISSUE TYPE: NONE\nREGULATION REQUIREMENT: Any amendments that are not included in the scope of the procedure referred to in point (a)(10), as well as any amendments related to the changes listed in point 145.A.85(a), shall be approved by the competent authority.\nMOE REQUIREMENT: Vastuullinen johtaja... vastaa organisaation toiminnasta ja toimiluvista... vastaa toiminnan edellyttämästä yhteydenpidosta ilmailuviranomaisiin. (Accountable Manager... is responsible for the organization's operations and operating licenses/approvals... is responsible for communication with aviation authorities as required by operations.)\nTOPICS MATCH: True\nANALYSIS: 1) Topics match: The regulation requires that certain amendments shall be approved by the competent authority. The MOE assigns the Accountable Manager responsibility for the organization's operating licenses/approvals and for communication with aviation authorities as required by operations. These responsibilities semantically cover the need to interact with the authority for approvals of changes/amendments. \n2) Exact requirements: The regulation specifies 'shall be approved by the competent authority'. The MOE assigns organizational responsibility for 'operating licenses/approvals' and 'communication with aviation authorities'. \n3) Why compliant: The MOE substantially addresses the requirement by assigning the Accountable Manager the responsibility for managing the organization's approvals and communicating with aviation authorities. This high-level responsibility ensures that the necessary approvals for amendments, as required by the regulation, would be sought and obtained through the established communication channels and oversight of the Accountable Manager. This is a compliant way of addressing the requirement through organizational responsibility, as it establishes the mechanism for ensuring compliance with authority approval processes.",
+        "issue_detected": false,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.10",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "1.2 TURVALLISUUS- JA LAATUPOLITIIKKA\n**1.2**  **TURVALLISUUS- JA LAATUPOLITIIKKA**\n\n|     |     |\n| --- | --- |\n|     |     |\n\n\\*\\* \\*\\*",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Near miss is an event in which an occurrence to be mandat\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: A definition of 'near miss' and implies a mandatory action or handling for such occurrences, though the text is incomplete.\n- MOE states: '1.2 TURVALLISUUS- JA LAATUPOLITIIKKA' (1.2 SAFETY AND QUALITY POLICY). The MOE section provides only a title and no content regarding near misses, their definition, or any mandatory actions related to them.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The regulation explicitly introduces the topic of 'near miss' and a mandatory aspect. While the MOE has a section titled 'Safety and Quality Policy', the provided MOE text contains no actual policy content, procedures, responsibilities, or even a general statement that addresses 'near miss' events or their mandatory handling. Therefore, the MOE is completely silent on the specific requirement of defining and mandating action for near misses.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Since the MOE is completely silent on the specific topic and requirement of 'near miss' handling, there is nothing to compare.\n\nSTEP 4 - FINAL CHECK:\n- The regulation mentions a specific topic ('near miss' and mandatory action), but the MOE is completely silent on this specific topic, providing only a general section title without any relevant content. This constitutes a GAP.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 11,
+        "snippet": "1.4.1 Vastuullinen johtaja\n**_1.4.1_**  **_Vastuullinen johtaja_**  \n§ vastaa organisaation toiminnasta ja toimiluvista,  \n§ vastaa organisaation toiminnasta ja toimiluvista,  \n§ vastaa, että huollot voidaan rahoittaa ja tehdä normien mukaisesti,  \n§ vastaa, että huollot voidaan rahoittaa ja tehdä normien mukaisesti,  \n§ vastaa organisaation turvallisuus- ja laatupolitiikasta,  \n§ vastaa organisaation turvallisuus- ja laatupolitiikasta,  \n§ vastaa NAA:n ilmoittaminen havaintopoikkeamien käsittelystä ja toimenpiteistä,  \n§ vastaa viime kädessä kaikkien laatupoikkeamien käsittelystä ja korjaavien toimien tekemisestä,  \n§ vastaa viime kädessä kaikkien laatupoikkeamien käsittelystä ja korjaavien toimien tekemisestä,  \n§ vastaa toiminnan edellyttämästä yhteydenpidosta ilmailuviranomaisiin.",
+        "semantic_score": 0.85,
+        "relevance_reason": "Vastuullinen johtaja (Responsible Manager) is responsible for reporting deviations to the NAA, which would include near misses. This section covers the responsibilities of the Responsible Manager.",
+        "match_score": 0.85
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 3,
+        "snippet": "1.2 TURVALLISUUS- JA LAATUPOLITIIKKA\n**1.2**  **TURVALLISUUS- JA LAATUPOLITIIKKA**\n\n|     |     |\n| --- | --- |\n|     |     |\n\n\\*\\* \\*\\*",
+        "semantic_score": 0.75,
+        "relevance_reason": "Turvallisuus- ja laatupolitiikka (Safety and Quality Policy) is relevant because near miss reporting is a key component of a robust safety policy.",
+        "match_score": 0.75
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 6,
+        "snippet": "1.3.1 Vastuullinen johtaja\n**_1.3.1_**  **_Vastuullinen johtaja_**  \nAnonyymi Oy on nimittänyt Johannes Johtaja Part-145.A.30a mukaiseksi vastuulliseksi johtajaksi.",
+        "semantic_score": 0.7,
+        "relevance_reason": "Vastuullinen johtaja (Responsible Manager) is the person ultimately accountable, so their role is relevant.",
+        "match_score": 0.7
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 4,
+        "snippet": "1.3 JOHTOTASON HENKILÖKUNTA\n**1.3**  **JOHTOTASON HENKILÖKUNTA**",
+        "semantic_score": 0.65,
+        "relevance_reason": "Johtotason henkilökunta (Management Personnel) generally covers the people responsible for safety-related issues.",
+        "match_score": 0.65
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 10,
+        "snippet": "1.4 JOHTOTASON HENKILÖSTÖN TEHTÄVÄT JA VASTUUT\n**1.4**  **JOHTOTASON HENKILÖSTÖN TEHTÄVÄT JA VASTUUT**",
+        "semantic_score": 0.6,
+        "relevance_reason": "Johtotason henkilöstön tehtävät ja vastuut (Tasks and Responsibilities of Management Personnel) is relevant as it outlines who is responsible for what.",
+        "match_score": 0.6
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Near miss is an event in which an occurrence to be mandat\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: A definition of 'near miss' and implies a mandatory action or handling for such occurrences, though the text is incomplete.\n- MOE states: '1.2 TURVALLISUUS- JA LAATUPOLITIIKKA' (1.2 SAFETY AND QUALITY POLICY). The MOE section provides only a title and no content regarding near misses, their definition, or any mandatory actions related to them.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The regulation explicitly introduces the topic of 'near miss' and a mandatory aspect. While the MOE has a section titled 'Safety and Quality Policy', the provided MOE text contains no actual policy content, procedures, responsibilities, or even a general statement that addresses 'near miss' events or their mandatory handling. Therefore, the MOE is completely silent on the specific requirement of defining and mandating action for near misses.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Since the MOE is completely silent on the specific topic and requirement of 'near miss' handling, there is nothing to compare.\n\nSTEP 4 - FINAL CHECK:\n- The regulation mentions a specific topic ('near miss' and mandatory action), but the MOE is completely silent on this specific topic, providing only a general section title without any relevant content. This constitutes a GAP.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 11,
+        "similarity_score": 0.85,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Near miss is an event in which an occurrence to be mandat\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: The regulation, despite being incomplete, clearly introduces the topic of 'near miss' events and implies a mandated action or system for them. The MOE section details the Accountable Manager's responsibilities, including handling 'observed deviations' (havaintopoikkeamien) and 'quality deviations' (laatupoikkeamien), and notifying the NAA. However, following the precedent set in Example 11, 'quality deviations' (and by extension, general 'observed deviations') are not semantically equivalent to the specific safety concept of 'near-miss events'. The MOE is silent on the specific requirement for handling or reporting 'near miss' events, thus creating a gap.",
+        "issue_detected": true,
+        "ai_confidence": 0.9
+      },
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 3,
+        "similarity_score": 0.75,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Near miss is an event in which an occurrence to be mandat\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: A definition of 'near miss' and implies a mandatory action or handling for such occurrences, though the text is incomplete.\n- MOE states: '1.2 TURVALLISUUS- JA LAATUPOLITIIKKA' (1.2 SAFETY AND QUALITY POLICY). The MOE section provides only a title and no content regarding near misses, their definition, or any mandatory actions related to them.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The regulation explicitly introduces the topic of 'near miss' and a mandatory aspect. While the MOE has a section titled 'Safety and Quality Policy', the provided MOE text contains no actual policy content, procedures, responsibilities, or even a general statement that addresses 'near miss' events or their mandatory handling. Therefore, the MOE is completely silent on the specific requirement of defining and mandating action for near misses.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Since the MOE is completely silent on the specific topic and requirement of 'near miss' handling, there is nothing to compare.\n\nSTEP 4 - FINAL CHECK:\n- The regulation mentions a specific topic ('near miss' and mandatory action), but the MOE is completely silent on this specific topic, providing only a general section title without any relevant content. This constitutes a GAP.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      },
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 6,
+        "similarity_score": 0.7,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Near miss is an event in which an occurrence to be mandat (implies a mandatory requirement/definition for near miss events)\nMOE REQUIREMENT: Anonyymi Oy has appointed Johannes Johtaja as the accountable manager in accordance with Part-145.A.30a. (Original: Anonyymi Oy on nimittänyt Johannes Johtaja Part-145.A.30a mukaiseksi vastuulliseksi johtajaksi.)\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) The Regulation introduces the topic of 'near miss' events and implies a mandatory requirement related to them (e.g., definition, reporting, handling). The MOE section, when translated, states that Anonyymi Oy has appointed Johannes Johtaja as the accountable manager in accordance with Part-145.A.30a.\n2) The topics do not match. The Regulation is about 'near miss' events. The MOE is about the appointment of an 'Accountable Manager'. These are distinct concepts.\n3) The MOE is completely silent on the topic of 'near miss' events, their definition, or any mandatory actions related to them. It does not establish any procedures, responsibilities, or semantic equivalents for handling 'near miss' events. This falls under the rule: 'REGULATION MENTIONS TOPIC + MOE SILENT ON TOPIC = GAP'.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      },
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 4,
+        "similarity_score": 0.65,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Near miss is an event in which an occurrence to be mandat (implies a mandatory action/requirement related to near-miss events)\nMOE REQUIREMENT: 1.3 JOHTOTASON HENKILÖKUNTA (Management Level Personnel) - No specific requirement related to near-miss events is stated.\nTOPICS MATCH: False\nANALYSIS: 1) The regulation text, though incomplete, clearly introduces the topic of 'near miss' and implies a mandatory action or requirement related to such events. 2) The MOE section '1.3 JOHTOTASON HENKILÖKUNTA' (Management Level Personnel) is merely a heading for an organizational section. It is completely silent on the topic of 'near miss' events, their definition, reporting, or any mandatory actions related to them. 3) Since the regulation mentions a topic (near-miss events and implied mandatory action) and the MOE is entirely silent on this topic, it constitutes a GAP.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      },
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 10,
+        "similarity_score": 0.6,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Near miss is an event in which an occurrence to be mandat (implying mandatory action/reporting for near misses)\nMOE REQUIREMENT: Not addressed. The MOE section title is '1.4 JOHTOTASON HENKILÖSTÖN TEHTÄVÄT JA VASTUUT' (1.4 MANAGEMENT LEVEL PERSONNEL DUTIES AND RESPONSIBILITIES).\nTOPICS MATCH: False\nANALYSIS: 1) The regulation introduces the concept of a 'near miss' and implies a mandatory requirement related to such occurrences. This falls under safety management, incident reporting, or occurrence management. 2) The MOE section, as provided, is titled 'MANAGEMENT LEVEL PERSONNEL DUTIES AND RESPONSIBILITIES'. While near-miss reporting could be a duty, the MOE text itself is completely silent on the specific topic of 'near miss' events, occurrences, reporting systems, or any related safety management processes. It does not establish any procedures, assign specific responsibilities for near-miss handling, or even mention the concept. 3) Therefore, the MOE is completely silent on the topic of near misses and their mandatory handling, which the regulation introduces. This constitutes a GAP.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.15",
+    "label": "allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "1.4.4 Laatupäällikkö\n**_1.4.4_**  **_Laatupäällikkö_**  \n§ vastaa vaatimusten mukaisuuden valvonnasta,  \n§ vastaa vaatimusten mukaisuuden valvonnasta,  \n§ vastaa organisaation laatujärjestelmästä ja sen palautejärjestelmän valvonnasta,  \n§ vastaa organisaation laatujärjestelmästä ja sen palautejärjestelmän valvonnasta,  \n§ vastaa laatusuunnitelman laatimisesta ja toteutuksesta (ml. laatukoulutus),  \n§ vastaa laatusuunnitelman laatimisesta ja toteutuksesta (ml. laatukoulutus),  \n§ vastaa laadunta",
+    "fix_suggestion": "No conflicts detected between regulation and MOE.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 1,
+        "snippet": "1.0 TOIMILUVAN VOIMASSAOLO\n**1.0**  **TOIMILUVAN VOIMASSAOLO**  \nHuolto-organisaatio huolehtii, että seuraavat toimilupaehdot (145.A.90) täytetään jatkuvasti:  \n§ toimitaan jatkuvasti Part-145:n vaatimusten mukaan,  \n§ EASA:n ja NAA:n tarkastajilla on aina oikeus päästä tarkastamaan organisaatio ja toimipaikat,  \n§ EASA:n ja NAA:n tarkastajilla on aina oikeus päästä tarkastamaan organisaatio ja toimipaikat,  \n§ toimilupaa ei ole luovutettu tai peruutettu (peruutettu lupa palautetaan NAA:lle),  \n§ toimilupaa ei ole luovutettu tai peruutettu (peruutettu lupa palautetaan NAA:lle),  \n§ NAA:n ilmoittamien havaintojen (145.A.95c) käsittely tehdään NAA:ta tyydyttävällä tavalla (tarkemmin kohdassa 3.3.3).  \n§ NAA:n ilmoittamien havaintojen (145.A.95c) käsittely tehdään NAA:ta tyydyttävällä tavalla",
+        "semantic_score": 0.95,
+        "relevance_reason": "Addresses the organization's responsibility to continuously meet Part-145 requirements, which is crucial for maintaining the certificate.",
+        "match_score": 0.95
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 1,
+        "snippet": "1.8 YLEISKUVAUS TOIMITILOISTA",
+        "semantic_score": 0.9,
+        "relevance_reason": "Covers the validity of the authorization, directly related to maintaining the certificate.",
+        "match_score": 0.9
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 11,
+        "snippet": "1.4.1 Vastuullinen johtaja\n**_1.4.1_**  **_Vastuullinen johtaja_**  \n§ vastaa organisaation toiminnasta ja toimiluvista,  \n§ vastaa organisaation toiminnasta ja toimiluvista,  \n§ vastaa, että huollot voidaan rahoittaa ja tehdä normien mukaisesti,  \n§ vastaa, että huollot voidaan rahoittaa ja tehdä normien mukaisesti,  \n§ vastaa organisaation turvallisuus- ja laatupolitiikasta,  \n§ vastaa organisaation turvallisuus- ja laatupolitiikasta,  \n§ vastaa NAA:n ilmoittaminen havaintopoikkeamien käsittelystä ja toimenpiteistä,  \n§ vastaa viime kädessä kaikkien laatupoikkeamien käsittelystä ja korjaavien toimien tekemisestä,  \n§ vastaa viime kädessä kaikkien laatupoikkeamien käsittelystä ja korjaavien toimien tekemisestä,  \n§ vastaa toiminnan edellyttämästä yhteydenpidosta ilmailuviranomaisiin.",
+        "semantic_score": 0.85,
+        "relevance_reason": "Details the Accountable Manager's responsibilities, including ensuring compliance and reporting deviations, which are essential for the application and maintenance of the certificate.",
+        "match_score": 0.85
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 12,
+        "snippet": "1.4.3 Teknillinen johtaja\n**_1.4.3_**  **_Teknillinen johtaja_**  \n§ vastaa korjaamo-, linja- ja laitehuolloista kokonaisuudessaan (ml. sopimukset),  \n§ vastaa korjaamo-, linja- ja laitehuolloista kokonaisuudessaan (ml. sopimukset),  \n§ vastaa, että huollot tehdään hyväksyttyjen normien ja menetelmien mukaisesti,  \n§ vastaa organisaation työnlaajuusstatuksen ja -valmiuksien ylläpidosta,  \n§ vastaa organisaation työnlaajuusstatuksen ja -valmiuksien ylläpidosta,  \n§ vastaa henkilöstön koulutuksesta, pätevyydestä ja riittävyydestä tehtävään työhön,  \n§ vastaa henkilöstön koulutuksesta, pätevyydestä ja riittävyydestä tehtävään työhön,  \n§ vastaa koulutussuunnittelusta ja -seurannasta,  \n§ vastaa koulutussuunnittelusta ja -seurannasta,  \n§ vastaa tyyppikoulutuksen työharjoittelun järjestämisest",
+        "semantic_score": 0.8,
+        "relevance_reason": "Outlines the responsibilities of the Technical Manager, including ensuring maintenance is performed according to approved standards and maintaining the organization's capabilities, both vital for certification.",
+        "match_score": 0.8
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 13,
+        "snippet": "1.4.4 Laatupäällikkö\n**_1.4.4_**  **_Laatupäällikkö_**  \n§ vastaa vaatimusten mukaisuuden valvonnasta,  \n§ vastaa vaatimusten mukaisuuden valvonnasta,  \n§ vastaa organisaation laatujärjestelmästä ja sen palautejärjestelmän valvonnasta,  \n§ vastaa organisaation laatujärjestelmästä ja sen palautejärjestelmän valvonnasta,  \n§ vastaa laatusuunnitelman laatimisesta ja toteutuksesta (ml. laatukoulutus),  \n§ vastaa laatusuunnitelman laatimisesta ja toteutuksesta (ml. laatukoulutus),  \n§ vastaa laaduntarkastuksista ja auditointien järjestämisestä,  \n§ vastaa laaduntarkastuksista ja auditointien järjestämisestä,  \n§ vastaa laatukokousten järjestämisestä (3.1.2c),  \n§ vastaa laatukokousten järjestämisestä (3.1.2c),  \n§ vastaa korjaavien toimien valvonnasta ja tarvittaessa niiden tekemisten kiirehtim",
+        "semantic_score": 0.75,
+        "relevance_reason": "Describes the Quality Manager's role in compliance monitoring and the quality system, which are key components of demonstrating compliance for certification.",
+        "match_score": 0.75
+      }
+    ],
+    "confidence": 1.0,
+    "issue": null,
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 1,
+        "similarity_score": 0.95,
+        "ai_analysis": "DEBUG - AI response: ```json\n{\n  \"has_issue\": true,\n  \"issue_type\": \"gap\",\n  \"regulation_requirement\": \"Applicants for an initial certificate pursuant to this Annex shall provide the competent authority with: 1. the results of a pre-audit performed by the organisation against the applicable requirements provided for in Annex I (Part-M), Annex Vb (Part-ML) and this Annex; 2. documentation demonstrating how they will comply with the requirements established in this Regulation.\",\n  \"moe_requirement\": \"Not addressed\",\n ",
+        "issue_detected": false,
+        "ai_confidence": 0.0
+      },
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 1,
+        "similarity_score": 0.9,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Applicants for an initial certificate pursuant to this Annex shall provide the competent authority with: 1. the results of a pre-audit performed by the organisation against the applicable requirements provided for in Annex I (Part-M), Annex Vb (Part-ML) and this Annex; 2. documentation demonstrating how they will comply with the requirements established in this Regulation. Also, an application for a certificate or an amendment to an existing certificate in accordance with this Annex shall be made in a form and manner established by the competent authority.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) The Regulation text outlines requirements for applying for an organisation certificate or an amendment, specifically requiring the submission of pre-audit results and documentation demonstrating compliance, as well as adherence to a form and manner established by the competent authority.\n2) The MOE section provided is titled '1.8 YLEISKUVAUS TOIMITILOISTA', which translates to '1.8 GENERAL DESCRIPTION OF FACILITIES'.\n3) The topic of the Regulation (application process, pre-audits, compliance documentation) is entirely different from the topic of the MOE section (description of physical facilities).\n4) The MOE section is completely silent on any aspect of the application process, pre-audit results, or documentation demonstrating compliance. There is no semantic equivalent, no related organizational responsibility, nor any process mentioned in this MOE section that would cover the regulatory requirements for certificate application.\n5) Therefore, the MOE has a GAP regarding the requirements for certificate application, pre-audit results, and compliance documentation.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      },
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 11,
+        "similarity_score": 0.85,
+        "ai_analysis": "DEBUG - AI response: ```json\n{\n  \"has_issue\": false,\n  \"issue_type\": \"none\",\n  \"regulation_requirement\": \"Regulation (EU) 2021/1963 (a) An application for a certificate or an amendment to an existing certificate in accordance with this Annex shall be made in a form and manner established by the competent authority, taking into account the applicable requirements of Annex I (Part-M), Annex Vb (Part-ML) and this Annex. (b) Applicants for an initial certificate pursuant to this Annex shall provide the competent authori",
+        "issue_detected": false,
+        "ai_confidence": 0.0
+      },
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 12,
+        "similarity_score": 0.8,
+        "ai_analysis": "DEBUG - AI response: ```json\n{\n  \"has_issue\": true,\n  \"issue_type\": \"gap\",\n  \"regulation_requirement\": \"Applicants for an initial certificate pursuant to this Annex shall provide the competent authority with: 1. the results of a pre-audit performed by the organisation against the applicable requirements...; 2. documentation demonstrating how they will comply with the requirements established in this Regulation.\",\n  \"moe_requirement\": \"Not addressed\",\n  \"topics_match\": false,\n  \"explanation\": \"Step-by-step analysis:\\",
+        "issue_detected": false,
+        "ai_confidence": 0.0
+      },
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 13,
+        "similarity_score": 0.75,
+        "ai_analysis": "ISSUE TYPE: NONE\nREGULATION REQUIREMENT: Applicants for an initial certificate pursuant to this Annex shall provide the competent authority with: 1. the results of a pre-audit performed by the organisation against the applicable requirements...; 2. documentation demonstrating how they will comply with the requirements established in this Regulation.\nMOE REQUIREMENT: 1.4.4 Quality Manager is responsible for monitoring compliance with requirements, responsible for the organisation's quality system and monitoring its feedback system, responsible for quality inspections and arranging audits, and responsible for monitoring corrective actions.\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) **Topics match?** Yes. The Regulation requires a 'pre-audit' and 'documentation demonstrating compliance' for initial certification. The MOE describes the Quality Manager's responsibilities, which include 'monitoring compliance with requirements,' 'responsible for the organisation's quality system,' and 'responsible for quality inspections and arranging audits.' These MOE responsibilities semantically cover the regulatory requirements.\n2) **Exact requirements?** The Regulation specifies a 'pre-audit' for initial certification and 'documentation demonstrating compliance.' The MOE outlines the Quality Manager's role in 'arranging audits' and overseeing the 'quality system' and 'monitoring compliance.'\n3) **Why is it compliant?** The MOE describes an ongoing system for compliance monitoring and auditing, with the Quality Manager explicitly responsible for 'arranging audits' and 'monitoring compliance with requirements.' This ongoing system and assigned responsibility for the 'quality system' inherently cover the capability to perform a pre-audit and to produce documentation demonstrating compliance. As per Critical Decision Rule 3 and Worked Example 10, an MOE describing an ongoing compliance system (e.g., continuous audits and quality system management) is considered more stringent or at least substantially compliant with a one-time requirement like a 'pre-audit' for initial certification. The Quality Manager's role ensures the organizational structure and processes are in place to meet these requirements.",
+        "issue_detected": false,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.15(b)",
+    "label": "allowed",
+    "source_book": "moe_parsed.json",
+    "source_line": "1.9 ORGANISAATION HUOLTOVALMIUDET JA TYÖN LAAJUUS",
+    "fix_suggestion": "No conflicts detected between regulation and MOE.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 6,
+        "snippet": "1.9 ORGANISAATION HUOLTOVALMIUDET JA TYÖN LAAJUUS",
+        "semantic_score": 0.95,
+        "relevance_reason": "Section 1.9 directly addresses the organization's maintenance capabilities and scope of work, which is crucial for the competent authority to assess the volume of certification and oversight work needed.",
+        "match_score": 0.95
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 7,
+        "snippet": "1.9.1 Organisaation huoltovalmiudet ja niiden määrittäminen\nHuoltovalmiuksilla tarkoitetaan huolto-organisaation kykyä tehdä huoltoja...",
+        "semantic_score": 0.9,
+        "relevance_reason": "Section 1.9.1 elaborates on defining maintenance capabilities, providing further detail for the authority's assessment.",
+        "match_score": 0.9
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 1,
+        "snippet": "1.8 YLEISKUVAUS TOIMITILOISTA",
+        "semantic_score": 0.85,
+        "relevance_reason": "Section 1.8 provides a general overview of the facilities, including the main location and line maintenance facilities, which is essential for determining where the oversight work will be carried out.",
+        "match_score": 0.85
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 2,
+        "snippet": "1.8.1 Korjaamohuoltotilat\nPäätoimipiste\nOsoite: Anonyymi Oy, Lentoasemantie, 01530 Vantaa.\n- vuokrattu Lentoasemakiinteistöt (LAK) Oyj:ltä\n- tilat lukitut ja kulunvalvonnan alla",
+        "semantic_score": 0.8,
+        "relevance_reason": "Section 1.8.1 details the main maintenance facilities, including the address and security measures, which are important for the authority's assessment of the locations.",
+        "match_score": 0.8
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 3,
+        "snippet": "1.8.2 Pysyvät linjahuoltotilat\n- pysyvä linjahuoltopaikka hyväksytään organisaation käyttöön 1.8.4 mukaisesti.",
+        "semantic_score": 0.75,
+        "relevance_reason": "Section 1.8.2 describes permanent line maintenance facilities, contributing to the understanding of the organization's operational locations.",
+        "match_score": 0.75
+      }
+    ],
+    "confidence": 1.0,
+    "issue": null,
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 6,
+        "similarity_score": 0.95,
+        "ai_analysis": "ISSUE TYPE: NONE\nREGULATION REQUIREMENT: The MOE (or equivalent document) must enable the competent authority to conduct its assessment to determine the volume of certification and oversight work that is necessary, and the locations where it will be carried out.\nMOE REQUIREMENT: 1.9 ORGANISAATION HUOLTOVALMIUDET JA TYÖN LAAJUUS (ORGANIZATION'S MAINTENANCE CAPABILITIES AND SCOPE OF WORK)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) The Regulation requires that the MOE provides information enabling the competent authority to assess the volume and locations of certification and oversight work. This directly relates to understanding the organization's operational scope and capabilities.\n2) The MOE section heading '1.9 ORGANISAATION HUOLTOVALMIUDET JA TYÖN LAAJUUS' translates to '1.9 ORGANIZATION'S MAINTENANCE CAPABILITIES AND SCOPE OF WORK'.\n3) The topics semantically match. The regulation describes the *purpose* of the information (enabling assessment of oversight scope and location), while the MOE section heading describes the *content* that directly fulfills that purpose (the organization's capabilities and the extent/scope of its work).\n4) The MOE is not silent on the topic; it explicitly designates a section for this critical information. While the MOE section heading doesn't explicitly state 'this section will enable the competent authority to conduct its assessment', the content implied by 'ORGANIZATION'S MAINTENANCE CAPABILITIES AND SCOPE OF WORK' is precisely what the authority would use for such an assessment. Therefore, the MOE substantially covers the intent of the regulation by providing a dedicated section for this information.\n5) There is no contradiction as no conflicting numbers or explicit requirements are present. The MOE's approach is compliant by dedicating a section to the required information.",
+        "issue_detected": false,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.15(b)(1)",
+    "label": "not_allowed",
+    "source_book": "moe_parsed.json",
+    "source_line": "1.9.1 Organisaation huoltovalmiudet ja niiden määrittäminen\nHuoltovalmiuksilla tarkoitetaan huolto-organisaation kykyä tehdä huoltoja...",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: This information, including the results of the pre-audit specified in point 145.A.15(b)(1), will enable the competent authority to conduct its assessment in order to determine the volume of certification and oversight work that is necessary, and the locations where it will be carried out.\nMOE REQUIREMENT: 1.9.1 Organisaation huoltovalmiudet ja niiden määrittäminen. Huoltovalmiuksilla tarkoitetaan huolto-organisaation kykyä tehdä huoltoja... (Translation: 1.9.1 Organization's maintenance capabilities and their determination. Maintenance capabilities refer to the maintenance organization's ability to perform maintenance...)\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) **Extract Exact Requirements:**\n   - Regulation requires: The provision of 'information, including the results of the pre-audit specified in point 145.A.15(b)(1)' to the competent authority for their assessment of certification and oversight work.\n   - MOE states: 'Organization's maintenance capabilities and their determination. Maintenance capabilities refer to the maintenance organization's ability to perform maintenance...'\n\n2) **Check Topic Match:**\n   - The regulation's topic is the *submission of specific information (pre-audit results) to the competent authority* for their assessment and determination of oversight scope.\n   - The MOE section's topic is the *definition of the organization's maintenance capabilities*.\n   - These topics do not semantically match. The MOE section defines a general concept ('maintenance capabilities') but is completely silent on the specific procedural requirement of providing pre-audit results or any information to the competent authority for their assessment of certification and oversight work. There is no mention of reporting, communication with authorities regarding initial assessment, or specific documents like pre-audit results within this MOE section.\n\n3) **Compare Requirements (N/A as topics don't match):** Since the MOE is silent on the specific requirement, a direct comparison of conflicting values is not applicable.\n\n4) **Final Check:** The regulation explicitly requires the provision of specific information (pre-audit results) to the competent authority for a defined purpose. The MOE section provided is entirely silent on this requirement. It does not address the submission of such information, nor does it assign responsibility or establish a process that would inherently cover this specific regulatory obligation. Therefore, this constitutes a GAP.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 6,
+        "snippet": "1.9 ORGANISAATION HUOLTOVALMIUDET JA TYÖN LAAJUUS",
+        "semantic_score": 0.95,
+        "relevance_reason": "Addresses the scope of work the organization is capable of performing, which directly informs the volume of certification and oversight needed.",
+        "match_score": 0.95
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 7,
+        "snippet": "1.9.1 Organisaation huoltovalmiudet ja niiden määrittäminen\nHuoltovalmiuksilla tarkoitetaan huolto-organisaation kykyä tehdä huoltoja...",
+        "semantic_score": 0.9,
+        "relevance_reason": "Details how the organization determines its maintenance capabilities, crucial for assessing the necessary oversight.",
+        "match_score": 0.9
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 1,
+        "snippet": "1.8 YLEISKUVAUS TOIMITILOISTA",
+        "semantic_score": 0.85,
+        "relevance_reason": "Provides a general overview of the facilities, giving context to the locations where work is carried out.",
+        "match_score": 0.85
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 2,
+        "snippet": "1.8.1 Korjaamohuoltotilat\nPäätoimipiste\nOsoite: Anonyymi Oy, Lentoasemantie, 01530 Vantaa.\n- vuokrattu Lentoasemakiinteistöt (LAK) Oyj:ltä\n- tilat lukitut ja kulunvalvonnan alla",
+        "semantic_score": 0.8,
+        "relevance_reason": "Specifically describes the main maintenance facilities, including address and security, which are important for determining oversight needs.",
+        "match_score": 0.8
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 3,
+        "snippet": "1.8.2 Pysyvät linjahuoltotilat\n- pysyvä linjahuoltopaikka hyväksytään organisaation käyttöön 1.8.4 mukaisesti.",
+        "semantic_score": 0.75,
+        "relevance_reason": "Mentions permanent line maintenance facilities, relevant to the scope and location of work.",
+        "match_score": 0.75
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: This information, including the results of the pre-audit specified in point 145.A.15(b)(1), will enable the competent authority to conduct its assessment in order to determine the volume of certification and oversight work that is necessary, and the locations where it will be carried out.\nMOE REQUIREMENT: 1.9.1 Organisaation huoltovalmiudet ja niiden määrittäminen. Huoltovalmiuksilla tarkoitetaan huolto-organisaation kykyä tehdä huoltoja... (Translation: 1.9.1 Organization's maintenance capabilities and their determination. Maintenance capabilities refer to the maintenance organization's ability to perform maintenance...)\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) **Extract Exact Requirements:**\n   - Regulation requires: The provision of 'information, including the results of the pre-audit specified in point 145.A.15(b)(1)' to the competent authority for their assessment of certification and oversight work.\n   - MOE states: 'Organization's maintenance capabilities and their determination. Maintenance capabilities refer to the maintenance organization's ability to perform maintenance...'\n\n2) **Check Topic Match:**\n   - The regulation's topic is the *submission of specific information (pre-audit results) to the competent authority* for their assessment and determination of oversight scope.\n   - The MOE section's topic is the *definition of the organization's maintenance capabilities*.\n   - These topics do not semantically match. The MOE section defines a general concept ('maintenance capabilities') but is completely silent on the specific procedural requirement of providing pre-audit results or any information to the competent authority for their assessment of certification and oversight work. There is no mention of reporting, communication with authorities regarding initial assessment, or specific documents like pre-audit results within this MOE section.\n\n3) **Compare Requirements (N/A as topics don't match):** Since the MOE is silent on the specific requirement, a direct comparison of conflicting values is not applicable.\n\n4) **Final Check:** The regulation explicitly requires the provision of specific information (pre-audit results) to the competent authority for a defined purpose. The MOE section provided is entirely silent on this requirement. It does not address the submission of such information, nor does it assign responsibility or establish a process that would inherently cover this specific regulatory obligation. Therefore, this constitutes a GAP.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 6,
+        "similarity_score": 0.95,
+        "ai_analysis": "DEBUG - AI response: ```json\n{\n  \"has_issue\": true,\n  \"issue_type\": \"gap\",\n  \"regulation_requirement\": \"This information, including the results of the pre-audit specified in point 145.A.15(b)(1), will enable the competent authority to conduct its assessment in order to determine the volume of certification and oversight work that is necessary, and the locations where it will be carried out.\",\n  \"moe_requirement\": \"1.9 ORGANISAATION HUOLTOVALMIUDET JA TYÖN LAAJUUS (Organization's Maintenance Capabilities and Scope of",
+        "issue_detected": false,
+        "ai_confidence": 0.0
+      },
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 7,
+        "similarity_score": 0.9,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: This information, including the results of the pre-audit specified in point 145.A.15(b)(1), will enable the competent authority to conduct its assessment in order to determine the volume of certification and oversight work that is necessary, and the locations where it will be carried out.\nMOE REQUIREMENT: 1.9.1 Organisaation huoltovalmiudet ja niiden määrittäminen. Huoltovalmiuksilla tarkoitetaan huolto-organisaation kykyä tehdä huoltoja... (Translation: 1.9.1 Organization's maintenance capabilities and their determination. Maintenance capabilities refer to the maintenance organization's ability to perform maintenance...)\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) **Extract Exact Requirements:**\n   - Regulation requires: The provision of 'information, including the results of the pre-audit specified in point 145.A.15(b)(1)' to the competent authority for their assessment of certification and oversight work.\n   - MOE states: 'Organization's maintenance capabilities and their determination. Maintenance capabilities refer to the maintenance organization's ability to perform maintenance...'\n\n2) **Check Topic Match:**\n   - The regulation's topic is the *submission of specific information (pre-audit results) to the competent authority* for their assessment and determination of oversight scope.\n   - The MOE section's topic is the *definition of the organization's maintenance capabilities*.\n   - These topics do not semantically match. The MOE section defines a general concept ('maintenance capabilities') but is completely silent on the specific procedural requirement of providing pre-audit results or any information to the competent authority for their assessment of certification and oversight work. There is no mention of reporting, communication with authorities regarding initial assessment, or specific documents like pre-audit results within this MOE section.\n\n3) **Compare Requirements (N/A as topics don't match):** Since the MOE is silent on the specific requirement, a direct comparison of conflicting values is not applicable.\n\n4) **Final Check:** The regulation explicitly requires the provision of specific information (pre-audit results) to the competent authority for a defined purpose. The MOE section provided is entirely silent on this requirement. It does not address the submission of such information, nor does it assign responsibility or establish a process that would inherently cover this specific regulatory obligation. Therefore, this constitutes a GAP.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      },
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 1,
+        "similarity_score": 0.85,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Information, including the results of the pre-audit specified in point 145.A.15(b)(1), must be provided to enable the competent authority to conduct its assessment to determine the volume of certification and oversight work that is necessary, and the locations where it will be carried out.\nMOE REQUIREMENT: 1.8 YLEISKUVAUS TOIMITILOISTA (General Description of Facilities)\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) The Regulation requires the provision of specific 'information, including the results of the pre-audit' to the competent authority for their assessment of certification and oversight work and locations. This is about a process of data submission for regulatory planning and assessment.\n2) The MOE section '1.8 YLEISKUVAUS TOIMITILOISTA' translates to '1.8 GENERAL DESCRIPTION OF FACILITIES'. This section is solely focused on describing the physical premises of the organization.\n3) The topics do not match. The MOE section describes physical facilities, which is distinct from the regulatory requirement to provide pre-audit results and other information for the competent authority's assessment of oversight volume and locations. The MOE is completely silent on the requirement to provide pre-audit results or any information for the competent authority's assessment of certification/oversight work. There is no semantic equivalence, nor does the MOE assign organizational responsibility or establish a process that would naturally cover this specific information submission requirement within this section or by implication.\n4) Therefore, this constitutes a GAP, as the Regulation mentions a specific information provision requirement for authority assessment, and the MOE section provided is completely silent on this topic.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      },
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 2,
+        "similarity_score": 0.8,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: This information, including the results of the pre-audit specified in point 145.A.15(b)(1), will enable the competent authority to conduct its assessment in order to determine the volume of certification and oversight work that is necessary, and the locations where it will be carried out.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) The Regulation requires the provision of specific information, including pre-audit results, to the competent authority. This information is crucial for the authority to assess and determine the scope and locations of certification and oversight work.\n2) The MOE section (1.8.1 Korjaamohuoltotilat) describes the physical main maintenance facilities. Key points translated: 'Main Office/Base', 'Address: Anonymous Ltd, Airport Road, 01530 Vantaa.', '- rented from Airport Properties (LAK) Plc', '- facilities locked and under access control'.\n3) The topic of the Regulation is the *provision of information for competent authority assessment and planning of oversight*. The topic of the MOE section is the *description and security of physical maintenance facilities*.\n4) These topics do not match. The MOE section is completely silent on the requirement to provide pre-audit results or any other information to the competent authority for their assessment of certification/oversight volume and locations. There is no semantic equivalent, no related organizational responsibility, and no process described in this MOE section that addresses the regulatory requirement.\n5) Therefore, since the Regulation mentions a specific topic (information provision for authority assessment) and the MOE is completely silent on it, this constitutes a GAP.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      },
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 3,
+        "similarity_score": 0.75,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Information, including the results of the pre-audit specified in point 145.A.15(b)(1), must be provided to enable the competent authority to conduct its assessment to determine the volume of certification and oversight work that is necessary, and the locations where it will be carried out.\nMOE REQUIREMENT: 1.8.2 Permanent line maintenance facilities - a permanent line maintenance location is approved for the organization's use according to 1.8.4.\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) Regulation Requirement: The regulation mandates the provision of specific information, including the results of a pre-audit (as per 145.A.15(b)(1)), to the competent authority. This information is essential for the authority to assess and determine the necessary volume of certification and oversight work, as well as the locations where this oversight will be conducted.\n2) MOE Requirement: The MOE section 1.8.2, translated as 'Permanent line maintenance facilities - a permanent line maintenance location is approved for the organization's use according to 1.8.4,' describes the approval process for the organization's physical permanent line maintenance facilities.\n3) Topic Match: The topics do not match. The regulation focuses on the *provision of information (specifically pre-audit results)* to the competent authority for their *assessment and planning of oversight activities*. The MOE section, however, is solely concerned with the *approval of the organization's physical maintenance facilities/locations*. While both texts use the word 'locations,' their context and meaning are distinct: the regulation refers to locations where the *authority* will conduct oversight, whereas the MOE refers to the physical locations where *maintenance is performed* and which require approval. The MOE section is completely silent on the requirement to provide pre-audit results or any other information to the competent authority for the purpose of assessing oversight volume or locations.\n4) Conclusion: As the MOE is entirely silent on the core requirement of providing information (including pre-audit results) to the competent authority for their assessment of oversight scope and locations, it constitutes a GAP.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.20",
+    "label": "allowed",
+    "source_book": "moe_parsed.json",
+    "source_line": "1.9 ORGANISAATION HUOLTOVALMIUDET JA TYÖN LAAJUUS",
+    "fix_suggestion": "No conflicts detected between regulation and MOE.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 6,
+        "snippet": "1.9 ORGANISAATION HUOLTOVALMIUDET JA TYÖN LAAJUUS",
+        "semantic_score": 0.95,
+        "relevance_reason": "Section 1.9 (Organisaation huoltovalmiudet ja työn laajuus) directly addresses the scope of work the organization is approved for, which is a key aspect of the 'terms of approval and scope' requirement.",
+        "match_score": 0.95
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 7,
+        "snippet": "1.9.1 Organisaation huoltovalmiudet ja niiden määrittäminen\nHuoltovalmiuksilla tarkoitetaan huolto-organisaation kykyä tehdä huoltoja...",
+        "semantic_score": 0.9,
+        "relevance_reason": "Section 1.9.1 (Organisaation huoltovalmiudet ja niiden määrittäminen) further elaborates on how the organization defines and maintains its maintenance capabilities, directly relating to the scope of approval.",
+        "match_score": 0.9
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 1,
+        "snippet": "1.0 TOIMILUVAN VOIMASSAOLO\n**1.0**  **TOIMILUVAN VOIMASSAOLO**  \nHuolto-organisaatio huolehtii, että seuraavat toimilupaehdot (145.A.90) täytetään jatkuvasti:  \n§ toimitaan jatkuvasti Part-145:n vaatimusten mukaan,  \n§ EASA:n ja NAA:n tarkastajilla on aina oikeus päästä tarkastamaan organisaatio ja toimipaikat,  \n§ EASA:n ja NAA:n tarkastajilla on aina oikeus päästä tarkastamaan organisaatio ja toimipaikat,  \n§ toimilupaa ei ole luovutettu tai peruutettu (peruutettu lupa palautetaan NAA:lle),  \n§ toimilupaa ei ole luovutettu tai peruutettu (peruutettu lupa palautetaan NAA:lle),  \n§ NAA:n ilmoittamien havaintojen (145.A.95c) käsittely tehdään NAA:ta tyydyttävällä tavalla (tarkemmin kohdassa 3.3.3).  \n§ NAA:n ilmoittamien havaintojen (145.A.95c) käsittely tehdään NAA:ta tyydyttävällä tavalla",
+        "semantic_score": 0.85,
+        "relevance_reason": "Section 1.0 (TOIMILUVAN VOIMASSAOLO) discusses the conditions for maintaining the approval, which is directly linked to the 'terms of approval'.",
+        "match_score": 0.85
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 12,
+        "snippet": "1.4.3 Teknillinen johtaja\n**_1.4.3_**  **_Teknillinen johtaja_**  \n§ vastaa korjaamo-, linja- ja laitehuolloista kokonaisuudessaan (ml. sopimukset),  \n§ vastaa korjaamo-, linja- ja laitehuolloista kokonaisuudessaan (ml. sopimukset),  \n§ vastaa, että huollot tehdään hyväksyttyjen normien ja menetelmien mukaisesti,  \n§ vastaa organisaation työnlaajuusstatuksen ja -valmiuksien ylläpidosta,  \n§ vastaa organisaation työnlaajuusstatuksen ja -valmiuksien ylläpidosta,  \n§ vastaa henkilöstön koulutuksesta, pätevyydestä ja riittävyydestä tehtävään työhön,  \n§ vastaa henkilöstön koulutuksesta, pätevyydestä ja riittävyydestä tehtävään työhön,  \n§ vastaa koulutussuunnittelusta ja -seurannasta,  \n§ vastaa koulutussuunnittelusta ja -seurannasta,  \n§ vastaa tyyppikoulutuksen työharjoittelun järjestämisest",
+        "semantic_score": 0.8,
+        "relevance_reason": "Section 1.4.3 (Teknillinen johtaja) outlines the responsibilities of the technical manager, including maintaining the organization's work scope and capabilities, which is crucial for adhering to the terms of approval.",
+        "match_score": 0.8
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 1,
+        "snippet": "1.8 YLEISKUVAUS TOIMITILOISTA",
+        "semantic_score": 0.75,
+        "relevance_reason": "Section 1.8 (YLEISKUVAUS TOIMITILOISTA) provides a general overview of the facilities, which are relevant to the scope of approval as they define the physical locations where maintenance can be performed.",
+        "match_score": 0.75
+      }
+    ],
+    "confidence": 1.0,
+    "issue": null,
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 6,
+        "similarity_score": 0.95,
+        "ai_analysis": "ISSUE TYPE: NONE\nREGULATION REQUIREMENT: Terms of approval and scope\nMOE REQUIREMENT: 1.9 ORGANISAATION HUOLTOVALMIUDET JA TYÖN LAAJUUS (Organization's Maintenance Capabilities and Scope of Work)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) The regulation requires a section or information pertaining to 'Terms of approval and scope'. The MOE section is titled 'ORGANISAATION HUOLTOVALMIUDET JA TYÖN LAAJUUS', which translates to 'Organization's Maintenance Capabilities and Scope of Work'.\n2) The topics semantically match. 'Scope' in the regulation directly corresponds to 'TYÖN LAAJUUS' (Scope of Work) in the MOE. 'Terms of approval' refers to the conditions under which an organization is approved, which is inherently linked to its 'HUOLTOVALMIUDET' (Maintenance Capabilities). The MOE section title indicates that this section will detail the organization's capabilities and the extent of work it is approved to perform, thereby addressing the regulatory requirement for 'Terms of approval and scope'.\n3) Since both are high-level headings/titles, there are no specific numbers or timeframes to compare for contradiction. The MOE's title is a direct and appropriate way to address the regulatory requirement's heading, indicating that the content within this section will cover the required information. There is no gap as the MOE explicitly addresses the topic. The MOE's wording is semantically equivalent and directly covers the intent of the regulation's heading.",
+        "issue_detected": false,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.25",
+    "label": "allowed",
+    "source_book": "moe_parsed.json",
+    "source_line": "1.8 YLEISKUVAUS TOIMITILOISTA",
+    "fix_suggestion": "No conflicts detected between regulation and MOE.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 2,
+        "snippet": "1.8.1 Korjaamohuoltotilat\nPäätoimipiste\nOsoite: Anonyymi Oy, Lentoasemantie, 01530 Vantaa.\n- vuokrattu Lentoasemakiinteistöt (LAK) Oyj:ltä\n- tilat lukitut ja kulunvalvonnan alla",
+        "semantic_score": 0.95,
+        "relevance_reason": "Directly describes the main maintenance facility, its address, and security measures, fulfilling the core requirement of detailing the facility.",
+        "match_score": 0.95
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 1,
+        "snippet": "1.8 YLEISKUVAUS TOIMITILOISTA",
+        "semantic_score": 0.85,
+        "relevance_reason": "Provides a general overview of the facilities, setting the context for more specific descriptions.",
+        "match_score": 0.85
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 3,
+        "snippet": "1.8.2 Pysyvät linjahuoltotilat\n- pysyvä linjahuoltopaikka hyväksytään organisaation käyttöön 1.8.4 mukaisesti.",
+        "semantic_score": 0.75,
+        "relevance_reason": "Addresses permanent line maintenance facilities, which are part of the overall facility requirements.",
+        "match_score": 0.75
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 4,
+        "snippet": "1.8.3 Tilapäiset linjahuoltopaikat\nTilapäistä linjahuoltoa käytetään lyhytaikaisessa operoinnissa...",
+        "semantic_score": 70.0,
+        "relevance_reason": "Addresses temporary line maintenance facilities, which are also part of the overall facility requirements.",
+        "match_score": 70.0
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 5,
+        "snippet": "1.8.4 Linjahuoltopaikan hyväksyntä ja käyttö\n1. Käyttöönottotarkastus\nLinjahuoltopaikan käyttöönottotarkastuksesta ja käyttöön hyväksynnästä vastaa teknillinen johtaja.",
+        "semantic_score": 0.65,
+        "relevance_reason": "Describes the approval process for line maintenance locations, indicating how facilities are deemed suitable.",
+        "match_score": 0.65
+      }
+    ],
+    "confidence": 1.0,
+    "issue": null,
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 2,
+        "similarity_score": 0.95,
+        "ai_analysis": "No content in AI response. FinishReason: MAX_TOKENS",
+        "issue_detected": false,
+        "ai_confidence": 0.0
+      },
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 1,
+        "similarity_score": 0.85,
+        "ai_analysis": "ISSUE TYPE: NONE\nREGULATION REQUIREMENT: Facility requirements\nMOE REQUIREMENT: 1.8 YLEISKUVAUS TOIMITILOISTA (General description of facilities)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) The Regulation states 'Facility requirements', indicating that there are regulatory demands concerning the organization's facilities. The MOE section is titled '1.8 YLEISKUVAUS TOIMITILOISTA', which translates to '1.8 General description of facilities'.\n2) The topics clearly match. Both texts explicitly refer to 'facilities'. The regulation sets a general requirement for facilities, and the MOE provides a dedicated section for describing them.\n3) The MOE, by having a specific section titled 'General description of facilities', substantially covers the intent of addressing 'Facility requirements'. An MOE is a compliance document, and the presence of such a section indicates that the organization addresses and details how its facilities meet the applicable regulatory requirements within that section. There is no specific conflicting number or timeframe, nor is the MOE silent on the topic. Therefore, the MOE is compliant in its coverage of the topic.",
+        "issue_detected": false,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.25(a)",
+    "label": "allowed",
+    "source_book": "moe_parsed.json",
+    "source_line": "1.8 YLEISKUVAUS TOIMITILOISTA",
+    "fix_suggestion": "No conflicts detected between regulation and MOE.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 2,
+        "snippet": "1.8.1 Korjaamohuoltotilat\nPäätoimipiste\nOsoite: Anonyymi Oy, Lentoasemantie, 01530 Vantaa.\n- vuokrattu Lentoasemakiinteistöt (LAK) Oyj:ltä\n- tilat lukitut ja kulunvalvonnan alla",
+        "semantic_score": 0.95,
+        "relevance_reason": "Directly describes the main maintenance facility, its address, and security measures, fulfilling the core requirement of detailing facilities.",
+        "match_score": 0.95
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 1,
+        "snippet": "1.8 YLEISKUVAUS TOIMITILOISTA",
+        "semantic_score": 0.85,
+        "relevance_reason": "Provides a general overview of the facilities, setting the context for more specific descriptions.",
+        "match_score": 0.85
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 3,
+        "snippet": "1.8.2 Pysyvät linjahuoltotilat\n- pysyvä linjahuoltopaikka hyväksytään organisaation käyttöön 1.8.4 mukaisesti.",
+        "semantic_score": 0.8,
+        "relevance_reason": "Details permanent line maintenance facilities, which are part of the overall facility requirements.",
+        "match_score": 0.8
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 4,
+        "snippet": "1.8.3 Tilapäiset linjahuoltopaikat\nTilapäistä linjahuoltoa käytetään lyhytaikaisessa operoinnissa...",
+        "semantic_score": 0.75,
+        "relevance_reason": "Describes temporary line maintenance facilities, another aspect of facility provisions.",
+        "match_score": 0.75
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 5,
+        "snippet": "1.8.4 Linjahuoltopaikan hyväksyntä ja käyttö\n1. Käyttöönottotarkastus\nLinjahuoltopaikan käyttöönottotarkastuksesta ja käyttöön hyväksynnästä vastaa teknillinen johtaja.",
+        "semantic_score": 0.7,
+        "relevance_reason": "Explains the approval process for line maintenance locations, ensuring they meet required standards.",
+        "match_score": 0.7
+      }
+    ],
+    "confidence": 1.0,
+    "issue": null,
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 2,
+        "similarity_score": 0.95,
+        "ai_analysis": "DEBUG - AI response: ```json\n{\n  \"has_issue\": false,\n  \"issue_type\": \"none\",\n  \"regulation_requirement\": \"Facility requirements\",\n  \"moe_requirement\": \"1.8.1 Korjaamohuoltotilat (Repair Maintenance Facilities): Päätoimipiste (Main operating base) at Anonyymi Oy, Lentoasemantie, 01530 Vantaa. Rented from Lentoasemakiinteistöt (LAK) Oyj. Facilities are locked and under access control.\",\n  \"topics_match\": true,\n  \"explanation\": \"Step-by-step analysis:\\n1) Regulation requires 'Facility requirements' as a general topic",
+        "issue_detected": false,
+        "ai_confidence": 0.0
+      },
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 1,
+        "similarity_score": 0.85,
+        "ai_analysis": "ISSUE TYPE: NONE\nREGULATION REQUIREMENT: Facility requirements\nMOE REQUIREMENT: 1.8 YLEISKUVAUS TOIMITILOISTA (1.8 General description of facilities)\nTOPICS MATCH: True\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: 'Facility requirements' (This is a high-level topic indicating the need for the MOE to address facilities).\n- MOE states: '1.8 YLEISKUVAUS TOIMITILOISTA' which translates to '1.8 General description of facilities'.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The regulation's topic is 'Facility requirements'.\n- The MOE section title 'General description of facilities' directly addresses the topic of facilities. The MOE is expected to describe how the organization's facilities meet the regulatory requirements within this section.\n- Therefore, the topics clearly match.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- At this level of analysis (comparing a general regulatory topic to an MOE section title), there are no specific numbers, timeframes, or detailed obligations to compare for contradiction.\n- The MOE is not silent on the topic; it explicitly dedicates a section to 'Facilities'.\n- By having a dedicated section titled 'General description of facilities', the MOE demonstrates that it intends to address and provide information regarding the organization's facilities, thereby covering the general 'Facility requirements' topic from the regulation. This constitutes substantial coverage at the structural level.\n\nSTEP 4 - FINAL CHECK:\n- No CONTRADICTION as no conflicting specific requirements are present.\n- No GAP as the MOE explicitly addresses the topic of facilities with a dedicated section.\n- The MOE is COMPLIANT at this structural level, as it has a section specifically for 'Facilities' which directly corresponds to the 'Facility requirements' of the regulation.",
+        "issue_detected": false,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.25(b)",
+    "label": "allowed",
+    "source_book": "moe_parsed.json",
+    "source_line": "1.8.1 Korjaamohuoltotilat\nPäätoimipiste\nOsoite: Anonyymi Oy, Lentoasemantie, 01530 Vantaa.\n- vuokrattu Lentoasemakiinteistöt (LAK) Oyj:ltä\n- tilat lukitut ja kulunvalvonnan alla",
+    "fix_suggestion": "No conflicts detected between regulation and MOE.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 2,
+        "snippet": "1.8.1 Korjaamohuoltotilat\nPäätoimipiste\nOsoite: Anonyymi Oy, Lentoasemantie, 01530 Vantaa.\n- vuokrattu Lentoasemakiinteistöt (LAK) Oyj:ltä\n- tilat lukitut ja kulunvalvonnan alla",
+        "semantic_score": 0.95,
+        "relevance_reason": "Describes the main facility, including its address and security, which is directly related to facility requirements.",
+        "match_score": 0.95
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 1,
+        "snippet": "1.8 YLEISKUVAUS TOIMITILOISTA",
+        "semantic_score": 0.85,
+        "relevance_reason": "Provides a general overview of the facilities, setting the context for more specific details.",
+        "match_score": 0.85
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 6,
+        "snippet": "1.9 ORGANISAATION HUOLTOVALMIUDET JA TYÖN LAAJUUS",
+        "semantic_score": 0.75,
+        "relevance_reason": "This section introduces the organization's maintenance capabilities, which are directly linked to the adequacy of the facilities.",
+        "match_score": 0.75
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 7,
+        "snippet": "1.9.1 Organisaation huoltovalmiudet ja niiden määrittäminen\nHuoltovalmiuksilla tarkoitetaan huolto-organisaation kykyä tehdä huoltoja...",
+        "semantic_score": 0.7,
+        "relevance_reason": "Expands on the maintenance capabilities and how they are determined, further emphasizing the importance of suitable facilities.",
+        "match_score": 0.7
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 12,
+        "snippet": "1.4.3 Teknillinen johtaja\n**_1.4.3_**  **_Teknillinen johtaja_**  \n§ vastaa korjaamo-, linja- ja laitehuolloista kokonaisuudessaan (ml. sopimukset),  \n§ vastaa korjaamo-, linja- ja laitehuolloista kokonaisuudessaan (ml. sopimukset),  \n§ vastaa, että huollot tehdään hyväksyttyjen normien ja menetelmien mukaisesti,  \n§ vastaa organisaation työnlaajuusstatuksen ja -valmiuksien ylläpidosta,  \n§ vastaa organisaation työnlaajuusstatuksen ja -valmiuksien ylläpidosta,  \n§ vastaa henkilöstön koulutuksesta, pätevyydestä ja riittävyydestä tehtävään työhön,  \n§ vastaa henkilöstön koulutuksesta, pätevyydestä ja riittävyydestä tehtävään työhön,  \n§ vastaa koulutussuunnittelusta ja -seurannasta,  \n§ vastaa koulutussuunnittelusta ja -seurannasta,  \n§ vastaa tyyppikoulutuksen työharjoittelun järjestämisest",
+        "semantic_score": 0.6,
+        "relevance_reason": "The technical manager is responsible for maintenance, which implies a need for adequate facilities to perform those duties.",
+        "match_score": 0.6
+      }
+    ],
+    "confidence": 0.95,
+    "issue": null,
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 2,
+        "similarity_score": 0.95,
+        "ai_analysis": "ISSUE TYPE: NONE\nREGULATION REQUIREMENT: It is acceptable to combine any or all of the office accommodation requirements into one office subject to the staff having sufficient room to carry out the assigned tasks. In addition, as part of the office accommodation, aircraft maintenance staff should be provided with an area where they may study maintenance instructions and complete maintenance records in a proper manner.\nMOE REQUIREMENT: 1.8.1 Korjaamohuoltotilat (Maintenance facilities) Päätoimipiste (Main office)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis: \n1) Topics match? Yes. The regulation discusses 'office accommodation' and a specific 'area' for maintenance staff to study instructions and complete records. The MOE identifies 'Päätoimipiste' (Main office) as part of its 'Korjaamohuoltotilat' (Maintenance facilities). This establishes a conceptual match for the provision of office space for maintenance personnel.\n2) Exact requirements? The regulation specifies the need for sufficient room and a dedicated area for studying and record-keeping. The MOE states the existence of a 'Main office' and its physical attributes (location, security) but does not explicitly detail the internal layout or specific areas for these tasks.\n3) Why is it compliant? Based on the critical decision rules and worked example 8, the MOE's identification of a 'Main office' within its maintenance facilities is considered to substantially cover the intent of the regulation. An office, by its nature, serves as a workspace for personnel to carry out assigned tasks, which inherently includes administrative functions like studying maintenance instructions and completing records. The MOE addresses the topic of office accommodation in a general way that implies compliance with the specific functional requirements, thus it is not a gap or contradiction.",
+        "issue_detected": false,
+        "ai_confidence": 0.95
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.25(d)",
+    "label": "not_allowed",
+    "source_book": "moe_parsed.json",
+    "source_line": "1.8.1 Korjaamohuoltotilat\nPäätoimipiste\nOsoite: Anonyymi Oy, Lentoasemantie, 01530 Vantaa.\n- vuokrattu Lentoasemakiinteistöt (LAK) Oyj:ltä\n- tilat lukitut ja kulunvalvonnan alla",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Storage facilities for serviceable aircraft components should be clean, well-ventilated and maintained at a constant dry temperature to minimise the effects of condensation.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: 'Storage facilities for serviceable aircraft components should be clean, well-ventilated and maintained at a constant dry temperature to minimise the effects of condensation.'\n- MOE states: '1.8.1 Korjaamohuoltotilat' (Repair/Maintenance Facilities), specifies address, rental status, and that 'tilat lukitut ja kulunvalvonnan alla' (facilities are locked and under access control).\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The regulation's specific topic is the *environmental conditions* (cleanliness, ventilation, temperature, condensation control) of storage facilities. While the MOE section is titled 'Repair/Maintenance Facilities' and describes the physical location and security, it is completely silent on these specific environmental conditions or any procedures/responsibilities related to maintaining them. The MOE's mention of 'facilities' does not semantically or substantially cover the intent of 'clean, well-ventilated, constant dry temperature' conditions.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Since the MOE is completely silent on the specific environmental conditions for storage facilities, there is no requirement to compare.\n\nSTEP 4 - FINAL CHECK:\n- The regulation mentions a specific topic (environmental conditions for storage facilities), but the MOE is completely silent on this topic, providing no related procedures, roles, responsibilities, or equivalent concepts. This constitutes a clear GAP.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 1,
+        "snippet": "1.8 YLEISKUVAUS TOIMITILOISTA",
+        "semantic_score": 0.95,
+        "relevance_reason": "Provides a general overview of the facilities, which is the starting point for assessing compliance with storage requirements.",
+        "match_score": 0.95
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 2,
+        "snippet": "1.8.1 Korjaamohuoltotilat\nPäätoimipiste\nOsoite: Anonyymi Oy, Lentoasemantie, 01530 Vantaa.\n- vuokrattu Lentoasemakiinteistöt (LAK) Oyj:ltä\n- tilat lukitut ja kulunvalvonnan alla",
+        "semantic_score": 0.9,
+        "relevance_reason": "Describes the main facility, including its location and security, which is relevant to ensuring proper storage conditions and access control.",
+        "match_score": 0.9
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 12,
+        "snippet": "1.4.3 Teknillinen johtaja\n**_1.4.3_**  **_Teknillinen johtaja_**  \n§ vastaa korjaamo-, linja- ja laitehuolloista kokonaisuudessaan (ml. sopimukset),  \n§ vastaa korjaamo-, linja- ja laitehuolloista kokonaisuudessaan (ml. sopimukset),  \n§ vastaa, että huollot tehdään hyväksyttyjen normien ja menetelmien mukaisesti,  \n§ vastaa organisaation työnlaajuusstatuksen ja -valmiuksien ylläpidosta,  \n§ vastaa organisaation työnlaajuusstatuksen ja -valmiuksien ylläpidosta,  \n§ vastaa henkilöstön koulutuksesta, pätevyydestä ja riittävyydestä tehtävään työhön,  \n§ vastaa henkilöstön koulutuksesta, pätevyydestä ja riittävyydestä tehtävään työhön,  \n§ vastaa koulutussuunnittelusta ja -seurannasta,  \n§ vastaa koulutussuunnittelusta ja -seurannasta,  \n§ vastaa tyyppikoulutuksen työharjoittelun järjestämisest",
+        "semantic_score": 0.7,
+        "relevance_reason": "The Technical Manager is responsible for maintenance facilities, which would include component storage areas.",
+        "match_score": 0.7
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 7,
+        "snippet": "1.9.1 Organisaation huoltovalmiudet ja niiden määrittäminen\nHuoltovalmiuksilla tarkoitetaan huolto-organisaation kykyä tehdä huoltoja...",
+        "semantic_score": 0.6,
+        "relevance_reason": "Addresses the organization's maintenance capabilities, which implicitly includes the ability to properly store components.",
+        "match_score": 0.6
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 5,
+        "snippet": "1.3.1 Vastuullinen johtaja\n**_1.3.1_**  **_Vastuullinen johtaja_**",
+        "semantic_score": 0.4,
+        "relevance_reason": "Addresses safety and quality policy, which should include proper storage procedures.",
+        "match_score": 0.4
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Storage facilities for serviceable aircraft components should be clean, well-ventilated and maintained at a constant dry temperature to minimise the effects of condensation.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: 'Storage facilities for serviceable aircraft components should be clean, well-ventilated and maintained at a constant dry temperature to minimise the effects of condensation.'\n- MOE states: '1.8.1 Korjaamohuoltotilat' (Repair/Maintenance Facilities), specifies address, rental status, and that 'tilat lukitut ja kulunvalvonnan alla' (facilities are locked and under access control).\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The regulation's specific topic is the *environmental conditions* (cleanliness, ventilation, temperature, condensation control) of storage facilities. While the MOE section is titled 'Repair/Maintenance Facilities' and describes the physical location and security, it is completely silent on these specific environmental conditions or any procedures/responsibilities related to maintaining them. The MOE's mention of 'facilities' does not semantically or substantially cover the intent of 'clean, well-ventilated, constant dry temperature' conditions.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Since the MOE is completely silent on the specific environmental conditions for storage facilities, there is no requirement to compare.\n\nSTEP 4 - FINAL CHECK:\n- The regulation mentions a specific topic (environmental conditions for storage facilities), but the MOE is completely silent on this topic, providing no related procedures, roles, responsibilities, or equivalent concepts. This constitutes a clear GAP.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 1,
+        "similarity_score": 0.95,
+        "ai_analysis": "DEBUG - AI response: ```json\n{\n  \"has_issue\": true,\n  \"issue_type\": \"gap\",\n  \"regulation_requirement\": \"The regulation requires storage facilities for serviceable aircraft components to be clean, well-ventilated, maintained at a constant dry temperature to minimise condensation, follow manufacturer’s storage recommendations, have strong storage racks providing sufficient support to prevent distortion, and for all aircraft components to remain packaged in protective material wherever practicable to minimise damage an",
+        "issue_detected": false,
+        "ai_confidence": 0.0
+      },
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 2,
+        "similarity_score": 0.9,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Storage facilities for serviceable aircraft components should be clean, well-ventilated and maintained at a constant dry temperature to minimise the effects of condensation.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: 'Storage facilities for serviceable aircraft components should be clean, well-ventilated and maintained at a constant dry temperature to minimise the effects of condensation.'\n- MOE states: '1.8.1 Korjaamohuoltotilat' (Repair/Maintenance Facilities), specifies address, rental status, and that 'tilat lukitut ja kulunvalvonnan alla' (facilities are locked and under access control).\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The regulation's specific topic is the *environmental conditions* (cleanliness, ventilation, temperature, condensation control) of storage facilities. While the MOE section is titled 'Repair/Maintenance Facilities' and describes the physical location and security, it is completely silent on these specific environmental conditions or any procedures/responsibilities related to maintaining them. The MOE's mention of 'facilities' does not semantically or substantially cover the intent of 'clean, well-ventilated, constant dry temperature' conditions.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Since the MOE is completely silent on the specific environmental conditions for storage facilities, there is no requirement to compare.\n\nSTEP 4 - FINAL CHECK:\n- The regulation mentions a specific topic (environmental conditions for storage facilities), but the MOE is completely silent on this topic, providing no related procedures, roles, responsibilities, or equivalent concepts. This constitutes a clear GAP.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      },
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 12,
+        "similarity_score": 0.7,
+        "ai_analysis": "DEBUG - AI response: ```json\n{\n  \"has_issue\": true,\n  \"issue_type\": \"gap\",",
+        "issue_detected": false,
+        "ai_confidence": 0.0
+      },
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 7,
+        "similarity_score": 0.6,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Storage facilities for serviceable aircraft components should be clean, well-ventilated and maintained at a constant dry temperature to minimise the effects of condensation. Manufacturer’s storage recommendations should be followed for those aircraft components identified in such published recommendations. Storage racks should be strong enough to hold aircraft components and provide sufficient support for large aircraft components such that the component is not distorted during storage. All aircraft components, wherever practicable, should remain packaged in protective material to minimise damage and corrosion during storage.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: Specific conditions for storage facilities (cleanliness, ventilation, temperature), adherence to manufacturer's storage recommendations, structural requirements for storage racks, and protective packaging for components.\n- MOE states: '1.9.1 Organisaation huoltovalmiudet ja niiden määrittäminen Huoltovalmiuksilla tarkoitetaan huolto-organisaation kykyä tehdä huoltoja...' (Translation: '1.9.1 Organization's maintenance capabilities and their definition Maintenance capabilities refer to the maintenance organization's ability to perform maintenance...').\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The Regulation discusses detailed requirements for the physical storage environment, equipment, and procedures for aircraft components.\n- The MOE section provided is a very general definition of 'maintenance capabilities' and does not contain any specific information, procedures, or assigned responsibilities related to storage facilities, their environmental conditions, manufacturer recommendations, storage racks, or component packaging. There is no semantic equivalence or organizational responsibility mentioned in the MOE section that would cover these specific regulatory requirements.\n- Therefore, the topics do not match; the MOE is completely silent on these specific storage requirements.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Not applicable, as the topics do not match.\n\nSTEP 4 - FINAL CHECK:\n- The Regulation clearly outlines multiple specific requirements for the storage of aircraft components. The MOE section provided is entirely silent on these specific topics, offering only a high-level definition of maintenance capabilities. This constitutes a clear GAP for all points mentioned in the regulation regarding storage facilities.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      },
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 5,
+        "similarity_score": 0.4,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Storage facilities for serviceable aircraft components should be clean, well-ventilated and maintained at a constant dry temperature to minimise the effects of condensation. Manufacturer’s storage recommendations should be followed for those aircraft components identified in such published recommendations.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: 'Storage facilities for serviceable aircraft components should be clean, well-ventilated and maintained at a constant dry temperature to minimise the effects of condensation. Manufacturer’s storage recommendations should be followed for those aircraft components identified in such published recommendations.'\n- MOE states: '1.3.1 Vastuullinen johtaja' (Accountable Manager).\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The regulation's topic is 'storage facility conditions' (cleanliness, ventilation, temperature, manufacturer recommendations).\n- The MOE section '1.3.1 Vastuullinen johtaja' (Accountable Manager) only identifies a role by title and section number. It does not describe any responsibilities, procedures, or standards related to storage facilities or their environmental conditions. There is no semantic equivalence or organizational responsibility mentioned in this MOE section that would cover the regulation's requirement for facility conditions.\n- Therefore, the topics do not match.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Since the topics do not match, a direct comparison of requirements is not applicable.\n\nSTEP 4 - FINAL CHECK:\n- The regulation clearly specifies requirements for storage facility conditions. The provided MOE section is completely silent on this topic, as it only names the 'Accountable Manager' without detailing any responsibilities, procedures, or facility standards. This constitutes a clear GAP according to the critical decision rules (Regulation mentions topic + MOE silent on topic = GAP).",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  }
+]

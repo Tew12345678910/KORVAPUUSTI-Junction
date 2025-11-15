@@ -1,0 +1,547 @@
+[
+  {
+    "reg_id": "145.A.7(a)(10)",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäil",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Any amendments that are not included in the scope of the procedure referred to in point (a)(10), as well as any amendments related to the changes listed in point 145.A.85(a), shall be approved by the competent authority.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) The Regulation discusses the requirement for competent authority approval for specific types of amendments to procedures or changes (e.g., those not in scope of (a)(10) or related to 145.A.85(a)). This topic is about the management and approval of organizational changes or amendments to the MOE itself.\n2) The MOE section (2.16.1 'Huoltotodisteen antaminen ilma-aluksille' - Issuance of maintenance release for aircraft) details the procedures and personnel qualifications for issuing a Certificate of Release to Service (CRS) after maintenance. It outlines the steps the issuer must take to ensure airworthiness and proper documentation before releasing an aircraft.\n3) The topics do not match. The Regulation is concerned with the approval process for amendments/changes to the organization's procedures or scope by the competent authority. The MOE section provided is entirely focused on the operational process of issuing a maintenance release for an aircraft. The MOE section is silent on the topic of competent authority approval for amendments or changes as described in the regulation.\n4) Since the Regulation mentions a specific requirement (competent authority approval for certain amendments/changes) and the MOE section provided does not address this topic at all, it constitutes a GAP.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.15344676849418373
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 8,
+        "snippet": "1.3.3 Laadusta vastaava henkilö\n**_1.3.3_**  **_Laadusta vastaava henkilö_**  \nAnonyymi Oy on nimittänyt Mikko Mallikkaan Part-145.A.30c mukaiseksi laadusta vastaavaksi henkilöksi. Tehtävän ammattinimikkeenä on laatupäällikkö. Hän vastaa myös organisaation Compliance Monitoring Manager -tehtävistä.\n\n  \nLaatupäällikön tukena toimii sopimusauditoija Tero Terävä, joka tekee Part-145.A.65c1 mukaiset riippumattomat auditoinnit.",
+        "match_score": 0.06954938860610634
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 6,
+        "snippet": "1.3.1 Vastuullinen johtaja\n**_1.3.1_**  **_Vastuullinen johtaja_**  \nAnonyymi Oy on nimittänyt Johannes Johtaja Part-145.A.30a mukaiseksi vastuulliseksi johtajaksi.",
+        "match_score": 0.06210601911168709
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 101,
+        "snippet": "3.13 HUMAN FACTORS -KOULUTUSMENETELMÄT\n**3.13**  **HUMAN FACTORS -KOULUTUSMENETELMÄT**  \nInhimillisten tekijöiden ja ihmisen suorituskykyyn liittyvien seikkojen peruskoulutus annetaan GM 145.A.30e sisältövaatimuksien mukaisesti huomioon ottaen oman organisaation menetelmät, toimintatavat ja olosuhteet.\n\n  \nPeruskoulutustarve tarkastellaan henkilökohtaisesti huomioon ottaen huomioon ottaen henkilön aiempi koulutus ja työkokemus sekä nykyiset tehtävät. Täydentävä peruskoulutus järjestetään nykyisen henkilöstölle ennen ko. säädöskohdan voimaantuloa ja uuden henkilön osalta aina perehdyttämiskoulutuksen yhteydessä.\n\n  \nToistuvaiskoulutus järjestetään 3.4.2 mukaisesti. Koulutussisällöissä painotetaan:  \n§  organisaation omia laatu- ja turvallisuushavaintoja,  \n§  soveltuvia muita laatu- ja turv",
+        "match_score": 0.06181436726041166
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 1,
+        "snippet": "1.0 TOIMILUVAN VOIMASSAOLO\n**1.0**  **TOIMILUVAN VOIMASSAOLO**  \nHuolto-organisaatio huolehtii, että seuraavat toimilupaehdot (145.A.90) täytetään jatkuvasti:  \n§ toimitaan jatkuvasti Part-145:n vaatimusten mukaan,  \n§ EASA:n ja NAA:n tarkastajilla on aina oikeus päästä tarkastamaan organisaatio ja toimipaikat,  \n§ EASA:n ja NAA:n tarkastajilla on aina oikeus päästä tarkastamaan organisaatio ja toimipaikat,  \n§ toimilupaa ei ole luovutettu tai peruutettu (peruutettu lupa palautetaan NAA:lle),  \n§ toimilupaa ei ole luovutettu tai peruutettu (peruutettu lupa palautetaan NAA:lle),  \n§ NAA:n ilmoittamien havaintojen (145.A.95c) käsittely tehdään NAA:ta tyydyttävällä tavalla (tarkemmin kohdassa 3.3.3).  \n§ NAA:n ilmoittamien havaintojen (145.A.95c) käsittely tehdään NAA:ta tyydyttävällä tavalla",
+        "match_score": 0.05777765764188891
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Any amendments that are not included in the scope of the procedure referred to in point (a)(10), as well as any amendments related to the changes listed in point 145.A.85(a), shall be approved by the competent authority.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) The Regulation discusses the requirement for competent authority approval for specific types of amendments to procedures or changes (e.g., those not in scope of (a)(10) or related to 145.A.85(a)). This topic is about the management and approval of organizational changes or amendments to the MOE itself.\n2) The MOE section (2.16.1 'Huoltotodisteen antaminen ilma-aluksille' - Issuance of maintenance release for aircraft) details the procedures and personnel qualifications for issuing a Certificate of Release to Service (CRS) after maintenance. It outlines the steps the issuer must take to ensure airworthiness and proper documentation before releasing an aircraft.\n3) The topics do not match. The Regulation is concerned with the approval process for amendments/changes to the organization's procedures or scope by the competent authority. The MOE section provided is entirely focused on the operational process of issuing a maintenance release for an aircraft. The MOE section is silent on the topic of competent authority approval for amendments or changes as described in the regulation.\n4) Since the Regulation mentions a specific requirement (competent authority approval for certain amendments/changes) and the MOE section provided does not address this topic at all, it constitutes a GAP.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 62,
+        "similarity_score": 0.15344676849418373,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Any amendments that are not included in the scope of the procedure referred to in point (a)(10), as well as any amendments related to the changes listed in point 145.A.85(a), shall be approved by the competent authority.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) The Regulation discusses the requirement for competent authority approval for specific types of amendments to procedures or changes (e.g., those not in scope of (a)(10) or related to 145.A.85(a)). This topic is about the management and approval of organizational changes or amendments to the MOE itself.\n2) The MOE section (2.16.1 'Huoltotodisteen antaminen ilma-aluksille' - Issuance of maintenance release for aircraft) details the procedures and personnel qualifications for issuing a Certificate of Release to Service (CRS) after maintenance. It outlines the steps the issuer must take to ensure airworthiness and proper documentation before releasing an aircraft.\n3) The topics do not match. The Regulation is concerned with the approval process for amendments/changes to the organization's procedures or scope by the competent authority. The MOE section provided is entirely focused on the operational process of issuing a maintenance release for an aircraft. The MOE section is silent on the topic of competent authority approval for amendments or changes as described in the regulation.\n4) Since the Regulation mentions a specific requirement (competent authority approval for certain amendments/changes) and the MOE section provided does not address this topic at all, it constitutes a GAP.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.10",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäil",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: The regulation introduces the topic of 'Near miss' as an event with implied mandates ('to be mandat'), even though the definition is incomplete.\nMOE REQUIREMENT: Not addressed. The MOE section 2.16.1 discusses 'Issuance of Maintenance Release for Aircraft' and related procedures, ensuring airworthiness, and personnel qualifications.\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: The regulation text is incomplete but clearly introduces the topic of 'Near miss' and implies a mandate related to such events.\n- MOE states: The MOE section 2.16.1 details the process for issuing a maintenance release, including ensuring airworthiness, following procedures, checking documents, and specifying authorized personnel. It does not mention 'near miss' events or any related requirements.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- Do both texts discuss the SAME subject? NO.\n- The regulation text attempts to define 'Near miss' and implies a requirement related to it. The MOE text is exclusively about 'Issuance of Maintenance Release for Aircraft'. These are distinct topics.\n\nSTEP 3 - COMPARE REQUIREMENTS (only if topics match):\n- Not applicable, as the topics do not match.\n\nSTEP 4 - FINAL CHECK:\n- The regulation mentions the topic of 'Near miss'. The MOE is completely silent on 'Near miss' or any related event reporting/management. This aligns with the 'GAP' rule: 'REGULATION MENTIONS TOPIC + MOE SILENT ON TOPIC = GAP'.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.07601450110507123
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 28,
+        "snippet": "2.2 ILMA-ALUKSEN OSIEN, LAITTEIDEN JA MATERIAALIEN TARKASTUS JA HYVÄKSYNTÄ\n**2.2**  **ILMA-ALUKSEN OSIEN, LAITTEIDEN JA MATERIAALIEN TARKASTUS JA HYVÄKSYNTÄ**  \nSaapuvalle tavaralle (osa/laite/materiaali) tehdään vastaanottotarkastus, jossa todetaan:  \n§ lähetyspakkaus on asianmukainen ja kuljetusvaurioita ei ole,  \n§ pakkauksen sisältö vastaa tilausta ja pakkauslistaa,  \n§ pakkauksen sisältö vastaa tilausta ja pakkauslistaa,  \n§ vaadittavat lentokelpoisuusdokumentit ovat mukana,  \n§ vaadittavat lentokelpoisuusdokumentit ovat mukana,  \n§ tavaran ja asiakirjojen tunnistetiedot merkinnät vastaavat toisiaan,  \n§ visuaalisessa tarkastuksen perusteella tavara suojauksineen on kunnossa.  \n§ visuaalisessa tarkastuksen perusteella tavara suojauksineen on kunnossa.  \n§ ESDS-laitteiden vastaanottota",
+        "match_score": 0.03170076889036125
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 110,
+        "snippet": "5.5 HUOLTOTODISTEEN ANTAJIEN (HTA) LUETTELO\n**5.5**  **HUOLTOTODISTEEN ANTAJIEN (HTA) LUETTELO**  \n\\*\\* \\*\\*\n\n| NIMI           | LUPAKIRJAN NRO | GROUP 3     | BEECH 90 SERIES | CESSNA 525/525A/C525B | BOMBARDIER CL600-2B16 | KOMPONENTTI- TYÖT |\n| -------------- | -------------- | ----------- | --------------- | --------------------- | --------------------- | ----------------- |\n| Anton Anonyymi | FI.66.123456   | B1 / B2 / C | B1 / B2 / C     | B1 / C                | -                     | C14               |\n| Tero Terävä    | FI.66.234567   | B1 / B2 / C | B1 / C          | B1 / B2 / C           | -                     | C14               |\n|                |                |             |                 |                       |                       |                   |\n|         ",
+        "match_score": 0.0083923107774398
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 1,
+        "snippet": "1.8 YLEISKUVAUS TOIMITILOISTA",
+        "match_score": 0.0
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 2,
+        "snippet": "1.8.1 Korjaamohuoltotilat\nPäätoimipiste\nOsoite: Anonyymi Oy, Lentoasemantie, 01530 Vantaa.\n- vuokrattu Lentoasemakiinteistöt (LAK) Oyj:ltä\n- tilat lukitut ja kulunvalvonnan alla",
+        "match_score": 0.0
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: The regulation introduces the topic of 'Near miss' as an event with implied mandates ('to be mandat'), even though the definition is incomplete.\nMOE REQUIREMENT: Not addressed. The MOE section 2.16.1 discusses 'Issuance of Maintenance Release for Aircraft' and related procedures, ensuring airworthiness, and personnel qualifications.\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: The regulation text is incomplete but clearly introduces the topic of 'Near miss' and implies a mandate related to such events.\n- MOE states: The MOE section 2.16.1 details the process for issuing a maintenance release, including ensuring airworthiness, following procedures, checking documents, and specifying authorized personnel. It does not mention 'near miss' events or any related requirements.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- Do both texts discuss the SAME subject? NO.\n- The regulation text attempts to define 'Near miss' and implies a requirement related to it. The MOE text is exclusively about 'Issuance of Maintenance Release for Aircraft'. These are distinct topics.\n\nSTEP 3 - COMPARE REQUIREMENTS (only if topics match):\n- Not applicable, as the topics do not match.\n\nSTEP 4 - FINAL CHECK:\n- The regulation mentions the topic of 'Near miss'. The MOE is completely silent on 'Near miss' or any related event reporting/management. This aligns with the 'GAP' rule: 'REGULATION MENTIONS TOPIC + MOE SILENT ON TOPIC = GAP'.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 62,
+        "similarity_score": 0.07601450110507123,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: The regulation introduces the topic of 'Near miss' as an event with implied mandates ('to be mandat'), even though the definition is incomplete.\nMOE REQUIREMENT: Not addressed. The MOE section 2.16.1 discusses 'Issuance of Maintenance Release for Aircraft' and related procedures, ensuring airworthiness, and personnel qualifications.\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: The regulation text is incomplete but clearly introduces the topic of 'Near miss' and implies a mandate related to such events.\n- MOE states: The MOE section 2.16.1 details the process for issuing a maintenance release, including ensuring airworthiness, following procedures, checking documents, and specifying authorized personnel. It does not mention 'near miss' events or any related requirements.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- Do both texts discuss the SAME subject? NO.\n- The regulation text attempts to define 'Near miss' and implies a requirement related to it. The MOE text is exclusively about 'Issuance of Maintenance Release for Aircraft'. These are distinct topics.\n\nSTEP 3 - COMPARE REQUIREMENTS (only if topics match):\n- Not applicable, as the topics do not match.\n\nSTEP 4 - FINAL CHECK:\n- The regulation mentions the topic of 'Near miss'. The MOE is completely silent on 'Near miss' or any related event reporting/management. This aligns with the 'GAP' rule: 'REGULATION MENTIONS TOPIC + MOE SILENT ON TOPIC = GAP'.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.15",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäil",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Applicants for an initial certificate pursuant to this Annex shall provide the competent authority with: 1. the results of a pre-audit performed by the organisation against the applicable requirements provided for in Annex I (Part-M), Annex Vb (Part-ML) and this Annex; 2. documentation demonstrating how they will comply with the requirements established in this Regulation.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis: 1) The regulation requires applicants for an initial organisation certificate to provide the competent authority with the results of a pre-audit and documentation demonstrating compliance. The MOE section 2.16.1, titled 'Huoltotodisteen antaminen ilma-aluksille' (Issuance of Certificate of Release to Service for aircraft), details the procedures for releasing an aircraft after maintenance, including checks for airworthiness, documentation compilation, and personnel qualifications for issuing the Certificate of Release to Service. 2) The topics do not match. The regulation concerns the organization's initial certification process, while the MOE section concerns the aircraft's release to service after maintenance. 3) Since the regulation mentions a specific topic (requirements for an initial organisation certificate application, including pre-audit and compliance documentation) and the MOE is completely silent on this topic, it constitutes a GAP according to the critical decision rules.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.12066631702666918
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 92,
+        "snippet": "3.4.3 Tyyppikoulutuksen työharjoittelun järjestäminen\n**_3.4.3_**  **_Tyyppikoulutuksen työharjoittelun järjestäminen_**  \n**\\* \\***  \nHuolto-organisaatio voi järjestää **työnlaajuutensa puitteissa **tyyppikoulutuksen käytännön koulutusta NAA:n tapauskohtaisesti hyväksymällä tavalla. Koulutustoiminta rajataan toistaiseksi henkilöille, jotka hakevat **lisäkelpuutusta **ilma-alusryhmään 1 kuuluvaan luokkaan/alaryhmään (66.A.45). Koulutukseen kuuluu työharjoitteita ja arviointeja (practical + assessment).\n\n  \nTyöharjoittelutehtävien ohjaajalta ja arvioijalta edellytetään ko. konetyypin huoltotodisteenantajan pätevyyttä. Heidän on myös tunnettava soveltuvin osin Part-66:ssa työharjoittelulle ja käytännön kokeiden (assessments) suorittamiselle annetut vaatimukset (tarkemmin Part/AMC/GM-66.A.45 ",
+        "match_score": 0.06657662628176397
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 110,
+        "snippet": "5.5 HUOLTOTODISTEEN ANTAJIEN (HTA) LUETTELO\n**5.5**  **HUOLTOTODISTEEN ANTAJIEN (HTA) LUETTELO**  \n\\*\\* \\*\\*\n\n| NIMI           | LUPAKIRJAN NRO | GROUP 3     | BEECH 90 SERIES | CESSNA 525/525A/C525B | BOMBARDIER CL600-2B16 | KOMPONENTTI- TYÖT |\n| -------------- | -------------- | ----------- | --------------- | --------------------- | --------------------- | ----------------- |\n| Anton Anonyymi | FI.66.123456   | B1 / B2 / C | B1 / B2 / C     | B1 / C                | -                     | C14               |\n| Tero Terävä    | FI.66.234567   | B1 / B2 / C | B1 / C          | B1 / B2 / C           | -                     | C14               |\n|                |                |             |                 |                       |                       |                   |\n|         ",
+        "match_score": 0.04656930448335894
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 8,
+        "snippet": "1.3.3 Laadusta vastaava henkilö\n**_1.3.3_**  **_Laadusta vastaava henkilö_**  \nAnonyymi Oy on nimittänyt Mikko Mallikkaan Part-145.A.30c mukaiseksi laadusta vastaavaksi henkilöksi. Tehtävän ammattinimikkeenä on laatupäällikkö. Hän vastaa myös organisaation Compliance Monitoring Manager -tehtävistä.\n\n  \nLaatupäällikön tukena toimii sopimusauditoija Tero Terävä, joka tekee Part-145.A.65c1 mukaiset riippumattomat auditoinnit.",
+        "match_score": 0.042818295528488405
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 6,
+        "snippet": "1.3.1 Vastuullinen johtaja\n**_1.3.1_**  **_Vastuullinen johtaja_**  \nAnonyymi Oy on nimittänyt Johannes Johtaja Part-145.A.30a mukaiseksi vastuulliseksi johtajaksi.",
+        "match_score": 0.040257263323686704
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Applicants for an initial certificate pursuant to this Annex shall provide the competent authority with: 1. the results of a pre-audit performed by the organisation against the applicable requirements provided for in Annex I (Part-M), Annex Vb (Part-ML) and this Annex; 2. documentation demonstrating how they will comply with the requirements established in this Regulation.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis: 1) The regulation requires applicants for an initial organisation certificate to provide the competent authority with the results of a pre-audit and documentation demonstrating compliance. The MOE section 2.16.1, titled 'Huoltotodisteen antaminen ilma-aluksille' (Issuance of Certificate of Release to Service for aircraft), details the procedures for releasing an aircraft after maintenance, including checks for airworthiness, documentation compilation, and personnel qualifications for issuing the Certificate of Release to Service. 2) The topics do not match. The regulation concerns the organization's initial certification process, while the MOE section concerns the aircraft's release to service after maintenance. 3) Since the regulation mentions a specific topic (requirements for an initial organisation certificate application, including pre-audit and compliance documentation) and the MOE is completely silent on this topic, it constitutes a GAP according to the critical decision rules.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 62,
+        "similarity_score": 0.12066631702666918,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Applicants for an initial certificate pursuant to this Annex shall provide the competent authority with: 1. the results of a pre-audit performed by the organisation against the applicable requirements provided for in Annex I (Part-M), Annex Vb (Part-ML) and this Annex; 2. documentation demonstrating how they will comply with the requirements established in this Regulation.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis: 1) The regulation requires applicants for an initial organisation certificate to provide the competent authority with the results of a pre-audit and documentation demonstrating compliance. The MOE section 2.16.1, titled 'Huoltotodisteen antaminen ilma-aluksille' (Issuance of Certificate of Release to Service for aircraft), details the procedures for releasing an aircraft after maintenance, including checks for airworthiness, documentation compilation, and personnel qualifications for issuing the Certificate of Release to Service. 2) The topics do not match. The regulation concerns the organization's initial certification process, while the MOE section concerns the aircraft's release to service after maintenance. 3) Since the regulation mentions a specific topic (requirements for an initial organisation certificate application, including pre-audit and compliance documentation) and the MOE is completely silent on this topic, it constitutes a GAP according to the critical decision rules.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.15(b)",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäil",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: The information provided will enable the competent authority to conduct its assessment in order to determine the volume of certification and oversight work that is necessary, and the locations where it will be carried out.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) Topics do not match. The Regulation discusses the requirement for information to be provided (implicitly by the organization) to enable the competent authority to conduct its assessment, determine the volume of certification and oversight work, and identify the locations where this work will be carried out. This pertains to the organization's responsibility to facilitate regulatory oversight planning.\n2) The MOE section 2.16.1, titled 'Issuance of Certificate of Release to Service for aircraft,' details the internal procedures and responsibilities of the maintenance organization for releasing an aircraft to service after maintenance. It covers ensuring airworthiness, checking documents, and personnel qualifications for issuing the CRS. It does not mention providing information to the competent authority for their assessment or planning of certification and oversight work.\n3) Since the Regulation mentions a specific topic (enabling competent authority assessment and oversight planning) that the provided MOE section is entirely silent on, it constitutes a GAP.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.1832914371802372
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 92,
+        "snippet": "3.4.3 Tyyppikoulutuksen työharjoittelun järjestäminen\n**_3.4.3_**  **_Tyyppikoulutuksen työharjoittelun järjestäminen_**  \n**\\* \\***  \nHuolto-organisaatio voi järjestää **työnlaajuutensa puitteissa **tyyppikoulutuksen käytännön koulutusta NAA:n tapauskohtaisesti hyväksymällä tavalla. Koulutustoiminta rajataan toistaiseksi henkilöille, jotka hakevat **lisäkelpuutusta **ilma-alusryhmään 1 kuuluvaan luokkaan/alaryhmään (66.A.45). Koulutukseen kuuluu työharjoitteita ja arviointeja (practical + assessment).\n\n  \nTyöharjoittelutehtävien ohjaajalta ja arvioijalta edellytetään ko. konetyypin huoltotodisteenantajan pätevyyttä. Heidän on myös tunnettava soveltuvin osin Part-66:ssa työharjoittelulle ja käytännön kokeiden (assessments) suorittamiselle annetut vaatimukset (tarkemmin Part/AMC/GM-66.A.45 ",
+        "match_score": 0.07009857463934734
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 110,
+        "snippet": "5.5 HUOLTOTODISTEEN ANTAJIEN (HTA) LUETTELO\n**5.5**  **HUOLTOTODISTEEN ANTAJIEN (HTA) LUETTELO**  \n\\*\\* \\*\\*\n\n| NIMI           | LUPAKIRJAN NRO | GROUP 3     | BEECH 90 SERIES | CESSNA 525/525A/C525B | BOMBARDIER CL600-2B16 | KOMPONENTTI- TYÖT |\n| -------------- | -------------- | ----------- | --------------- | --------------------- | --------------------- | ----------------- |\n| Anton Anonyymi | FI.66.123456   | B1 / B2 / C | B1 / B2 / C     | B1 / C                | -                     | C14               |\n| Tero Terävä    | FI.66.234567   | B1 / B2 / C | B1 / C          | B1 / B2 / C           | -                     | C14               |\n|                |                |             |                 |                       |                       |                   |\n|         ",
+        "match_score": 0.0336016242203333
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 78,
+        "snippet": "3.1.1 Laadunvarmennus\n**_3.1.1_**  **_Laadunvarmennus_**",
+        "match_score": 0.021305750537715124
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 2,
+        "snippet": "1.1 VASTUULLISEN JOHTAJAN ANTAMA VAKUUTUS\n**1.1**  **VASTUULLISEN JOHTAJAN ANTAMA VAKUUTUS**\n\n|     |     |\n| --- | --- |\n|     |     |\n\n\\*\\* \\*\\*  \n\\*\\* \\*\\*  \n\\*\\* \\*\\*",
+        "match_score": 0.014823597904063174
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: The information provided will enable the competent authority to conduct its assessment in order to determine the volume of certification and oversight work that is necessary, and the locations where it will be carried out.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) Topics do not match. The Regulation discusses the requirement for information to be provided (implicitly by the organization) to enable the competent authority to conduct its assessment, determine the volume of certification and oversight work, and identify the locations where this work will be carried out. This pertains to the organization's responsibility to facilitate regulatory oversight planning.\n2) The MOE section 2.16.1, titled 'Issuance of Certificate of Release to Service for aircraft,' details the internal procedures and responsibilities of the maintenance organization for releasing an aircraft to service after maintenance. It covers ensuring airworthiness, checking documents, and personnel qualifications for issuing the CRS. It does not mention providing information to the competent authority for their assessment or planning of certification and oversight work.\n3) Since the Regulation mentions a specific topic (enabling competent authority assessment and oversight planning) that the provided MOE section is entirely silent on, it constitutes a GAP.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 62,
+        "similarity_score": 0.1832914371802372,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: The information provided will enable the competent authority to conduct its assessment in order to determine the volume of certification and oversight work that is necessary, and the locations where it will be carried out.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) Topics do not match. The Regulation discusses the requirement for information to be provided (implicitly by the organization) to enable the competent authority to conduct its assessment, determine the volume of certification and oversight work, and identify the locations where this work will be carried out. This pertains to the organization's responsibility to facilitate regulatory oversight planning.\n2) The MOE section 2.16.1, titled 'Issuance of Certificate of Release to Service for aircraft,' details the internal procedures and responsibilities of the maintenance organization for releasing an aircraft to service after maintenance. It covers ensuring airworthiness, checking documents, and personnel qualifications for issuing the CRS. It does not mention providing information to the competent authority for their assessment or planning of certification and oversight work.\n3) Since the Regulation mentions a specific topic (enabling competent authority assessment and oversight planning) that the provided MOE section is entirely silent on, it constitutes a GAP.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.15(b)(1)",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäil",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: This information, including the results of the pre-audit specified in point 145.A.15(b)(1), will enable the competent authority to conduct its assessment in order to determine the volume of certification and oversight work that is necessary, and the locations where it will be carried out.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: The provision of 'information, including the results of the pre-audit specified in point 145.A.15(b)(1)', to enable the competent authority to conduct its assessment for determining the volume and locations of certification and oversight work.\n- MOE states: Section 2.16.1 (Issuance of a maintenance release for aircraft) details the internal process for issuing a maintenance release. This includes ensuring maintenance is performed per manual, aircraft airworthiness, checking/compiling maintenance documents, conditions for not issuing a release, and qualifications for authorized personnel. It does not mention providing information or pre-audit results to the competent authority for oversight planning.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The Regulation's topic is the information required by the competent authority from the maintenance organization for its assessment and oversight planning (e.g., pre-audit results). \n- The MOE's topic is the internal operational procedure for the maintenance organization to issue a Certificate of Release to Service (maintenance release) for an aircraft after maintenance.\n- These are distinct and unrelated topics. The MOE section is silent on the specific requirement mentioned in the regulation.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Not applicable, as the topics do not match.\n\nSTEP 4 - FINAL CHECK:\n- The Regulation explicitly requires the provision of specific information (including pre-audit results) to the competent authority for their assessment and oversight planning. The provided MOE section 2.16.1 does not address this requirement at all. Therefore, there is a GAP.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.1968495385273765
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 92,
+        "snippet": "3.4.3 Tyyppikoulutuksen työharjoittelun järjestäminen\n**_3.4.3_**  **_Tyyppikoulutuksen työharjoittelun järjestäminen_**  \n**\\* \\***  \nHuolto-organisaatio voi järjestää **työnlaajuutensa puitteissa **tyyppikoulutuksen käytännön koulutusta NAA:n tapauskohtaisesti hyväksymällä tavalla. Koulutustoiminta rajataan toistaiseksi henkilöille, jotka hakevat **lisäkelpuutusta **ilma-alusryhmään 1 kuuluvaan luokkaan/alaryhmään (66.A.45). Koulutukseen kuuluu työharjoitteita ja arviointeja (practical + assessment).\n\n  \nTyöharjoittelutehtävien ohjaajalta ja arvioijalta edellytetään ko. konetyypin huoltotodisteenantajan pätevyyttä. Heidän on myös tunnettava soveltuvin osin Part-66:ssa työharjoittelulle ja käytännön kokeiden (assessments) suorittamiselle annetut vaatimukset (tarkemmin Part/AMC/GM-66.A.45 ",
+        "match_score": 0.07350197229893235
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 110,
+        "snippet": "5.5 HUOLTOTODISTEEN ANTAJIEN (HTA) LUETTELO\n**5.5**  **HUOLTOTODISTEEN ANTAJIEN (HTA) LUETTELO**  \n\\*\\* \\*\\*\n\n| NIMI           | LUPAKIRJAN NRO | GROUP 3     | BEECH 90 SERIES | CESSNA 525/525A/C525B | BOMBARDIER CL600-2B16 | KOMPONENTTI- TYÖT |\n| -------------- | -------------- | ----------- | --------------- | --------------------- | --------------------- | ----------------- |\n| Anton Anonyymi | FI.66.123456   | B1 / B2 / C | B1 / B2 / C     | B1 / C                | -                     | C14               |\n| Tero Terävä    | FI.66.234567   | B1 / B2 / C | B1 / C          | B1 / B2 / C           | -                     | C14               |\n|                |                |             |                 |                       |                       |                   |\n|         ",
+        "match_score": 0.05088646240341131
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 6,
+        "snippet": "1.3.1 Vastuullinen johtaja\n**_1.3.1_**  **_Vastuullinen johtaja_**  \nAnonyymi Oy on nimittänyt Johannes Johtaja Part-145.A.30a mukaiseksi vastuulliseksi johtajaksi.",
+        "match_score": 0.02620559432908797
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 88,
+        "snippet": "3.3.3 NAA:n ilmoittamien havaintojen käsittely\n**_3.3.3_**  **_NAA:n ilmoittamien havaintojen käsittely_**  \nIlmailuhallinnon kirjallisesti ilmoittamat havainnot käsitellään välittömästi niiden saavuttua johtajan johdolla. Käsittelyssä todetaan korjaavien toimien aihe ja kiireysluokka (ref. 145.A.95 a ja b). Käsittelyssä päätetään myös välittömistä toimista, joilla estetään poikkeaman mahdolliset haittavaikutukset ennen varsinaisten korjaavien toimien valmistumista. Korjaavista toimista päättää teknillinen johtaja tai tarvittaessa vastuullinen johtaja. Havaintopoikkeamien analyysit ja korjaavat toimenpiteet tehdään kohdan 3.3.2 periaatteiden mukaisesti. Toimenpiteet raportoidaan NAA:n ilmoittamien määräaikojen ja ehtojen mukaan.\n\n  \nHuolto-organisaatio ottaa huomioon, että tason 1 havainno",
+        "match_score": 0.025880239880133805
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: This information, including the results of the pre-audit specified in point 145.A.15(b)(1), will enable the competent authority to conduct its assessment in order to determine the volume of certification and oversight work that is necessary, and the locations where it will be carried out.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: The provision of 'information, including the results of the pre-audit specified in point 145.A.15(b)(1)', to enable the competent authority to conduct its assessment for determining the volume and locations of certification and oversight work.\n- MOE states: Section 2.16.1 (Issuance of a maintenance release for aircraft) details the internal process for issuing a maintenance release. This includes ensuring maintenance is performed per manual, aircraft airworthiness, checking/compiling maintenance documents, conditions for not issuing a release, and qualifications for authorized personnel. It does not mention providing information or pre-audit results to the competent authority for oversight planning.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The Regulation's topic is the information required by the competent authority from the maintenance organization for its assessment and oversight planning (e.g., pre-audit results). \n- The MOE's topic is the internal operational procedure for the maintenance organization to issue a Certificate of Release to Service (maintenance release) for an aircraft after maintenance.\n- These are distinct and unrelated topics. The MOE section is silent on the specific requirement mentioned in the regulation.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Not applicable, as the topics do not match.\n\nSTEP 4 - FINAL CHECK:\n- The Regulation explicitly requires the provision of specific information (including pre-audit results) to the competent authority for their assessment and oversight planning. The provided MOE section 2.16.1 does not address this requirement at all. Therefore, there is a GAP.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 62,
+        "similarity_score": 0.1968495385273765,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: This information, including the results of the pre-audit specified in point 145.A.15(b)(1), will enable the competent authority to conduct its assessment in order to determine the volume of certification and oversight work that is necessary, and the locations where it will be carried out.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: The provision of 'information, including the results of the pre-audit specified in point 145.A.15(b)(1)', to enable the competent authority to conduct its assessment for determining the volume and locations of certification and oversight work.\n- MOE states: Section 2.16.1 (Issuance of a maintenance release for aircraft) details the internal process for issuing a maintenance release. This includes ensuring maintenance is performed per manual, aircraft airworthiness, checking/compiling maintenance documents, conditions for not issuing a release, and qualifications for authorized personnel. It does not mention providing information or pre-audit results to the competent authority for oversight planning.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The Regulation's topic is the information required by the competent authority from the maintenance organization for its assessment and oversight planning (e.g., pre-audit results). \n- The MOE's topic is the internal operational procedure for the maintenance organization to issue a Certificate of Release to Service (maintenance release) for an aircraft after maintenance.\n- These are distinct and unrelated topics. The MOE section is silent on the specific requirement mentioned in the regulation.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Not applicable, as the topics do not match.\n\nSTEP 4 - FINAL CHECK:\n- The Regulation explicitly requires the provision of specific information (including pre-audit results) to the competent authority for their assessment and oversight planning. The provided MOE section 2.16.1 does not address this requirement at all. Therefore, there is a GAP.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.20",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäil",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Terms of approval and scope\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) **Regulation requires:** The MOE to define the organization's 'Terms of approval and scope'. This refers to the overall authorization, capabilities, and limitations of the maintenance organization.\n2) **MOE states:** Section 2.16.1, titled 'Huoltotodisteen antaminen ilma-aluksille' (Issuance of Certificate of Release to Service for aircraft), details the procedural steps for issuing a CRS, including checks for airworthiness, adherence to manual procedures, document compilation, and the qualifications of certifying staff for complex motor-powered aircraft. It describes *how* a specific activity (CRS issuance) is performed and *who* can perform it.\n3) **Check Topic Match:** The regulation asks for the *definition* of the organization's overall 'Terms of approval and scope'. The provided MOE section describes a *specific operational procedure* that falls *within* a scope, but it does not explicitly state or define the organization's overarching 'Terms of approval and scope' itself (e.g., what aircraft types, maintenance levels, or components it is approved for). Therefore, the topics do not directly match; the MOE section is silent on the specific requirement to *define* the overall terms of approval and scope.\n4) **Final Check:** Since the regulation mentions the topic of defining 'Terms of approval and scope', and the provided MOE section does not address this overarching definition, it constitutes a GAP.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 92,
+        "snippet": "3.4.3 Tyyppikoulutuksen työharjoittelun järjestäminen\n**_3.4.3_**  **_Tyyppikoulutuksen työharjoittelun järjestäminen_**  \n**\\* \\***  \nHuolto-organisaatio voi järjestää **työnlaajuutensa puitteissa **tyyppikoulutuksen käytännön koulutusta NAA:n tapauskohtaisesti hyväksymällä tavalla. Koulutustoiminta rajataan toistaiseksi henkilöille, jotka hakevat **lisäkelpuutusta **ilma-alusryhmään 1 kuuluvaan luokkaan/alaryhmään (66.A.45). Koulutukseen kuuluu työharjoitteita ja arviointeja (practical + assessment).\n\n  \nTyöharjoittelutehtävien ohjaajalta ja arvioijalta edellytetään ko. konetyypin huoltotodisteenantajan pätevyyttä. Heidän on myös tunnettava soveltuvin osin Part-66:ssa työharjoittelulle ja käytännön kokeiden (assessments) suorittamiselle annetut vaatimukset (tarkemmin Part/AMC/GM-66.A.45 ",
+        "match_score": 0.060741896732529624
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.023707848174092806
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 110,
+        "snippet": "5.5 HUOLTOTODISTEEN ANTAJIEN (HTA) LUETTELO\n**5.5**  **HUOLTOTODISTEEN ANTAJIEN (HTA) LUETTELO**  \n\\*\\* \\*\\*\n\n| NIMI           | LUPAKIRJAN NRO | GROUP 3     | BEECH 90 SERIES | CESSNA 525/525A/C525B | BOMBARDIER CL600-2B16 | KOMPONENTTI- TYÖT |\n| -------------- | -------------- | ----------- | --------------- | --------------------- | --------------------- | ----------------- |\n| Anton Anonyymi | FI.66.123456   | B1 / B2 / C | B1 / B2 / C     | B1 / C                | -                     | C14               |\n| Tero Terävä    | FI.66.234567   | B1 / B2 / C | B1 / C          | B1 / B2 / C           | -                     | C14               |\n|                |                |             |                 |                       |                       |                   |\n|         ",
+        "match_score": 0.014181613044635546
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 1,
+        "snippet": "1.8 YLEISKUVAUS TOIMITILOISTA",
+        "match_score": 0.0
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 2,
+        "snippet": "1.8.1 Korjaamohuoltotilat\nPäätoimipiste\nOsoite: Anonyymi Oy, Lentoasemantie, 01530 Vantaa.\n- vuokrattu Lentoasemakiinteistöt (LAK) Oyj:ltä\n- tilat lukitut ja kulunvalvonnan alla",
+        "match_score": 0.0
+      }
+    ],
+    "confidence": 0.95,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Terms of approval and scope\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) **Regulation requires:** The MOE to define the organization's 'Terms of approval and scope'. This refers to the overall authorization, capabilities, and limitations of the maintenance organization.\n2) **MOE states:** Section 2.16.1, titled 'Huoltotodisteen antaminen ilma-aluksille' (Issuance of Certificate of Release to Service for aircraft), details the procedural steps for issuing a CRS, including checks for airworthiness, adherence to manual procedures, document compilation, and the qualifications of certifying staff for complex motor-powered aircraft. It describes *how* a specific activity (CRS issuance) is performed and *who* can perform it.\n3) **Check Topic Match:** The regulation asks for the *definition* of the organization's overall 'Terms of approval and scope'. The provided MOE section describes a *specific operational procedure* that falls *within* a scope, but it does not explicitly state or define the organization's overarching 'Terms of approval and scope' itself (e.g., what aircraft types, maintenance levels, or components it is approved for). Therefore, the topics do not directly match; the MOE section is silent on the specific requirement to *define* the overall terms of approval and scope.\n4) **Final Check:** Since the regulation mentions the topic of defining 'Terms of approval and scope', and the provided MOE section does not address this overarching definition, it constitutes a GAP.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 92,
+        "similarity_score": 0.060741896732529624,
+        "ai_analysis": "DEBUG - AI response: ```json\n{\n  \"has_issue\": true,\n  \"issue_type\": \"gap\",\n  \"regulation_requirement\": \"The MOE must define the organization's 'Terms of approval and scope'.\",\n  \"moe_requirement\": \"Section 3.4.3 describes the organization of type training practical experience, stating it is conducted 'within its scope of work' and that 'Training activities are currently limited to persons applying for additional qualification in a category/sub-category belonging to aircraft group 1 (66.A.45).' This defines the scope",
+        "issue_detected": false,
+        "ai_confidence": 0.2,
+        "double_check": "AGREED"
+      },
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 62,
+        "similarity_score": 0.023707848174092806,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Terms of approval and scope\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) **Regulation requires:** The MOE to define the organization's 'Terms of approval and scope'. This refers to the overall authorization, capabilities, and limitations of the maintenance organization.\n2) **MOE states:** Section 2.16.1, titled 'Huoltotodisteen antaminen ilma-aluksille' (Issuance of Certificate of Release to Service for aircraft), details the procedural steps for issuing a CRS, including checks for airworthiness, adherence to manual procedures, document compilation, and the qualifications of certifying staff for complex motor-powered aircraft. It describes *how* a specific activity (CRS issuance) is performed and *who* can perform it.\n3) **Check Topic Match:** The regulation asks for the *definition* of the organization's overall 'Terms of approval and scope'. The provided MOE section describes a *specific operational procedure* that falls *within* a scope, but it does not explicitly state or define the organization's overarching 'Terms of approval and scope' itself (e.g., what aircraft types, maintenance levels, or components it is approved for). Therefore, the topics do not directly match; the MOE section is silent on the specific requirement to *define* the overall terms of approval and scope.\n4) **Final Check:** Since the regulation mentions the topic of defining 'Terms of approval and scope', and the provided MOE section does not address this overarching definition, it constitutes a GAP.",
+        "issue_detected": true,
+        "ai_confidence": 0.95
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.25",
+    "label": "not_allowed",
+    "source_book": "moe_parsed.json",
+    "source_line": "1.8.3 Tilapäiset linjahuoltopaikat\nTilapäistä linjahuoltoa käytetään lyhytaikaisessa operoinnissa...",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: The existence of 'Facility requirements' that must be met for all facilities.\nMOE REQUIREMENT: 1.8.3 Tilapäiset linjahuoltopaikat. Tilapäistä linjahuoltoa käytetään lyhytaikaisessa operoinnissa... (Translation: 1.8.3 Temporary line maintenance locations. Temporary line maintenance is used in short-term operations...)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) The Regulation introduces the general topic of 'Facility requirements', implying that specific criteria or standards must be met for facilities. The MOE section discusses 'Temporary line maintenance locations', which is a specific type of facility. Therefore, the topics conceptually match as the MOE addresses a sub-topic of the regulation's general subject.\n2) The Regulation's requirement is the existence and adherence to 'Facility requirements'. The MOE section, while introducing 'Temporary line maintenance locations' and describing their use ('used in short-term operations'), does not state any specific requirements (e.g., for infrastructure, equipment, environmental controls, security, etc.) for these facilities. It describes *what* they are and *when* they are used, but not *what* they must entail to meet 'Facility requirements'.\n3) Since the Regulation mentions the topic of 'Facility requirements' (implying specific criteria) and the MOE discusses a type of facility but is silent on the actual *requirements* for that facility, this constitutes a GAP. The MOE fails to specify the criteria that 'Temporary line maintenance locations' must meet to comply with the overarching 'Facility requirements' implied by the regulation.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 1,
+        "snippet": "1.8 YLEISKUVAUS TOIMITILOISTA",
+        "match_score": 0.0
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 2,
+        "snippet": "1.8.1 Korjaamohuoltotilat\nPäätoimipiste\nOsoite: Anonyymi Oy, Lentoasemantie, 01530 Vantaa.\n- vuokrattu Lentoasemakiinteistöt (LAK) Oyj:ltä\n- tilat lukitut ja kulunvalvonnan alla",
+        "match_score": 0.0
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 3,
+        "snippet": "1.8.2 Pysyvät linjahuoltotilat\n- pysyvä linjahuoltopaikka hyväksytään organisaation käyttöön 1.8.4 mukaisesti.",
+        "match_score": 0.0
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 4,
+        "snippet": "1.8.3 Tilapäiset linjahuoltopaikat\nTilapäistä linjahuoltoa käytetään lyhytaikaisessa operoinnissa...",
+        "match_score": 0.0
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 5,
+        "snippet": "1.8.4 Linjahuoltopaikan hyväksyntä ja käyttö\n1. Käyttöönottotarkastus\nLinjahuoltopaikan käyttöönottotarkastuksesta ja käyttöön hyväksynnästä vastaa teknillinen johtaja.",
+        "match_score": 0.0
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: The existence of 'Facility requirements' that must be met for all facilities.\nMOE REQUIREMENT: 1.8.3 Tilapäiset linjahuoltopaikat. Tilapäistä linjahuoltoa käytetään lyhytaikaisessa operoinnissa... (Translation: 1.8.3 Temporary line maintenance locations. Temporary line maintenance is used in short-term operations...)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) The Regulation introduces the general topic of 'Facility requirements', implying that specific criteria or standards must be met for facilities. The MOE section discusses 'Temporary line maintenance locations', which is a specific type of facility. Therefore, the topics conceptually match as the MOE addresses a sub-topic of the regulation's general subject.\n2) The Regulation's requirement is the existence and adherence to 'Facility requirements'. The MOE section, while introducing 'Temporary line maintenance locations' and describing their use ('used in short-term operations'), does not state any specific requirements (e.g., for infrastructure, equipment, environmental controls, security, etc.) for these facilities. It describes *what* they are and *when* they are used, but not *what* they must entail to meet 'Facility requirements'.\n3) Since the Regulation mentions the topic of 'Facility requirements' (implying specific criteria) and the MOE discusses a type of facility but is silent on the actual *requirements* for that facility, this constitutes a GAP. The MOE fails to specify the criteria that 'Temporary line maintenance locations' must meet to comply with the overarching 'Facility requirements' implied by the regulation.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 1,
+        "similarity_score": 0.0,
+        "ai_analysis": "DEBUG - AI response: ```json\n{\n  \"has_issue\": true,\n  \"issue_type\": \"gap\",\n  \"regulation_requirement\": \"The Maintenance Organization Exposition (MOE) must address 'Facility requirements'. This implies detailing how the organization's facilities meet the applicable regulatory standards and conditions.\",\n  \"moe",
+        "issue_detected": false,
+        "ai_confidence": 0.2,
+        "double_check": "AGREED"
+      },
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 2,
+        "similarity_score": 0.0,
+        "ai_analysis": "No content in AI response. FinishReason: MAX_TOKENS",
+        "issue_detected": false,
+        "ai_confidence": 0.0
+      },
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 3,
+        "similarity_score": 0.0,
+        "ai_analysis": "No content in AI response. FinishReason: MAX_TOKENS",
+        "issue_detected": false,
+        "ai_confidence": 0.0
+      },
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 4,
+        "similarity_score": 0.0,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: The existence of 'Facility requirements' that must be met for all facilities.\nMOE REQUIREMENT: 1.8.3 Tilapäiset linjahuoltopaikat. Tilapäistä linjahuoltoa käytetään lyhytaikaisessa operoinnissa... (Translation: 1.8.3 Temporary line maintenance locations. Temporary line maintenance is used in short-term operations...)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) The Regulation introduces the general topic of 'Facility requirements', implying that specific criteria or standards must be met for facilities. The MOE section discusses 'Temporary line maintenance locations', which is a specific type of facility. Therefore, the topics conceptually match as the MOE addresses a sub-topic of the regulation's general subject.\n2) The Regulation's requirement is the existence and adherence to 'Facility requirements'. The MOE section, while introducing 'Temporary line maintenance locations' and describing their use ('used in short-term operations'), does not state any specific requirements (e.g., for infrastructure, equipment, environmental controls, security, etc.) for these facilities. It describes *what* they are and *when* they are used, but not *what* they must entail to meet 'Facility requirements'.\n3) Since the Regulation mentions the topic of 'Facility requirements' (implying specific criteria) and the MOE discusses a type of facility but is silent on the actual *requirements* for that facility, this constitutes a GAP. The MOE fails to specify the criteria that 'Temporary line maintenance locations' must meet to comply with the overarching 'Facility requirements' implied by the regulation.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.25(a)",
+    "label": "not_allowed",
+    "source_book": "moe_parsed.json",
+    "source_line": "1.8 YLEISKUVAUS TOIMITILOISTA",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: The existence and adherence to specific requirements for facilities.\nMOE REQUIREMENT: A general description of facilities.\nTOPICS MATCH: True\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: 'Facility requirements' (implying specific obligations for facilities).\n- MOE states: '1.8 YLEISKUVAUS TOIMITILOISTA' (General description of facilities).\n\nSTEP 2 - CHECK TOPIC MATCH:\n- Both texts discuss 'facilities'. The regulation refers to 'Facility requirements', and the MOE section is titled 'General description of facilities'. Therefore, the general topic of 'facilities' matches.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- The Regulation text 'Facility requirements' indicates that there are specific requirements that facilities must meet. It implies an obligation to comply with these requirements.\n- The MOE section title 'General description of facilities' (YLEISKUVAUS TOIMITILOISTA) indicates that this section will provide a description of the facilities. However, a 'description' does not explicitly address or detail how the organization meets the 'Facility requirements' or what those specific requirements are from the MOE's perspective. The MOE is silent on the *specifics of the requirements* and the organization's compliance with them, only promising a general description.\n\nSTEP 4 - FINAL CHECK:\n- This situation aligns with the 'GAP' rule: 'REGULATION MENTIONS TOPIC + MOE SILENT ON TOPIC'. The regulation mentions the topic of 'Facility requirements' (implying specific obligations), but the MOE section, by merely offering a 'General description of facilities', is silent on the specific requirements themselves or how they are met. It does not explicitly address the *compliance* aspect of the facility requirements.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 1,
+        "snippet": "1.8 YLEISKUVAUS TOIMITILOISTA",
+        "match_score": 0.0
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 2,
+        "snippet": "1.8.1 Korjaamohuoltotilat\nPäätoimipiste\nOsoite: Anonyymi Oy, Lentoasemantie, 01530 Vantaa.\n- vuokrattu Lentoasemakiinteistöt (LAK) Oyj:ltä\n- tilat lukitut ja kulunvalvonnan alla",
+        "match_score": 0.0
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 3,
+        "snippet": "1.8.2 Pysyvät linjahuoltotilat\n- pysyvä linjahuoltopaikka hyväksytään organisaation käyttöön 1.8.4 mukaisesti.",
+        "match_score": 0.0
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 4,
+        "snippet": "1.8.3 Tilapäiset linjahuoltopaikat\nTilapäistä linjahuoltoa käytetään lyhytaikaisessa operoinnissa...",
+        "match_score": 0.0
+      },
+      {
+        "doc_id": "moe_parsed.json",
+        "page": 5,
+        "snippet": "1.8.4 Linjahuoltopaikan hyväksyntä ja käyttö\n1. Käyttöönottotarkastus\nLinjahuoltopaikan käyttöönottotarkastuksesta ja käyttöön hyväksynnästä vastaa teknillinen johtaja.",
+        "match_score": 0.0
+      }
+    ],
+    "confidence": 0.95,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: The existence and adherence to specific requirements for facilities.\nMOE REQUIREMENT: A general description of facilities.\nTOPICS MATCH: True\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: 'Facility requirements' (implying specific obligations for facilities).\n- MOE states: '1.8 YLEISKUVAUS TOIMITILOISTA' (General description of facilities).\n\nSTEP 2 - CHECK TOPIC MATCH:\n- Both texts discuss 'facilities'. The regulation refers to 'Facility requirements', and the MOE section is titled 'General description of facilities'. Therefore, the general topic of 'facilities' matches.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- The Regulation text 'Facility requirements' indicates that there are specific requirements that facilities must meet. It implies an obligation to comply with these requirements.\n- The MOE section title 'General description of facilities' (YLEISKUVAUS TOIMITILOISTA) indicates that this section will provide a description of the facilities. However, a 'description' does not explicitly address or detail how the organization meets the 'Facility requirements' or what those specific requirements are from the MOE's perspective. The MOE is silent on the *specifics of the requirements* and the organization's compliance with them, only promising a general description.\n\nSTEP 4 - FINAL CHECK:\n- This situation aligns with the 'GAP' rule: 'REGULATION MENTIONS TOPIC + MOE SILENT ON TOPIC'. The regulation mentions the topic of 'Facility requirements' (implying specific obligations), but the MOE section, by merely offering a 'General description of facilities', is silent on the specific requirements themselves or how they are met. It does not explicitly address the *compliance* aspect of the facility requirements.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_parsed.json",
+        "moe_page": 1,
+        "similarity_score": 0.0,
+        "ai_analysis": "No content in AI response. FinishReason: MAX_TOKENS",
+        "issue_detected": false,
+        "ai_confidence": 0.95,
+        "double_check": "DISAGREED"
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.25(b)",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäil",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: aircraft maintenance staff should be provided with an area where they may study maintenance instructions and complete maintenance records in a proper manner.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: \"aircraft maintenance staff should be provided with an area where they may study maintenance instructions and complete maintenance records in a proper manner.\"\n- MOE states: The MOE section 2.16.1, titled 'Issuance of Maintenance Release for Aircraft', details the procedural steps for issuing a maintenance release, including ensuring maintenance is done according to manual procedures, checking documentation, verifying airworthiness, and specifying qualifications for the certifying staff. It does not mention any physical facility requirements, office accommodation, or dedicated areas for staff to study maintenance instructions or complete records.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The Regulation's topic is 'Facility requirements' specifically 'office accommodation' and a dedicated area for staff to 'study maintenance instructions and complete maintenance records'.\n- The MOE's topic in section 2.16.1 is the 'process and responsibilities for issuing a maintenance release'.\n- The topics do NOT match. The MOE section is entirely silent on the specific facility requirement mentioned in the Regulation.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Not applicable as topics do not match.\n\nSTEP 4 - FINAL CHECK:\n- The Regulation explicitly mentions a topic (provision of a study/record-keeping area within office accommodation) that the provided MOE section is completely silent on. This falls under the 'REGULATION MENTIONS TOPIC + MOE SILENT ON TOPIC = GAP' rule.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.14823367928714157
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 15,
+        "snippet": "1.6 HUOLTOTODISTEEN ANTAJAT JA TUKIHENKILÖT\n**1.6**  **HUOLTOTODISTEEN ANTAJAT JA TUKIHENKILÖT**  \nHuoltotodisteenantajat (certifying staff) ja tukihenkilöt (support staff) esitetään kohdassa 5.5. Heidän koulutus-, työkokemus- ja kelpuutusvaatimukset esitetään kohdassa 3.4.",
+        "match_score": 0.06305071311424575
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 92,
+        "snippet": "3.4.3 Tyyppikoulutuksen työharjoittelun järjestäminen\n**_3.4.3_**  **_Tyyppikoulutuksen työharjoittelun järjestäminen_**  \n**\\* \\***  \nHuolto-organisaatio voi järjestää **työnlaajuutensa puitteissa **tyyppikoulutuksen käytännön koulutusta NAA:n tapauskohtaisesti hyväksymällä tavalla. Koulutustoiminta rajataan toistaiseksi henkilöille, jotka hakevat **lisäkelpuutusta **ilma-alusryhmään 1 kuuluvaan luokkaan/alaryhmään (66.A.45). Koulutukseen kuuluu työharjoitteita ja arviointeja (practical + assessment).\n\n  \nTyöharjoittelutehtävien ohjaajalta ja arvioijalta edellytetään ko. konetyypin huoltotodisteenantajan pätevyyttä. Heidän on myös tunnettava soveltuvin osin Part-66:ssa työharjoittelulle ja käytännön kokeiden (assessments) suorittamiselle annetut vaatimukset (tarkemmin Part/AMC/GM-66.A.45 ",
+        "match_score": 0.04855856949252628
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 8,
+        "snippet": "1.3.3 Laadusta vastaava henkilö\n**_1.3.3_**  **_Laadusta vastaava henkilö_**  \nAnonyymi Oy on nimittänyt Mikko Mallikkaan Part-145.A.30c mukaiseksi laadusta vastaavaksi henkilöksi. Tehtävän ammattinimikkeenä on laatupäällikkö. Hän vastaa myös organisaation Compliance Monitoring Manager -tehtävistä.\n\n  \nLaatupäällikön tukena toimii sopimusauditoija Tero Terävä, joka tekee Part-145.A.65c1 mukaiset riippumattomat auditoinnit.",
+        "match_score": 0.018997591499804733
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 6,
+        "snippet": "1.3.1 Vastuullinen johtaja\n**_1.3.1_**  **_Vastuullinen johtaja_**  \nAnonyymi Oy on nimittänyt Johannes Johtaja Part-145.A.30a mukaiseksi vastuulliseksi johtajaksi.",
+        "match_score": 0.01696451668828471
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: aircraft maintenance staff should be provided with an area where they may study maintenance instructions and complete maintenance records in a proper manner.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: \"aircraft maintenance staff should be provided with an area where they may study maintenance instructions and complete maintenance records in a proper manner.\"\n- MOE states: The MOE section 2.16.1, titled 'Issuance of Maintenance Release for Aircraft', details the procedural steps for issuing a maintenance release, including ensuring maintenance is done according to manual procedures, checking documentation, verifying airworthiness, and specifying qualifications for the certifying staff. It does not mention any physical facility requirements, office accommodation, or dedicated areas for staff to study maintenance instructions or complete records.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The Regulation's topic is 'Facility requirements' specifically 'office accommodation' and a dedicated area for staff to 'study maintenance instructions and complete maintenance records'.\n- The MOE's topic in section 2.16.1 is the 'process and responsibilities for issuing a maintenance release'.\n- The topics do NOT match. The MOE section is entirely silent on the specific facility requirement mentioned in the Regulation.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Not applicable as topics do not match.\n\nSTEP 4 - FINAL CHECK:\n- The Regulation explicitly mentions a topic (provision of a study/record-keeping area within office accommodation) that the provided MOE section is completely silent on. This falls under the 'REGULATION MENTIONS TOPIC + MOE SILENT ON TOPIC = GAP' rule.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 62,
+        "similarity_score": 0.14823367928714157,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: aircraft maintenance staff should be provided with an area where they may study maintenance instructions and complete maintenance records in a proper manner.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: \"aircraft maintenance staff should be provided with an area where they may study maintenance instructions and complete maintenance records in a proper manner.\"\n- MOE states: The MOE section 2.16.1, titled 'Issuance of Maintenance Release for Aircraft', details the procedural steps for issuing a maintenance release, including ensuring maintenance is done according to manual procedures, checking documentation, verifying airworthiness, and specifying qualifications for the certifying staff. It does not mention any physical facility requirements, office accommodation, or dedicated areas for staff to study maintenance instructions or complete records.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- The Regulation's topic is 'Facility requirements' specifically 'office accommodation' and a dedicated area for staff to 'study maintenance instructions and complete maintenance records'.\n- The MOE's topic in section 2.16.1 is the 'process and responsibilities for issuing a maintenance release'.\n- The topics do NOT match. The MOE section is entirely silent on the specific facility requirement mentioned in the Regulation.\n\nSTEP 3 - COMPARE REQUIREMENTS:\n- Not applicable as topics do not match.\n\nSTEP 4 - FINAL CHECK:\n- The Regulation explicitly mentions a topic (provision of a study/record-keeping area within office accommodation) that the provided MOE section is completely silent on. This falls under the 'REGULATION MENTIONS TOPIC + MOE SILENT ON TOPIC = GAP' rule.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "145.A.25(d)",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäil",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Storage facilities for serviceable aircraft components should be clean, well-ventilated, maintained at a constant dry temperature, follow manufacturer's recommendations, have strong racks providing sufficient support to prevent distortion, and components should remain packaged in protective material wherever practicable.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: Detailed specifications for storage facilities of serviceable aircraft components, including cleanliness, ventilation, temperature control, adherence to manufacturer's recommendations, rack strength and support, and protective packaging for components.\n- MOE states: The provided MOE section (2.16.1 'Huoltotodisteen antaminen ilma-aluksille' - 'Issuance of maintenance release for aircraft') outlines procedures for issuing a maintenance release, ensuring maintenance is performed per manual, aircraft airworthiness, document compilation, and personnel qualifications for issuing the release. It does not contain any information regarding storage facilities or the storage of aircraft components.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- Do both texts discuss the SAME subject? NO.\n- The Regulation text explicitly details 'Facility requirements' for the 'storage of serviceable aircraft components'.\n- The MOE section provided focuses entirely on the 'Issuance of maintenance release for aircraft' and the associated procedural and personnel requirements for that specific task.\n\nSTEP 3 - COMPARE REQUIREMENTS (only if topics match):\n- Not applicable, as the topics do not match.\n\nSTEP 4 - FINAL CHECK:\n- The Regulation clearly specifies requirements for the storage of aircraft components and their facilities. The MOE section provided is completely silent on this topic. According to the critical decision rules, 'REGULATION MENTIONS TOPIC + MOE SILENT ON TOPIC = GAP'.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.13766993018027196
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 92,
+        "snippet": "3.4.3 Tyyppikoulutuksen työharjoittelun järjestäminen\n**_3.4.3_**  **_Tyyppikoulutuksen työharjoittelun järjestäminen_**  \n**\\* \\***  \nHuolto-organisaatio voi järjestää **työnlaajuutensa puitteissa **tyyppikoulutuksen käytännön koulutusta NAA:n tapauskohtaisesti hyväksymällä tavalla. Koulutustoiminta rajataan toistaiseksi henkilöille, jotka hakevat **lisäkelpuutusta **ilma-alusryhmään 1 kuuluvaan luokkaan/alaryhmään (66.A.45). Koulutukseen kuuluu työharjoitteita ja arviointeja (practical + assessment).\n\n  \nTyöharjoittelutehtävien ohjaajalta ja arvioijalta edellytetään ko. konetyypin huoltotodisteenantajan pätevyyttä. Heidän on myös tunnettava soveltuvin osin Part-66:ssa työharjoittelulle ja käytännön kokeiden (assessments) suorittamiselle annetut vaatimukset (tarkemmin Part/AMC/GM-66.A.45 ",
+        "match_score": 0.033545116186741705
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 110,
+        "snippet": "5.5 HUOLTOTODISTEEN ANTAJIEN (HTA) LUETTELO\n**5.5**  **HUOLTOTODISTEEN ANTAJIEN (HTA) LUETTELO**  \n\\*\\* \\*\\*\n\n| NIMI           | LUPAKIRJAN NRO | GROUP 3     | BEECH 90 SERIES | CESSNA 525/525A/C525B | BOMBARDIER CL600-2B16 | KOMPONENTTI- TYÖT |\n| -------------- | -------------- | ----------- | --------------- | --------------------- | --------------------- | ----------------- |\n| Anton Anonyymi | FI.66.123456   | B1 / B2 / C | B1 / B2 / C     | B1 / C                | -                     | C14               |\n| Tero Terävä    | FI.66.234567   | B1 / B2 / C | B1 / C          | B1 / B2 / C           | -                     | C14               |\n|                |                |             |                 |                       |                       |                   |\n|         ",
+        "match_score": 0.02761248819943403
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 30,
+        "snippet": "2.3.1 Luokitus\n**_2.3.1_**  **_Luokitus_**",
+        "match_score": 0.014556371366350282
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 85,
+        "snippet": "3.3.1 Auditointi\n**_3.3.1_**  **_Auditointi_**",
+        "match_score": 0.01436358342235785
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Storage facilities for serviceable aircraft components should be clean, well-ventilated, maintained at a constant dry temperature, follow manufacturer's recommendations, have strong racks providing sufficient support to prevent distortion, and components should remain packaged in protective material wherever practicable.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: Detailed specifications for storage facilities of serviceable aircraft components, including cleanliness, ventilation, temperature control, adherence to manufacturer's recommendations, rack strength and support, and protective packaging for components.\n- MOE states: The provided MOE section (2.16.1 'Huoltotodisteen antaminen ilma-aluksille' - 'Issuance of maintenance release for aircraft') outlines procedures for issuing a maintenance release, ensuring maintenance is performed per manual, aircraft airworthiness, document compilation, and personnel qualifications for issuing the release. It does not contain any information regarding storage facilities or the storage of aircraft components.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- Do both texts discuss the SAME subject? NO.\n- The Regulation text explicitly details 'Facility requirements' for the 'storage of serviceable aircraft components'.\n- The MOE section provided focuses entirely on the 'Issuance of maintenance release for aircraft' and the associated procedural and personnel requirements for that specific task.\n\nSTEP 3 - COMPARE REQUIREMENTS (only if topics match):\n- Not applicable, as the topics do not match.\n\nSTEP 4 - FINAL CHECK:\n- The Regulation clearly specifies requirements for the storage of aircraft components and their facilities. The MOE section provided is completely silent on this topic. According to the critical decision rules, 'REGULATION MENTIONS TOPIC + MOE SILENT ON TOPIC = GAP'.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 62,
+        "similarity_score": 0.13766993018027196,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Storage facilities for serviceable aircraft components should be clean, well-ventilated, maintained at a constant dry temperature, follow manufacturer's recommendations, have strong racks providing sufficient support to prevent distortion, and components should remain packaged in protective material wherever practicable.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requires: Detailed specifications for storage facilities of serviceable aircraft components, including cleanliness, ventilation, temperature control, adherence to manufacturer's recommendations, rack strength and support, and protective packaging for components.\n- MOE states: The provided MOE section (2.16.1 'Huoltotodisteen antaminen ilma-aluksille' - 'Issuance of maintenance release for aircraft') outlines procedures for issuing a maintenance release, ensuring maintenance is performed per manual, aircraft airworthiness, document compilation, and personnel qualifications for issuing the release. It does not contain any information regarding storage facilities or the storage of aircraft components.\n\nSTEP 2 - CHECK TOPIC MATCH:\n- Do both texts discuss the SAME subject? NO.\n- The Regulation text explicitly details 'Facility requirements' for the 'storage of serviceable aircraft components'.\n- The MOE section provided focuses entirely on the 'Issuance of maintenance release for aircraft' and the associated procedural and personnel requirements for that specific task.\n\nSTEP 3 - COMPARE REQUIREMENTS (only if topics match):\n- Not applicable, as the topics do not match.\n\nSTEP 4 - FINAL CHECK:\n- The Regulation clearly specifies requirements for the storage of aircraft components and their facilities. The MOE section provided is completely silent on this topic. According to the critical decision rules, 'REGULATION MENTIONS TOPIC + MOE SILENT ON TOPIC = GAP'.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  }
+]

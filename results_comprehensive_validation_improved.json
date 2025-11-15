@@ -1,0 +1,716 @@
+[
+  {
+    "reg_id": "COMP-001",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.5.2 Kalibroitavien mittavälineiden valvonta\n**_2.5.2_**  **_Kalibroitavien mittavälineiden valvonta_**  \nMittalaitteet, joilta käytetään säätöihin tai huoltomittauksiin, kalibroidaan ko. laiteen valmistajan tai ilma-aluksen huolto-ohjeiden suositusten mukaisesti. Suosituksen puuttuessa mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen.\n\n  \n*Kokemuksen perusteella *tarkoitetaan, että mittalaitteella saadut mittaustulokset on todettu luotett",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: CONTRADICTION\nREGULATION REQUIREMENT: Mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen. (The calibration period for measuring equipment is one year, which can be extended to three years based on experience.)\nMOE REQUIREMENT: Mittalaitteet, joilta käytetään säätöihin tai huoltomittauksiin, kalibroidaan ko. laiteen valmistajan tai ilma-aluksen huolto-ohjeiden suositusten mukaisesti. Suosituksen puuttuessa mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen. (Measuring equipment used for adjustments or maintenance measurements shall be calibrated according to the recommendations of the equipment manufacturer or aircraft maintenance instructions. In the absence of a recommendation, the calibration period for measuring equipment is one year, which can be extended to three years based on experience.)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) Topics match: Both texts discuss the calibration period for measuring equipment and the possibility of extending it based on experience.\n2) Exact requirements:\n   - The regulation states a direct requirement: 'The calibration period for measuring equipment is one year, which can be extended to three years based on experience.' It presents this as the established period.\n   - The MOE states that measuring equipment shall be calibrated according to manufacturer or aircraft maintenance recommendations. It then adds a condition: 'In the absence of a recommendation,' the calibration period is one year, extendable to three years based on experience.\n3) Why is it a contradiction? The regulation sets the 1-3 year period as the primary and direct requirement for the calibration period. It does not introduce any conditions or alternative sources (like manufacturer recommendations) that would override or precede this timeframe. The MOE, however, introduces a condition ('Suosituksen puuttuessa' - 'In the absence of a recommendation') that makes the 1-3 year period a fallback option. This implies that if manufacturer or aircraft maintenance recommendations *do exist* and specify a different calibration period (e.g., 6 months), the MOE would follow those, thereby deviating from the 1-3 year period stated directly in the regulation. This conditional application in the MOE directly contradicts the regulation's unconditional statement of the 1-3 year calibration period.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 42,
+        "snippet": "2.5.2 Kalibroitavien mittavälineiden valvonta\n**_2.5.2_**  **_Kalibroitavien mittavälineiden valvonta_**  \nMittalaitteet, joilta käytetään säätöihin tai huoltomittauksiin, kalibroidaan ko. laiteen valmistajan tai ilma-aluksen huolto-ohjeiden suositusten mukaisesti. Suosituksen puuttuessa mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen.\n\n  \n*Kokemuksen perusteella *tarkoitetaan, että mittalaitteella saadut mittaustulokset on todettu luotettavaksi ja sen käytössä ei ole ilmennyt toimintahäiriöitä ja että vertailumittauksissa saadaan toistuvasti sama mittatulos. Annetuista suosituksista voidaan poiketa, jos mittalaitteen rakenteellinen mittaustarkkuus on moninkertainen vaadittuun ja mittalaitteen kalibroijalta saadaan korvaava suositus.",
+        "match_score": 0.3158414792101568
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 43,
+        "snippet": "2.5.3 Mittavälineiden hyväksyntä käyttöön\n**_2.5.3_**  **_Mittavälineiden hyväksyntä käyttöön_**  \nUusi tai kalibroinnista tullut mittaväline tarkastetaan ja hyväksytään käyttöön, jos se täyttää käyttö- tarkoituskriteerit. Käyttöönottotarkastuksesta ja käyttöön hyväksynnästä vastaa teknillinen johtaja ja välineen teknisen tarkastuksen tekee HTA. Tarkastus ja käyttöön hyväksyntä kirjataan ko. työkalun laitekorttiin ja mittaväline varustetaan valvontatarralla.\n\n  \nKäyttöönottotarkastuksessa todetaan, että mittalaitteen kalibrointi on tehty asianmukaisesti ja sen tulos on hyväksyttävissä sekä kalibrointitaulukot (vast.) ovat käyttökelpoisia. Tarvittaessa voidaan tehdä täydentävä korjaustaulukko, mikäli virheen suuruus vaikuttaa mittauksen tarkkuuteen. Milloin mittaväline on kalibroitu tai hyv",
+        "match_score": 0.054884407954238795
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 16,
+        "snippet": "1.7 KÄYTETTÄVISSÄ OLEVA TYÖVOIMA\n**1.7**  **KÄYTETTÄVISSÄ OLEVA TYÖVOIMA**  \n\\*\\* \\*\\*\n\n| Tehtävä                    | Määrä | Part-145 varaus h / vuosi | Konsernin muut tehtävät h / vuosi | Huom |\n| -------------------------- | ----- | ------------------------- | --------------------------------- | ---- |\n| Tekn.joht. + HTA           | 1     | 800 h                     | 800 h                             | -    |\n| HTA ja huoltosuunnittelija | 8     | 6400 h                    | 1600 h                            | -    |\n|                            |       |                           |                                   |      |\n| Huoltohenkilöt yht:        | 9     | Yht. n. 7200 h            | -                                 | -    |\n|                            |       |              ",
+        "match_score": 0.04822877488320056
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 90,
+        "snippet": "3.4.1 Kelpuutusmenetelmät\n**_3.4.1_**  **_Kelpuutusmenetelmät_**  \n**Huoltotodisteen antajan ja tukihenkilöiden **on oltava vähintään 21 vuoden ikäinen ja hänen HTA- tehtävään valtuuttamisen, valtuutuksen laajentamisen tai uusimisen edellytyksenä on:  \n§  valtuutuksen mukaisen ilma-aluksen ja/tai laitteiden sekä niiden huollon riittävä tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  riittävä toistuvaiskoulutus kahden viimeisen vuoden aikana (r",
+        "match_score": 0.04009012141610365
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.03722210666880864
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: CONTRADICTION\nREGULATION REQUIREMENT: Mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen. (The calibration period for measuring equipment is one year, which can be extended to three years based on experience.)\nMOE REQUIREMENT: Mittalaitteet, joilta käytetään säätöihin tai huoltomittauksiin, kalibroidaan ko. laiteen valmistajan tai ilma-aluksen huolto-ohjeiden suositusten mukaisesti. Suosituksen puuttuessa mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen. (Measuring equipment used for adjustments or maintenance measurements shall be calibrated according to the recommendations of the equipment manufacturer or aircraft maintenance instructions. In the absence of a recommendation, the calibration period for measuring equipment is one year, which can be extended to three years based on experience.)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) Topics match: Both texts discuss the calibration period for measuring equipment and the possibility of extending it based on experience.\n2) Exact requirements:\n   - The regulation states a direct requirement: 'The calibration period for measuring equipment is one year, which can be extended to three years based on experience.' It presents this as the established period.\n   - The MOE states that measuring equipment shall be calibrated according to manufacturer or aircraft maintenance recommendations. It then adds a condition: 'In the absence of a recommendation,' the calibration period is one year, extendable to three years based on experience.\n3) Why is it a contradiction? The regulation sets the 1-3 year period as the primary and direct requirement for the calibration period. It does not introduce any conditions or alternative sources (like manufacturer recommendations) that would override or precede this timeframe. The MOE, however, introduces a condition ('Suosituksen puuttuessa' - 'In the absence of a recommendation') that makes the 1-3 year period a fallback option. This implies that if manufacturer or aircraft maintenance recommendations *do exist* and specify a different calibration period (e.g., 6 months), the MOE would follow those, thereby deviating from the 1-3 year period stated directly in the regulation. This conditional application in the MOE directly contradicts the regulation's unconditional statement of the 1-3 year calibration period.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 42,
+        "similarity_score": 0.3158414792101568,
+        "ai_analysis": "ISSUE TYPE: CONTRADICTION\nREGULATION REQUIREMENT: Mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen. (The calibration period for measuring equipment is one year, which can be extended to three years based on experience.)\nMOE REQUIREMENT: Mittalaitteet, joilta käytetään säätöihin tai huoltomittauksiin, kalibroidaan ko. laiteen valmistajan tai ilma-aluksen huolto-ohjeiden suositusten mukaisesti. Suosituksen puuttuessa mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen. (Measuring equipment used for adjustments or maintenance measurements shall be calibrated according to the recommendations of the equipment manufacturer or aircraft maintenance instructions. In the absence of a recommendation, the calibration period for measuring equipment is one year, which can be extended to three years based on experience.)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) Topics match: Both texts discuss the calibration period for measuring equipment and the possibility of extending it based on experience.\n2) Exact requirements:\n   - The regulation states a direct requirement: 'The calibration period for measuring equipment is one year, which can be extended to three years based on experience.' It presents this as the established period.\n   - The MOE states that measuring equipment shall be calibrated according to manufacturer or aircraft maintenance recommendations. It then adds a condition: 'In the absence of a recommendation,' the calibration period is one year, extendable to three years based on experience.\n3) Why is it a contradiction? The regulation sets the 1-3 year period as the primary and direct requirement for the calibration period. It does not introduce any conditions or alternative sources (like manufacturer recommendations) that would override or precede this timeframe. The MOE, however, introduces a condition ('Suosituksen puuttuessa' - 'In the absence of a recommendation') that makes the 1-3 year period a fallback option. This implies that if manufacturer or aircraft maintenance recommendations *do exist* and specify a different calibration period (e.g., 6 months), the MOE would follow those, thereby deviating from the 1-3 year period stated directly in the regulation. This conditional application in the MOE directly contradicts the regulation's unconditional statement of the 1-3 year calibration period.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "COMP-002",
+    "label": "allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "1.3.4 Sijaisuusjärjestelyt\n**_1.3.4_**  **_Sijaisuusjärjestelyt_**  \nVastuullisen johtajan sijaisena toimii teknillinen johtaja. Teknillisen johtajan sijaisena toimii HTA Tero Terävä. Laatupäällikön sijaisena toimii vastuullinen johtaja. Sijaisuuden aikana siirtyvät vain yksittäiset tehtävät, kokonaisvastuu säilyy tehtävän vakinaisella hoitajalla. Sijaisuuden kesto voi olla enintään kuusi viikkoa kerrallaan.",
+    "fix_suggestion": "No conflicts detected between regulation and MOE.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 9,
+        "snippet": "1.3.4 Sijaisuusjärjestelyt\n**_1.3.4_**  **_Sijaisuusjärjestelyt_**  \nVastuullisen johtajan sijaisena toimii teknillinen johtaja. Teknillisen johtajan sijaisena toimii HTA Tero Terävä. Laatupäällikön sijaisena toimii vastuullinen johtaja. Sijaisuuden aikana siirtyvät vain yksittäiset tehtävät, kokonaisvastuu säilyy tehtävän vakinaisella hoitajalla. Sijaisuuden kesto voi olla enintään kuusi viikkoa kerrallaan.",
+        "match_score": 0.5599320498421934
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 5,
+        "snippet": "1.3.1 Vastuullinen johtaja\n**_1.3.1_**  **_Vastuullinen johtaja_**",
+        "match_score": 0.1881223246919716
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 6,
+        "snippet": "1.3.1 Vastuullinen johtaja\n**_1.3.1_**  **_Vastuullinen johtaja_**  \nAnonyymi Oy on nimittänyt Johannes Johtaja Part-145.A.30a mukaiseksi vastuulliseksi johtajaksi.",
+        "match_score": 0.12708429692376091
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 8,
+        "snippet": "1.3.3 Laadusta vastaava henkilö\n**_1.3.3_**  **_Laadusta vastaava henkilö_**  \nAnonyymi Oy on nimittänyt Mikko Mallikkaan Part-145.A.30c mukaiseksi laadusta vastaavaksi henkilöksi. Tehtävän ammattinimikkeenä on laatupäällikkö. Hän vastaa myös organisaation Compliance Monitoring Manager -tehtävistä.\n\n  \nLaatupäällikön tukena toimii sopimusauditoija Tero Terävä, joka tekee Part-145.A.65c1 mukaiset riippumattomat auditoinnit.",
+        "match_score": 0.12555609608465015
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 82,
+        "snippet": "3.1.4 Johdon seuranta- ja palautejärjestelmä\n**_3.1.4_**  **_Johdon seuranta- ja palautejärjestelmä_**  \nSeuraavin menettelyin varmistetaan, että vastuullinen johtaja saa riittävästi tiedot laatuvelvoitteista ja -toiminnasta. Vastuullinen johtaja vastaa viime kädessä, että havaitut laatuongelmat tutkitaan ja korjataan kohtuullisessa ajassa sekä epätyydyttäviin kehityskulkuihin puututaan ja toiminnan laatua parannetaan järjestelmällisesti.\n\n  \n**a)**  **Käytännön toiminta**  \nKorjaavien toimien etenemistä, laatutehtävien tekemisestä ja määräaikojen noudattamisesta valvoo laatupäällikkö. Valvonnan tukena hän ylläpitää seurantalistaa, jossa esitetään kaikki valvottavat laatutehtävät ja niiden määräajat. Laatupäällikkö on velvollinen kiirehtimään tai vaatimaan em. toimenpiteitä, jos ne uhkaava",
+        "match_score": 0.10386701403690064
+      }
+    ],
+    "confidence": 0.5599320498421934,
+    "issue": null,
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 9,
+        "similarity_score": 0.5599320498421934,
+        "ai_analysis": "ISSUE TYPE: NONE\nREGULATION REQUIREMENT: Laatupäällikön sijaisena toimii vastuullinen johtaja. (The Accountable Manager acts as the deputy for the Quality Manager.)\nMOE REQUIREMENT: Laatupäällikön sijaisena toimii vastuullinen johtaja. (The Accountable Manager acts as the deputy for the Quality Manager.)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) Both texts discuss the same subject/topic: the deputy arrangement for the Quality Manager. Therefore, topics match.\n2) The regulation explicitly states: 'Laatupäällikön sijaisena toimii vastuullinen johtaja.' (The Accountable Manager acts as the deputy for the Quality Manager.) The MOE section also explicitly states: 'Laatupäällikön sijaisena toimii vastuullinen johtaja.' (The Accountable Manager acts as the deputy for the Quality Manager.)\n3) The MOE requirement is an exact match to the regulation's requirement. There is no contradiction in the specific roles or responsibilities mentioned, nor is there a gap where the MOE fails to address the regulation's requirement. Therefore, the MOE is compliant with this specific regulation.",
+        "issue_detected": false,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "COMP-003",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.14 TEKNILLISEN KIRJANPIDON VALVONTA\n**2.14**  **TEKNILLISEN KIRJANPIDON VALVONTA**  \nEnnen huoltotodisteen antamista on huoltotodisteen antajan varmistauduttava, että kaikki ko. huollon huoltotoimenpiteet on tehty loppuun ja kirjattu huoltoasiakirjoihin. Huollon päätteeksi huolto- asiakirjoista kootaan taltionippu, jonka sisältö (valvontatiedot) ilmenee huoltotodisteesta tai kansilehdeltä, taltionippuun liitetään myös komponenttien lentokelpoisuusasiakirjat. Ei-säilytettävät huoltoasiakirjat t",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Maintenance documents shall be retained for at least three years from the date the aircraft departed as airworthy. (Original: Huoltoasiakirjat säilytetään vähintään kolme vuotta siitä päiväyksestä, kun ilma-alus on lentokelpoiseksi kuitattuna lähtenyt.)\nMOE REQUIREMENT: The MOE states that copies or electronic records of maintenance documents are taken and stored in secure databases. It also mentions that non-retainable maintenance documents are destroyed. However, it does not specify any retention period for these documents or their copies.\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis: 1) Both texts discuss the topic of maintenance document retention/storage. The regulation explicitly states a retention period for maintenance documents, and the MOE discusses the handling, copying, and storage of these documents. 2) The regulation specifically requires maintenance documents to be retained for 'at least three years' from the date the aircraft departed as airworthy. The MOE, while detailing the process of making copies and storing them in secure databases, and mentioning the destruction of 'non-retainable' documents, completely fails to specify any retention period or duration for the retainable maintenance documents or their copies. 3) This is a GAP because the MOE does not address the specific duration requirement ('at least three years') mandated by the regulation.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 59,
+        "snippet": "2.14 TEKNILLISEN KIRJANPIDON VALVONTA\n**2.14**  **TEKNILLISEN KIRJANPIDON VALVONTA**  \nEnnen huoltotodisteen antamista on huoltotodisteen antajan varmistauduttava, että kaikki ko. huollon huoltotoimenpiteet on tehty loppuun ja kirjattu huoltoasiakirjoihin. Huollon päätteeksi huolto- asiakirjoista kootaan taltionippu, jonka sisältö (valvontatiedot) ilmenee huoltotodisteesta tai kansilehdeltä, taltionippuun liitetään myös komponenttien lentokelpoisuusasiakirjat. Ei-säilytettävät huoltoasiakirjat tuhotaan.\n\n  \nHuoltoasiakirjat luovutetaan tai lähetetään operaattorin CAM-organisaatiolle huollon jälkeen (2.17). Ennen luovutusta huolto-organisaatio ottaa asiakirjoista kirjalliset kopiot tai sähköiset tallenteet, jotka taltioidaan tietoturvattuihin tietokantoihin (2.21). Kirjalliset asiakirjat sä",
+        "match_score": 0.33598291341868597
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.12360574583155967
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 93,
+        "snippet": "3.5 HENKILÖREKISTERI\n**3.5**  **HENKILÖREKISTERI**  \nHuolto-organisaatio ylläpitää henkilöstöstään seuraavia tietoja:  \n§  nimi, syntymäaika ja ID-tiedot sekä toimenkuva tai tehtävä  \n§  henkilötunnus (tietoturvasyistä erikseen yrityksen henkilörekisterissä)  \n§  ilmailualan työkokemus (+todistusjäljennökset),  \n§  ilmailualan työkokemus (+todistusjäljennökset),  \n§  perus- ja ammattikoulutus (+todistusjäljennökset),  \n§  tyyppi- ja erikoistyökoulutus (+todistusjäljennökset),  \n§  tyyppi- ja erikoistyökoulutus (+todistusjäljennökset),  \n§  toistuvaiskoulutus,  \n§  toistuvaiskoulutus,  \n§  valtuutukset ja kelpuutukset,  \n§  valtuutukset ja kelpuutukset,  \n§  kopio voimassa olevasta huoltomekaanikon lupakirjasta.\n\n  \nEm. tiedot (pl. henkilötunnus) esitetään henkilökohtaisissa koulutuskorteis",
+        "match_score": 0.10817282311739689
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 65,
+        "snippet": "2.17 OPERAATTORILLE ANNETTAVAT HUOLTOASIAKIRJAT\n**2.17**  **OPERAATTORILLE ANNETTAVAT HUOLTOASIAKIRJAT**  \nHuollon päätyttyä koneen CAM-organisaatiolle (tai operaattorille) luovutetaan tai lähetetään:  \n§ alkuperäiset kappaleet huoltotodisteesta, työtilauksesta, työ- ja tarkastuslistasta, varaosaerittelystä sekä hyväksytyt korjaus- ja muutostyöasiakirjat,  \n§ alkuperäiset kappaleet asennettujen laitteiden lentokelpoisuusasiakirjoista ja  \n§ muut operaattorin erikseen pyytämät huoltoasiakirjat.\n\n  \nEnnen luovutusta huolto-organisaatio ottaa em. asiakirjoista kirjalliset kopiot tai sähköiset tallenteet, jotka taltioidaan tietoturvattuihin taltioihin/tietokantoihin.  \nJos operaattorin kanssa on erikseen sovittu, niin em. huoltoasiakirjoja voidaan taltioida huoltajan toimesta. Huoltajan taltio",
+        "match_score": 0.08631609739793887
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 96,
+        "snippet": "3.8 HENKILÖSTÖN KELPUUTTAMINEN\n**3.8**  **HENKILÖSTÖN KELPUUTTAMINEN**  \n**Huoltotodisteenantajien ja tukihenkilöiden **kelpuuttaminen ja valtuuttaminen tehdään 3.4.1 mukaan.  \n§  luokan B1 huoltotodisteenantajat toimivat myös työnjohtajana ja työnsuunnittelijana.  \n§  luokan B1 ja B2 huoltotodisteenantajat toimivat tarvittaessa tukihenkilönä.\n\n  \n**Asentaja**  \nAsentajaksi voidaan kelpuuttaa henkilö, jolla on asianmukaisen ammattikoulutus ja/tai riittävää käytännön perehtyneisyys huoltotyöhön. Asentajaksi voidaan kelpuuttaa myös yksittäisen työn tai sen osa-alueen erikoisosaaja, kun hänellä on ko. työhön tai tehtävään tunnustettu erikois- ammattitaito. Asentajakelpuutus kirjataan henkilörekisteriin (koulutuskortti 1).\n\n  \nAsentajan tehtäväalueet ja -kelpuutukset määrittelee teknillisen jo",
+        "match_score": 0.053741542863074934
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Maintenance documents shall be retained for at least three years from the date the aircraft departed as airworthy. (Original: Huoltoasiakirjat säilytetään vähintään kolme vuotta siitä päiväyksestä, kun ilma-alus on lentokelpoiseksi kuitattuna lähtenyt.)\nMOE REQUIREMENT: The MOE states that copies or electronic records of maintenance documents are taken and stored in secure databases. It also mentions that non-retainable maintenance documents are destroyed. However, it does not specify any retention period for these documents or their copies.\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis: 1) Both texts discuss the topic of maintenance document retention/storage. The regulation explicitly states a retention period for maintenance documents, and the MOE discusses the handling, copying, and storage of these documents. 2) The regulation specifically requires maintenance documents to be retained for 'at least three years' from the date the aircraft departed as airworthy. The MOE, while detailing the process of making copies and storing them in secure databases, and mentioning the destruction of 'non-retainable' documents, completely fails to specify any retention period or duration for the retainable maintenance documents or their copies. 3) This is a GAP because the MOE does not address the specific duration requirement ('at least three years') mandated by the regulation.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 59,
+        "similarity_score": 0.33598291341868597,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Maintenance documents shall be retained for at least three years from the date the aircraft departed as airworthy. (Original: Huoltoasiakirjat säilytetään vähintään kolme vuotta siitä päiväyksestä, kun ilma-alus on lentokelpoiseksi kuitattuna lähtenyt.)\nMOE REQUIREMENT: The MOE states that copies or electronic records of maintenance documents are taken and stored in secure databases. It also mentions that non-retainable maintenance documents are destroyed. However, it does not specify any retention period for these documents or their copies.\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis: 1) Both texts discuss the topic of maintenance document retention/storage. The regulation explicitly states a retention period for maintenance documents, and the MOE discusses the handling, copying, and storage of these documents. 2) The regulation specifically requires maintenance documents to be retained for 'at least three years' from the date the aircraft departed as airworthy. The MOE, while detailing the process of making copies and storing them in secure databases, and mentioning the destruction of 'non-retainable' documents, completely fails to specify any retention period or duration for the retainable maintenance documents or their copies. 3) This is a GAP because the MOE does not address the specific duration requirement ('at least three years') mandated by the regulation.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "COMP-004",
+    "label": "allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "3.4.1 Kelpuutusmenetelmät\n**_3.4.1_**  **_Kelpuutusmenetelmät_**  \n**Huoltotodisteen antajan ja tukihenkilöiden **on oltava vähintään 21 vuoden ikäinen ja hänen HTA- tehtävään valtuuttamisen, valtuutuksen laajentamisen tai uusimisen edellytyksenä on:  \n§  valtuutuksen mukaisen ilma-aluksen ja/tai laitteiden sekä niiden huollon riittävä tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  soveltuva huoltotyökokemu",
+    "fix_suggestion": "No conflicts detected between regulation and MOE.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 90,
+        "snippet": "3.4.1 Kelpuutusmenetelmät\n**_3.4.1_**  **_Kelpuutusmenetelmät_**  \n**Huoltotodisteen antajan ja tukihenkilöiden **on oltava vähintään 21 vuoden ikäinen ja hänen HTA- tehtävään valtuuttamisen, valtuutuksen laajentamisen tai uusimisen edellytyksenä on:  \n§  valtuutuksen mukaisen ilma-aluksen ja/tai laitteiden sekä niiden huollon riittävä tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  riittävä toistuvaiskoulutus kahden viimeisen vuoden aikana (r",
+        "match_score": 0.12222637174719052
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 59,
+        "snippet": "2.14 TEKNILLISEN KIRJANPIDON VALVONTA\n**2.14**  **TEKNILLISEN KIRJANPIDON VALVONTA**  \nEnnen huoltotodisteen antamista on huoltotodisteen antajan varmistauduttava, että kaikki ko. huollon huoltotoimenpiteet on tehty loppuun ja kirjattu huoltoasiakirjoihin. Huollon päätteeksi huolto- asiakirjoista kootaan taltionippu, jonka sisältö (valvontatiedot) ilmenee huoltotodisteesta tai kansilehdeltä, taltionippuun liitetään myös komponenttien lentokelpoisuusasiakirjat. Ei-säilytettävät huoltoasiakirjat tuhotaan.\n\n  \nHuoltoasiakirjat luovutetaan tai lähetetään operaattorin CAM-organisaatiolle huollon jälkeen (2.17). Ennen luovutusta huolto-organisaatio ottaa asiakirjoista kirjalliset kopiot tai sähköiset tallenteet, jotka taltioidaan tietoturvattuihin tietokantoihin (2.21). Kirjalliset asiakirjat sä",
+        "match_score": 0.0804535676925997
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 69,
+        "snippet": "2.21 SÄHKÖISEN HUOLTOKIRJANPIDON VALVONTA\n**2.21**  **SÄHKÖISEN HUOLTOKIRJANPIDON VALVONTA**  \nHuoltokirjanpito taltioidaan tietoturvattuihin tietokantoihin yhtiön pilvipalveluun. Kirjanpito varmuuskopioituu jatkuvasti sekä poistetut tiedostot ovat palautettavissa 90 päivän ajan. Tietokantoihin pääsy hallinnoidaan käyttäjäoikeuksilla, jotka myöntää laatupäällikkö. Hän myös valvoo, että sähköinen kirjanpito suojataan vahingonteoilta, varkauksilta ja väärentämisiltä.",
+        "match_score": 0.07999969551816931
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 89,
+        "snippet": "3.4 HUOLTOTODISTEEN ANTAJIEN JA TUKIHENKILÖIDEN KELPUUTUS- JA KOULUTUSMENETELMÄT\n**3.4**  **HUOLTOTODISTEEN ANTAJIEN JA TUKIHENKILÖIDEN KELPUUTUS- JA KOULUTUSMENETELMÄT**",
+        "match_score": 0.07745485462809663
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 95,
+        "snippet": "3.7 TARKASTAJIEN KELPUUTTAMINEN\n**3.7**  **TARKASTAJIEN KELPUUTTAMINEN**  \nHuoltotodisteenantajan toimenkuvaan sisältyvät seuraavat huoltotoiminnan tarkastustehtävät:  \n§  kaksoistarkastus (kelpuuttamattoman henkilön tekemän ja kuittaaman työn varmennus).  \n§  aluetarkastus (ilma-alukset) kohdan 2.25 mukaan.  \n§  kriittisten töiden tarkastus kohdan 2.23 mukaan.  \n§  huoltotodisteen antotarkastus (vain nimetty HTA).  \n§  huoltotodisteen antotarkastus (vain nimetty HTA).\n\n  \nLisäksi HTA:t toimivat tarvittaessa luokan **B1 tai B2 tukihenkilönä, **jonka tehtävänä on tarvittaessa varmistaa, että kaikki tarvittavat tehtävät tai tarkastukset on suoritettu vaatimusten mukaisesti, ennen kuin luokan C valtuutettu huoltohenkilöstö antaa huoltotodisteen.",
+        "match_score": 0.05713175544743468
+      }
+    ],
+    "confidence": 0.12222637174719052,
+    "issue": null,
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 90,
+        "similarity_score": 0.12222637174719052,
+        "ai_analysis": "ISSUE TYPE: NONE\nREGULATION REQUIREMENT: Huoltotodisteen antajalla tulee olla vähintään 21 vuoden ikä. (The issuer of the maintenance release must be at least 21 years of age.)\nMOE REQUIREMENT: Huoltotodisteen antajan ja tukihenkilöiden on oltava vähintään 21 vuoden ikäinen (The issuer of the maintenance release and support personnel must be at least 21 years of age)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) Both texts discuss the same subject: the minimum age requirement for the person authorized to issue a maintenance release (Huoltotodisteen antaja).\n2) The regulation explicitly states that the issuer of the maintenance release must be 'vähintään 21 vuoden ikä' (at least 21 years of age).\n3) The MOE section 3.4.1 states that 'Huoltotodisteen antajan' (the issuer of the maintenance release) 'on oltava vähintään 21 vuoden ikäinen' (must be at least 21 years of age). The MOE also includes 'tukihenkilöiden' (support personnel) in this requirement, which is more stringent or broader than the regulation but does not contradict the core requirement for the issuer.\n4) The MOE requirement for the issuer of the maintenance release (at least 21 years of age) exactly matches the regulation's requirement. Therefore, there is no compliance issue.",
+        "issue_detected": false,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "CONTR-001",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.5.2 Kalibroitavien mittavälineiden valvonta\n**_2.5.2_**  **_Kalibroitavien mittavälineiden valvonta_**  \nMittalaitteet, joilta käytetään säätöihin tai huoltomittauksiin, kalibroidaan ko. laiteen valmistajan tai ilma-aluksen huolto-ohjeiden suositusten mukaisesti. Suosituksen puuttuessa mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen.\n\n  \n*Kokemuksen perusteella *tarkoitetaan, että mittalaitteella saadut mittaustulokset on todettu luotett",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: CONTRADICTION\nREGULATION REQUIREMENT: Mittalaitteen kalibrointijakso on kuusi kuukautta. (The calibration period for measuring equipment is six months.)\nMOE REQUIREMENT: Suosituksen puuttuessa mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen. (In the absence of a recommendation, the calibration period for measuring equipment is one year, which can be extended to three years based on experience.)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis: \n1) Both texts discuss the same subject: the calibration period for measuring equipment ('Mittalaitteen kalibrointijakso' / 'Kalibroitavien mittavälineiden valvonta').\n2) The regulation explicitly states a calibration period of 'kuusi kuukautta' (six months). The MOE, in the absence of other recommendations, states a calibration period of 'yksi vuosi' (one year), which can be extended to 'kolmeen vuoteen' (three years) based on experience.\n3) This is a CONTRADICTION. The regulation mandates a calibration period of six months. The MOE allows for a significantly longer initial calibration period of one year, which can be further extended to three years. The MOE's requirement is less stringent and directly conflicts with the specific timeframe set by the regulation.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 42,
+        "snippet": "2.5.2 Kalibroitavien mittavälineiden valvonta\n**_2.5.2_**  **_Kalibroitavien mittavälineiden valvonta_**  \nMittalaitteet, joilta käytetään säätöihin tai huoltomittauksiin, kalibroidaan ko. laiteen valmistajan tai ilma-aluksen huolto-ohjeiden suositusten mukaisesti. Suosituksen puuttuessa mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen.\n\n  \n*Kokemuksen perusteella *tarkoitetaan, että mittalaitteella saadut mittaustulokset on todettu luotettavaksi ja sen käytössä ei ole ilmennyt toimintahäiriöitä ja että vertailumittauksissa saadaan toistuvasti sama mittatulos. Annetuista suosituksista voidaan poiketa, jos mittalaitteen rakenteellinen mittaustarkkuus on moninkertainen vaadittuun ja mittalaitteen kalibroijalta saadaan korvaava suositus.",
+        "match_score": 0.1935041503448607
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 43,
+        "snippet": "2.5.3 Mittavälineiden hyväksyntä käyttöön\n**_2.5.3_**  **_Mittavälineiden hyväksyntä käyttöön_**  \nUusi tai kalibroinnista tullut mittaväline tarkastetaan ja hyväksytään käyttöön, jos se täyttää käyttö- tarkoituskriteerit. Käyttöönottotarkastuksesta ja käyttöön hyväksynnästä vastaa teknillinen johtaja ja välineen teknisen tarkastuksen tekee HTA. Tarkastus ja käyttöön hyväksyntä kirjataan ko. työkalun laitekorttiin ja mittaväline varustetaan valvontatarralla.\n\n  \nKäyttöönottotarkastuksessa todetaan, että mittalaitteen kalibrointi on tehty asianmukaisesti ja sen tulos on hyväksyttävissä sekä kalibrointitaulukot (vast.) ovat käyttökelpoisia. Tarvittaessa voidaan tehdä täydentävä korjaustaulukko, mikäli virheen suuruus vaikuttaa mittauksen tarkkuuteen. Milloin mittaväline on kalibroitu tai hyv",
+        "match_score": 0.07161848208440477
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 9,
+        "snippet": "1.3.4 Sijaisuusjärjestelyt\n**_1.3.4_**  **_Sijaisuusjärjestelyt_**  \nVastuullisen johtajan sijaisena toimii teknillinen johtaja. Teknillisen johtajan sijaisena toimii HTA Tero Terävä. Laatupäällikön sijaisena toimii vastuullinen johtaja. Sijaisuuden aikana siirtyvät vain yksittäiset tehtävät, kokonaisvastuu säilyy tehtävän vakinaisella hoitajalla. Sijaisuuden kesto voi olla enintään kuusi viikkoa kerrallaan.",
+        "match_score": 0.07096496830920442
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 41,
+        "snippet": "2.5.1 Työkalujen ja välineiden rekisteröinti ja merkitseminen\n**_2.5.1_**  **_Työkalujen ja välineiden rekisteröinti ja merkitseminen_**  \nHuolto-organisaation huolto- ja työvälineistä pidetään rekisteriä, josta ilmenee tunnistenumero, nimike, sijaintipaikka, käyttötarkoitus ja mahdollinen huoltovaatimus (tai sen viite).\n\n  \nErikseen valvottavat työkalut tai varusteet rekisteröidään aikavalvontaan sekä varustetaan omalla laitekortilla. Laitekorttiin kirjataan tunnistetietojen lisäksi huolto/kalibrointijakso sekä niiden suoritukset ja tekijät. Laitekorttia (ml. viimeinen huolto/kalibrointipöytäkirja) säilytetään TYÖKALUT- kansiossa. Aikavalvontalistasta ilmenee valvontajakson lisäksi viimeinen ja seuraava huolto/kalibrointiaika. Valvottaviin työkaluihin ja välineisiin liitetään tarra, josta",
+        "match_score": 0.04157490356644173
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 7,
+        "snippet": "1.3.2 Hyväksytty vastuuhenkilö\n**_1.3.2_**  **_Hyväksytty vastuuhenkilö_**  \nAnonyymi Oy on nimittänyt Anton Anonyymin Part-145.A.30b:n mukaiseksi vastuuhenkilöksi. Tehtävän ammattinimikkeenä on teknillinen johtaja.",
+        "match_score": 0.035611564288757704
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: CONTRADICTION\nREGULATION REQUIREMENT: Mittalaitteen kalibrointijakso on kuusi kuukautta. (The calibration period for measuring equipment is six months.)\nMOE REQUIREMENT: Suosituksen puuttuessa mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen. (In the absence of a recommendation, the calibration period for measuring equipment is one year, which can be extended to three years based on experience.)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis: \n1) Both texts discuss the same subject: the calibration period for measuring equipment ('Mittalaitteen kalibrointijakso' / 'Kalibroitavien mittavälineiden valvonta').\n2) The regulation explicitly states a calibration period of 'kuusi kuukautta' (six months). The MOE, in the absence of other recommendations, states a calibration period of 'yksi vuosi' (one year), which can be extended to 'kolmeen vuoteen' (three years) based on experience.\n3) This is a CONTRADICTION. The regulation mandates a calibration period of six months. The MOE allows for a significantly longer initial calibration period of one year, which can be further extended to three years. The MOE's requirement is less stringent and directly conflicts with the specific timeframe set by the regulation.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 42,
+        "similarity_score": 0.1935041503448607,
+        "ai_analysis": "ISSUE TYPE: CONTRADICTION\nREGULATION REQUIREMENT: Mittalaitteen kalibrointijakso on kuusi kuukautta. (The calibration period for measuring equipment is six months.)\nMOE REQUIREMENT: Suosituksen puuttuessa mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen. (In the absence of a recommendation, the calibration period for measuring equipment is one year, which can be extended to three years based on experience.)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis: \n1) Both texts discuss the same subject: the calibration period for measuring equipment ('Mittalaitteen kalibrointijakso' / 'Kalibroitavien mittavälineiden valvonta').\n2) The regulation explicitly states a calibration period of 'kuusi kuukautta' (six months). The MOE, in the absence of other recommendations, states a calibration period of 'yksi vuosi' (one year), which can be extended to 'kolmeen vuoteen' (three years) based on experience.\n3) This is a CONTRADICTION. The regulation mandates a calibration period of six months. The MOE allows for a significantly longer initial calibration period of one year, which can be further extended to three years. The MOE's requirement is less stringent and directly conflicts with the specific timeframe set by the regulation.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "CONTR-002",
+    "label": "allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "1.3.4 Sijaisuusjärjestelyt\n**_1.3.4_**  **_Sijaisuusjärjestelyt_**  \nVastuullisen johtajan sijaisena toimii teknillinen johtaja. Teknillisen johtajan sijaisena toimii HTA Tero Terävä. Laatupäällikön sijaisena toimii vastuullinen johtaja. Sijaisuuden aikana siirtyvät vain yksittäiset tehtävät, kokonaisvastuu säilyy tehtävän vakinaisella hoitajalla. Sijaisuuden kesto voi olla enintään kuusi viikkoa kerrallaan.",
+    "fix_suggestion": "No conflicts detected between regulation and MOE.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 9,
+        "snippet": "1.3.4 Sijaisuusjärjestelyt\n**_1.3.4_**  **_Sijaisuusjärjestelyt_**  \nVastuullisen johtajan sijaisena toimii teknillinen johtaja. Teknillisen johtajan sijaisena toimii HTA Tero Terävä. Laatupäällikön sijaisena toimii vastuullinen johtaja. Sijaisuuden aikana siirtyvät vain yksittäiset tehtävät, kokonaisvastuu säilyy tehtävän vakinaisella hoitajalla. Sijaisuuden kesto voi olla enintään kuusi viikkoa kerrallaan.",
+        "match_score": 0.3609339402366323
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 20,
+        "snippet": "1.8.3 Tilapäiset linjahuoltopaikat\n**_1.8.3_**  **_Tilapäiset linjahuoltopaikat_**  \nTilapäistä linjahuoltoa käytetään lyhytaikaisessa operoinnissa, jossa ei voida tai ei kannata tukeutua vakinaisiin huoltopaikkoihin.  \nLuetteloa tilapäisistä linjahuoltopaikoista ylläpidetään tämän käsikirjan liitteen kohdassa 5.3. Tilapäinen linjahuoltopaikka hyväksytään organisaation käyttöön 1.8.4 mukaisesti.  \nTilapäinen linjahuoltopaikka miehitetään tarvittaessa, käyttöaika on enintään 4 viikkoa.  \nTilapäinen linjahuoltopaikka miehitetään tarvittaessa, käyttöaika on enintään 4 viikkoa.",
+        "match_score": 0.1467469918527426
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 90,
+        "snippet": "3.4.1 Kelpuutusmenetelmät\n**_3.4.1_**  **_Kelpuutusmenetelmät_**  \n**Huoltotodisteen antajan ja tukihenkilöiden **on oltava vähintään 21 vuoden ikäinen ja hänen HTA- tehtävään valtuuttamisen, valtuutuksen laajentamisen tai uusimisen edellytyksenä on:  \n§  valtuutuksen mukaisen ilma-aluksen ja/tai laitteiden sekä niiden huollon riittävä tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  riittävä toistuvaiskoulutus kahden viimeisen vuoden aikana (r",
+        "match_score": 0.05045877366802787
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.03181229176937643
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 42,
+        "snippet": "2.5.2 Kalibroitavien mittavälineiden valvonta\n**_2.5.2_**  **_Kalibroitavien mittavälineiden valvonta_**  \nMittalaitteet, joilta käytetään säätöihin tai huoltomittauksiin, kalibroidaan ko. laiteen valmistajan tai ilma-aluksen huolto-ohjeiden suositusten mukaisesti. Suosituksen puuttuessa mittalaitteen kalibrointijakso on yksi vuosi, jota kokemusten perusteella voidaan jatkaa kolmeen vuoteen.\n\n  \n*Kokemuksen perusteella *tarkoitetaan, että mittalaitteella saadut mittaustulokset on todettu luotettavaksi ja sen käytössä ei ole ilmennyt toimintahäiriöitä ja että vertailumittauksissa saadaan toistuvasti sama mittatulos. Annetuista suosituksista voidaan poiketa, jos mittalaitteen rakenteellinen mittaustarkkuus on moninkertainen vaadittuun ja mittalaitteen kalibroijalta saadaan korvaava suositus.",
+        "match_score": 0.02462561833379917
+      }
+    ],
+    "confidence": 0.3609339402366323,
+    "issue": null,
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 9,
+        "similarity_score": 0.3609339402366323,
+        "ai_analysis": "ISSUE TYPE: NONE\nREGULATION REQUIREMENT: Sijaisuuden kesto voi olla enintään kahdeksan viikkoa kerrallaan. (The duration of the substitution can be a maximum of eight weeks at a time.)\nMOE REQUIREMENT: Sijaisuuden kesto voi olla enintään kuusi viikkoa kerrallaan. (The duration of the substitution can be a maximum of six weeks at a time.)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) Both texts discuss the 'Sijaisuuden kesto' (duration of substitution/acting arrangements), so the topics match.\n2) The regulation states a specific requirement: 'Sijaisuuden kesto voi olla enintään kahdeksan viikkoa kerrallaan.' (The duration of the substitution can be a maximum of eight weeks at a time.) The MOE states a specific requirement: 'Sijaisuuden kesto voi olla enintään kuusi viikkoa kerrallaan.' (The duration of the substitution can be a maximum of six weeks at a time.)\n3) The regulation sets a maximum duration of eight weeks. The MOE sets a maximum duration of six weeks. Since six weeks is less than eight weeks, the MOE's requirement is more stringent than the regulation's maximum. According to the protocol, if the MOE requirement is more stringent than the regulation, it is considered compliant ('NONE').",
+        "issue_detected": false,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "CONTR-003",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.14 TEKNILLISEN KIRJANPIDON VALVONTA\n**2.14**  **TEKNILLISEN KIRJANPIDON VALVONTA**  \nEnnen huoltotodisteen antamista on huoltotodisteen antajan varmistauduttava, että kaikki ko. huollon huoltotoimenpiteet on tehty loppuun ja kirjattu huoltoasiakirjoihin. Huollon päätteeksi huolto- asiakirjoista kootaan taltionippu, jonka sisältö (valvontatiedot) ilmenee huoltotodisteesta tai kansilehdeltä, taltionippuun liitetään myös komponenttien lentokelpoisuusasiakirjat. Ei-säilytettävät huoltoasiakirjat t",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Maintenance documents must be retained for at least five years. (Huoltoasiakirjat on säilytettävä vähintään viisi vuotta.)\nMOE REQUIREMENT: The MOE states that before handover, the maintenance organization takes written copies or electronic records of the documents, which are stored in secure databases (2.21). It also mentions that non-retained maintenance documents are destroyed. However, it does not specify any retention duration for the retained copies or records.\nTOPICS MATCH: True\nANALYSIS: 1) Both the regulation and the MOE section discuss the topic of maintenance document retention and storage. 2) The regulation explicitly states a specific requirement: maintenance documents must be retained for 'at least five years'. 3) The MOE describes the process of making copies or electronic records of maintenance documents and storing them in secure databases. While this implies retention, the MOE section does not specify any duration (e.g., 'five years', 'at least five years') for this retention. Therefore, there is a GAP because the MOE fails to address the specific 'at least five years' retention period required by the regulation.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 59,
+        "snippet": "2.14 TEKNILLISEN KIRJANPIDON VALVONTA\n**2.14**  **TEKNILLISEN KIRJANPIDON VALVONTA**  \nEnnen huoltotodisteen antamista on huoltotodisteen antajan varmistauduttava, että kaikki ko. huollon huoltotoimenpiteet on tehty loppuun ja kirjattu huoltoasiakirjoihin. Huollon päätteeksi huolto- asiakirjoista kootaan taltionippu, jonka sisältö (valvontatiedot) ilmenee huoltotodisteesta tai kansilehdeltä, taltionippuun liitetään myös komponenttien lentokelpoisuusasiakirjat. Ei-säilytettävät huoltoasiakirjat tuhotaan.\n\n  \nHuoltoasiakirjat luovutetaan tai lähetetään operaattorin CAM-organisaatiolle huollon jälkeen (2.17). Ennen luovutusta huolto-organisaatio ottaa asiakirjoista kirjalliset kopiot tai sähköiset tallenteet, jotka taltioidaan tietoturvattuihin tietokantoihin (2.21). Kirjalliset asiakirjat sä",
+        "match_score": 0.14469554575622579
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 65,
+        "snippet": "2.17 OPERAATTORILLE ANNETTAVAT HUOLTOASIAKIRJAT\n**2.17**  **OPERAATTORILLE ANNETTAVAT HUOLTOASIAKIRJAT**  \nHuollon päätyttyä koneen CAM-organisaatiolle (tai operaattorille) luovutetaan tai lähetetään:  \n§ alkuperäiset kappaleet huoltotodisteesta, työtilauksesta, työ- ja tarkastuslistasta, varaosaerittelystä sekä hyväksytyt korjaus- ja muutostyöasiakirjat,  \n§ alkuperäiset kappaleet asennettujen laitteiden lentokelpoisuusasiakirjoista ja  \n§ muut operaattorin erikseen pyytämät huoltoasiakirjat.\n\n  \nEnnen luovutusta huolto-organisaatio ottaa em. asiakirjoista kirjalliset kopiot tai sähköiset tallenteet, jotka taltioidaan tietoturvattuihin taltioihin/tietokantoihin.  \nJos operaattorin kanssa on erikseen sovittu, niin em. huoltoasiakirjoja voidaan taltioida huoltajan toimesta. Huoltajan taltio",
+        "match_score": 0.12143734868053983
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 90,
+        "snippet": "3.4.1 Kelpuutusmenetelmät\n**_3.4.1_**  **_Kelpuutusmenetelmät_**  \n**Huoltotodisteen antajan ja tukihenkilöiden **on oltava vähintään 21 vuoden ikäinen ja hänen HTA- tehtävään valtuuttamisen, valtuutuksen laajentamisen tai uusimisen edellytyksenä on:  \n§  valtuutuksen mukaisen ilma-aluksen ja/tai laitteiden sekä niiden huollon riittävä tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  riittävä toistuvaiskoulutus kahden viimeisen vuoden aikana (r",
+        "match_score": 0.0543406836173977
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 93,
+        "snippet": "3.5 HENKILÖREKISTERI\n**3.5**  **HENKILÖREKISTERI**  \nHuolto-organisaatio ylläpitää henkilöstöstään seuraavia tietoja:  \n§  nimi, syntymäaika ja ID-tiedot sekä toimenkuva tai tehtävä  \n§  henkilötunnus (tietoturvasyistä erikseen yrityksen henkilörekisterissä)  \n§  ilmailualan työkokemus (+todistusjäljennökset),  \n§  ilmailualan työkokemus (+todistusjäljennökset),  \n§  perus- ja ammattikoulutus (+todistusjäljennökset),  \n§  tyyppi- ja erikoistyökoulutus (+todistusjäljennökset),  \n§  tyyppi- ja erikoistyökoulutus (+todistusjäljennökset),  \n§  toistuvaiskoulutus,  \n§  toistuvaiskoulutus,  \n§  valtuutukset ja kelpuutukset,  \n§  valtuutukset ja kelpuutukset,  \n§  kopio voimassa olevasta huoltomekaanikon lupakirjasta.\n\n  \nEm. tiedot (pl. henkilötunnus) esitetään henkilökohtaisissa koulutuskorteis",
+        "match_score": 0.0468741936460003
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 57,
+        "snippet": "2.13.4 Huollon työvaiheet ja kirjaamiset\n**_2.13.4_**  **_Huollon työvaiheet ja kirjaamiset_**  \n**\\* \\***\n\n| Työvaihe | Tekijä | Kirjaustoimenpiteet |\n| -------- | ------ | ------------------- |\n\n| Huollon\nsuunnittelu | - HTA / HTA:n johdolla | - tarkemmin edellisessä kappaleessa (2.13.3). |\n| Koneen vastaanotto | - HTA tai nimetty asentaja\n\n- operaattori edustaja | - tarkastetaan suunnitteluvaiheessa tehdyt työasiakirjat\n- tehdään koneelle tulotarkastus ja kirjataan lisähavainnot\n- varmistetaan yksimielisyys työtilauksesta sisällöstä ja kattavuudesta |\n  | Huoltotyöt | - HTA\n- mekaanikko/asentaja | - kuitataan tehdyt työt huolto-/ työ- ja tarkastuslistoihin\n- kirjataan työssä käytetyt varaosat varaosaerittelylistaan |\n  | Tarkastukset | - HTA | - tarkastetaan ja varmennetaan kaksoiskuitt",
+        "match_score": 0.035739576411024196
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Maintenance documents must be retained for at least five years. (Huoltoasiakirjat on säilytettävä vähintään viisi vuotta.)\nMOE REQUIREMENT: The MOE states that before handover, the maintenance organization takes written copies or electronic records of the documents, which are stored in secure databases (2.21). It also mentions that non-retained maintenance documents are destroyed. However, it does not specify any retention duration for the retained copies or records.\nTOPICS MATCH: True\nANALYSIS: 1) Both the regulation and the MOE section discuss the topic of maintenance document retention and storage. 2) The regulation explicitly states a specific requirement: maintenance documents must be retained for 'at least five years'. 3) The MOE describes the process of making copies or electronic records of maintenance documents and storing them in secure databases. While this implies retention, the MOE section does not specify any duration (e.g., 'five years', 'at least five years') for this retention. Therefore, there is a GAP because the MOE fails to address the specific 'at least five years' retention period required by the regulation.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 59,
+        "similarity_score": 0.14469554575622579,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Maintenance documents must be retained for at least five years. (Huoltoasiakirjat on säilytettävä vähintään viisi vuotta.)\nMOE REQUIREMENT: The MOE states that before handover, the maintenance organization takes written copies or electronic records of the documents, which are stored in secure databases (2.21). It also mentions that non-retained maintenance documents are destroyed. However, it does not specify any retention duration for the retained copies or records.\nTOPICS MATCH: True\nANALYSIS: 1) Both the regulation and the MOE section discuss the topic of maintenance document retention and storage. 2) The regulation explicitly states a specific requirement: maintenance documents must be retained for 'at least five years'. 3) The MOE describes the process of making copies or electronic records of maintenance documents and storing them in secure databases. While this implies retention, the MOE section does not specify any duration (e.g., 'five years', 'at least five years') for this retention. Therefore, there is a GAP because the MOE fails to address the specific 'at least five years' retention period required by the regulation.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "CONTR-004",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.14 TEKNILLISEN KIRJANPIDON VALVONTA\n**2.14**  **TEKNILLISEN KIRJANPIDON VALVONTA**  \nEnnen huoltotodisteen antamista on huoltotodisteen antajan varmistauduttava, että kaikki ko. huollon huoltotoimenpiteet on tehty loppuun ja kirjattu huoltoasiakirjoihin. Huollon päätteeksi huolto- asiakirjoista kootaan taltionippu, jonka sisältö (valvontatiedot) ilmenee huoltotodisteesta tai kansilehdeltä, taltionippuun liitetään myös komponenttien lentokelpoisuusasiakirjat. Ei-säilytettävät huoltoasiakirjat t",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: The minimum age of the person issuing the maintenance release is 23 years.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis: 1) Topics match? While both texts refer to the 'maintenance release issuer' ('huoltotodisteen antaja'), the regulation specifically mandates a minimum age for this person. The MOE section 2.14 describes the process, responsibilities, and documentation related to issuing a maintenance release, but it does not address the specific topic of the issuer's age. Therefore, the specific topics do not match. 2) Exact requirements? The regulation explicitly states a minimum age of 23 years for the maintenance release issuer. The MOE does not mention any age requirement for this role. 3) Why is it a gap? Since the regulation imposes a specific requirement (minimum age of 23 years) that is entirely absent from the MOE, this constitutes a GAP. The MOE fails to address a mandatory regulatory requirement.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 59,
+        "snippet": "2.14 TEKNILLISEN KIRJANPIDON VALVONTA\n**2.14**  **TEKNILLISEN KIRJANPIDON VALVONTA**  \nEnnen huoltotodisteen antamista on huoltotodisteen antajan varmistauduttava, että kaikki ko. huollon huoltotoimenpiteet on tehty loppuun ja kirjattu huoltoasiakirjoihin. Huollon päätteeksi huolto- asiakirjoista kootaan taltionippu, jonka sisältö (valvontatiedot) ilmenee huoltotodisteesta tai kansilehdeltä, taltionippuun liitetään myös komponenttien lentokelpoisuusasiakirjat. Ei-säilytettävät huoltoasiakirjat tuhotaan.\n\n  \nHuoltoasiakirjat luovutetaan tai lähetetään operaattorin CAM-organisaatiolle huollon jälkeen (2.17). Ennen luovutusta huolto-organisaatio ottaa asiakirjoista kirjalliset kopiot tai sähköiset tallenteet, jotka taltioidaan tietoturvattuihin tietokantoihin (2.21). Kirjalliset asiakirjat sä",
+        "match_score": 0.1379046117467568
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 95,
+        "snippet": "3.7 TARKASTAJIEN KELPUUTTAMINEN\n**3.7**  **TARKASTAJIEN KELPUUTTAMINEN**  \nHuoltotodisteenantajan toimenkuvaan sisältyvät seuraavat huoltotoiminnan tarkastustehtävät:  \n§  kaksoistarkastus (kelpuuttamattoman henkilön tekemän ja kuittaaman työn varmennus).  \n§  aluetarkastus (ilma-alukset) kohdan 2.25 mukaan.  \n§  kriittisten töiden tarkastus kohdan 2.23 mukaan.  \n§  huoltotodisteen antotarkastus (vain nimetty HTA).  \n§  huoltotodisteen antotarkastus (vain nimetty HTA).\n\n  \nLisäksi HTA:t toimivat tarvittaessa luokan **B1 tai B2 tukihenkilönä, **jonka tehtävänä on tarvittaessa varmistaa, että kaikki tarvittavat tehtävät tai tarkastukset on suoritettu vaatimusten mukaisesti, ennen kuin luokan C valtuutettu huoltohenkilöstö antaa huoltotodisteen.",
+        "match_score": 0.12388035057389746
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.10605266654957554
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 89,
+        "snippet": "3.4 HUOLTOTODISTEEN ANTAJIEN JA TUKIHENKILÖIDEN KELPUUTUS- JA KOULUTUSMENETELMÄT\n**3.4**  **HUOLTOTODISTEEN ANTAJIEN JA TUKIHENKILÖIDEN KELPUUTUS- JA KOULUTUSMENETELMÄT**",
+        "match_score": 0.09311102595140713
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 15,
+        "snippet": "1.6 HUOLTOTODISTEEN ANTAJAT JA TUKIHENKILÖT\n**1.6**  **HUOLTOTODISTEEN ANTAJAT JA TUKIHENKILÖT**  \nHuoltotodisteenantajat (certifying staff) ja tukihenkilöt (support staff) esitetään kohdassa 5.5. Heidän koulutus-, työkokemus- ja kelpuutusvaatimukset esitetään kohdassa 3.4.",
+        "match_score": 0.062316039605237614
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: The minimum age of the person issuing the maintenance release is 23 years.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis: 1) Topics match? While both texts refer to the 'maintenance release issuer' ('huoltotodisteen antaja'), the regulation specifically mandates a minimum age for this person. The MOE section 2.14 describes the process, responsibilities, and documentation related to issuing a maintenance release, but it does not address the specific topic of the issuer's age. Therefore, the specific topics do not match. 2) Exact requirements? The regulation explicitly states a minimum age of 23 years for the maintenance release issuer. The MOE does not mention any age requirement for this role. 3) Why is it a gap? Since the regulation imposes a specific requirement (minimum age of 23 years) that is entirely absent from the MOE, this constitutes a GAP. The MOE fails to address a mandatory regulatory requirement.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 59,
+        "similarity_score": 0.1379046117467568,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: The minimum age of the person issuing the maintenance release is 23 years.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis: 1) Topics match? While both texts refer to the 'maintenance release issuer' ('huoltotodisteen antaja'), the regulation specifically mandates a minimum age for this person. The MOE section 2.14 describes the process, responsibilities, and documentation related to issuing a maintenance release, but it does not address the specific topic of the issuer's age. Therefore, the specific topics do not match. 2) Exact requirements? The regulation explicitly states a minimum age of 23 years for the maintenance release issuer. The MOE does not mention any age requirement for this role. 3) Why is it a gap? Since the regulation imposes a specific requirement (minimum age of 23 years) that is entirely absent from the MOE, this constitutes a GAP. The MOE fails to address a mandatory regulatory requirement.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "CONTR-005",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "3.12 ULKOPUOLISTEN HUOLTOTYÖRYHMIEN VALVONTA\n**3.12**  **ULKOPUOLISTEN HUOLTOTYÖRYHMIEN VALVONTA**  \nTyöryhmien valvonta järjestetään tapauskohtaisesti teknillisen johtajan toimesta. Ulkopuolisen työryhmän tulee aina antaa Part-145 mukainen huoltotodiste tekemästään työstä.",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Recurrent training must be organized for at least 12 hours annually in each training area.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation: 'Toistuvaiskoulutusta on järjestettävä vähintään 12 tuntia vuosittain jokaisella koulutusalueella.' (Recurrent training must be organized for at least 12 hours annually in each training area.)\n- MOE: '3.12 ULKOPUOLISTEN HUOLTOTYÖRYHMIEN VALVONTA Työryhmien valvonta järjestetään tapauskohtaisesti teknillisen johtajan toimesta. Ulkopuolisen työryhmän tulee aina antaa Part-145 mukainen huoltotodiste tekemästään työstä.' (3.12 SUPERVISION OF EXTERNAL MAINTENANCE TEAMS. Supervision of teams is arranged on a case-by-case basis by the technical director. An external team must always provide a Part-145 compliant maintenance release for the work performed.)\n\nSTEP 2 - TOPIC MATCHING:\n- The regulation's topic is 'recurrent training' (hours, frequency, areas).\n- The MOE section's topic is 'supervision of external maintenance teams' (how they are managed and documented).\n- The topics do NOT match. The MOE section provided does not discuss recurrent training.\n\nSTEP 3 - DETECT ISSUE TYPE:\n- The regulation requires specific details about recurrent training (at least 12 hours, annually, in each training area). The provided MOE section does not mention or address recurrent training at all. This constitutes a GAP.\n\nSTEP 4 - PRECISION CHECKS:\n- The regulation's requirement for recurrent training is completely absent from the provided MOE section. The MOE section focuses on a different subject entirely.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 100,
+        "snippet": "3.12 ULKOPUOLISTEN HUOLTOTYÖRYHMIEN VALVONTA\n**3.12**  **ULKOPUOLISTEN HUOLTOTYÖRYHMIEN VALVONTA**  \nTyöryhmien valvonta järjestetään tapauskohtaisesti teknillisen johtajan toimesta. Ulkopuolisen työryhmän tulee aina antaa Part-145 mukainen huoltotodiste tekemästään työstä.",
+        "match_score": 0.09684142445010686
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 91,
+        "snippet": "3.4.2 Koulutusmenetelmät\n**_3.4.2_**  **_Koulutusmenetelmät_**  \n**Perehdyttämiskoulutus: **Uusi työntekijä perehdytetään organisaation toimintaan ja tehtäviinsä perehdyttämiskoulutuksessa, jonka sisällön määrittelee teknillinen johtaja. Hän huolehtii myös, että uuteen tehtävään siirtyvä työntekijä saa tarpeellisen perehdyttämiskoulutuksen. Perehdyttäminen kirjataan koulutusasiakirjoihin.\n\n  \n**Täydennyskoulutus **on huoltovalmiuksien ja työnlaajuuden muutosten hallintaan liittyvää koulutusta (esim. tyyppi-, huoltomenetelmä- ja erikoistyövälinekurssit), jota järjestetään tarvittaessa huomioon ottaen ilmailuviranomaisen ko. koulutukselle asettamat vaatimukset.\n\n  \n**Toistuvaiskoulutusta **järjestetään henkilökohtaisen opintotarpeen ja -suunnitelman mukaan. Koulutuksesta vastaa teknillinen j",
+        "match_score": 0.06238007250620446
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 80,
+        "snippet": "3.1.2 Aikataulut\n**_3.1.2_**  **_Aikataulut_**  \n**a)**   Auditointien (menetelmät, tuotelinjat ja linjahuolto) suunnitellut suoritusajat esitetään laatu- suunnitelmassa. Suunnittelujakso on yksi kalenterivuosi. Suunnitelman laati laatupäällikkö ja se hyväksytään johdon arviointikokouksessa. Jos suunnitelmaa ei pystytä noudattamaan, niin asia käsitellään huollon kuukausikokouksessa, jossa sovitaan korvaava aika tai menettely. Laatupäällikkö vastaa suunnitelman päivittämisestä ja sovituista toimista. Jos jonkun osa-alueen auditointijakso ylittyy, niin organisaatio rajaa vastaavasti ko. alueen työnlaajuutta, siihen saakka kun hyväksytty auditointi on suoritettu.  \n**b)**  Laaduntarkastukset tehdään oman vuosiohjelman mukaan sekä tarvittaessa. Tarkastukset tekee laatupäällikkö tai hänen nimeä",
+        "match_score": 0.04499058890530376
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 90,
+        "snippet": "3.4.1 Kelpuutusmenetelmät\n**_3.4.1_**  **_Kelpuutusmenetelmät_**  \n**Huoltotodisteen antajan ja tukihenkilöiden **on oltava vähintään 21 vuoden ikäinen ja hänen HTA- tehtävään valtuuttamisen, valtuutuksen laajentamisen tai uusimisen edellytyksenä on:  \n§  valtuutuksen mukaisen ilma-aluksen ja/tai laitteiden sekä niiden huollon riittävä tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  riittävä toistuvaiskoulutus kahden viimeisen vuoden aikana (r",
+        "match_score": 0.04252566052339512
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 59,
+        "snippet": "2.14 TEKNILLISEN KIRJANPIDON VALVONTA\n**2.14**  **TEKNILLISEN KIRJANPIDON VALVONTA**  \nEnnen huoltotodisteen antamista on huoltotodisteen antajan varmistauduttava, että kaikki ko. huollon huoltotoimenpiteet on tehty loppuun ja kirjattu huoltoasiakirjoihin. Huollon päätteeksi huolto- asiakirjoista kootaan taltionippu, jonka sisältö (valvontatiedot) ilmenee huoltotodisteesta tai kansilehdeltä, taltionippuun liitetään myös komponenttien lentokelpoisuusasiakirjat. Ei-säilytettävät huoltoasiakirjat tuhotaan.\n\n  \nHuoltoasiakirjat luovutetaan tai lähetetään operaattorin CAM-organisaatiolle huollon jälkeen (2.17). Ennen luovutusta huolto-organisaatio ottaa asiakirjoista kirjalliset kopiot tai sähköiset tallenteet, jotka taltioidaan tietoturvattuihin tietokantoihin (2.21). Kirjalliset asiakirjat sä",
+        "match_score": 0.03573652727508575
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Recurrent training must be organized for at least 12 hours annually in each training area.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation: 'Toistuvaiskoulutusta on järjestettävä vähintään 12 tuntia vuosittain jokaisella koulutusalueella.' (Recurrent training must be organized for at least 12 hours annually in each training area.)\n- MOE: '3.12 ULKOPUOLISTEN HUOLTOTYÖRYHMIEN VALVONTA Työryhmien valvonta järjestetään tapauskohtaisesti teknillisen johtajan toimesta. Ulkopuolisen työryhmän tulee aina antaa Part-145 mukainen huoltotodiste tekemästään työstä.' (3.12 SUPERVISION OF EXTERNAL MAINTENANCE TEAMS. Supervision of teams is arranged on a case-by-case basis by the technical director. An external team must always provide a Part-145 compliant maintenance release for the work performed.)\n\nSTEP 2 - TOPIC MATCHING:\n- The regulation's topic is 'recurrent training' (hours, frequency, areas).\n- The MOE section's topic is 'supervision of external maintenance teams' (how they are managed and documented).\n- The topics do NOT match. The MOE section provided does not discuss recurrent training.\n\nSTEP 3 - DETECT ISSUE TYPE:\n- The regulation requires specific details about recurrent training (at least 12 hours, annually, in each training area). The provided MOE section does not mention or address recurrent training at all. This constitutes a GAP.\n\nSTEP 4 - PRECISION CHECKS:\n- The regulation's requirement for recurrent training is completely absent from the provided MOE section. The MOE section focuses on a different subject entirely.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 100,
+        "similarity_score": 0.09684142445010686,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Recurrent training must be organized for at least 12 hours annually in each training area.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation: 'Toistuvaiskoulutusta on järjestettävä vähintään 12 tuntia vuosittain jokaisella koulutusalueella.' (Recurrent training must be organized for at least 12 hours annually in each training area.)\n- MOE: '3.12 ULKOPUOLISTEN HUOLTOTYÖRYHMIEN VALVONTA Työryhmien valvonta järjestetään tapauskohtaisesti teknillisen johtajan toimesta. Ulkopuolisen työryhmän tulee aina antaa Part-145 mukainen huoltotodiste tekemästään työstä.' (3.12 SUPERVISION OF EXTERNAL MAINTENANCE TEAMS. Supervision of teams is arranged on a case-by-case basis by the technical director. An external team must always provide a Part-145 compliant maintenance release for the work performed.)\n\nSTEP 2 - TOPIC MATCHING:\n- The regulation's topic is 'recurrent training' (hours, frequency, areas).\n- The MOE section's topic is 'supervision of external maintenance teams' (how they are managed and documented).\n- The topics do NOT match. The MOE section provided does not discuss recurrent training.\n\nSTEP 3 - DETECT ISSUE TYPE:\n- The regulation requires specific details about recurrent training (at least 12 hours, annually, in each training area). The provided MOE section does not mention or address recurrent training at all. This constitutes a GAP.\n\nSTEP 4 - PRECISION CHECKS:\n- The regulation's requirement for recurrent training is completely absent from the provided MOE section. The MOE section focuses on a different subject entirely.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "GAP-001",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.22 TYÖVOIMARESURSSIEN JA HUOLTOSUUNNITELMAN VERTAILU\n**2.22**  **TYÖVOIMARESURSSIEN JA HUOLTOSUUNNITELMAN VERTAILU**  \nHuolto-organisaation asiakkailta saatujen ja muuten ennakoitujen vuosittaisten huoltotilaustietojen perusteella teknillinen johtaja laatii huoltosuunnitelman, jonka toteutukseen varataan riittävät työvoimaresurssit (2.28). Huoltosuunnitelman mukaiset työt ja huoltohenkilöstön käytettävyys esitetään vuosikalenteripohjaisessa huolto- ja resurssisuunnitelmassa. Suunnitelmaa tarke",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Huoltohenkilöstön on suoritettava vuotuinen fyysinen terveystarkastus. (Maintenance personnel must undergo an annual physical health examination.)\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) The regulation explicitly requires 'Huoltohenkilöstön on suoritettava vuotuinen fyysinen terveystarkastus' (Maintenance personnel must undergo an annual physical health examination). This pertains to the health and medical fitness of personnel.\n2) The MOE section 2.22, titled 'TYÖVOIMARESURSSIEN JA HUOLTOSUUNNITELMAN VERTAILU' (Comparison of Workforce Resources and Maintenance Plan), discusses the planning, allocation, and availability of workforce resources based on maintenance orders and plans. It details how the technical director creates a maintenance plan, ensures sufficient resources, and plans their operational use. It does not contain any provisions, statements, or mentions regarding physical health examinations, medical fitness, or any health-related requirements for maintenance personnel.\n3) The topics do not match. The regulation is about personnel health examinations, while the MOE section is about personnel resource planning and availability. Since the MOE does not mention or address the specific requirement for annual physical health examinations for maintenance personnel at all, it constitutes a GAP.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 70,
+        "snippet": "2.22 TYÖVOIMARESURSSIEN JA HUOLTOSUUNNITELMAN VERTAILU\n**2.22**  **TYÖVOIMARESURSSIEN JA HUOLTOSUUNNITELMAN VERTAILU**  \nHuolto-organisaation asiakkailta saatujen ja muuten ennakoitujen vuosittaisten huoltotilaustietojen perusteella teknillinen johtaja laatii huoltosuunnitelman, jonka toteutukseen varataan riittävät työvoimaresurssit (2.28). Huoltosuunnitelman mukaiset työt ja huoltohenkilöstön käytettävyys esitetään vuosikalenteripohjaisessa huolto- ja resurssisuunnitelmassa. Suunnitelmaa tarkennetaan asiakkaiden ennakkotyötilausten mukaan.\n\n  \nTyövoimaresurssien operatiivinen käyttösuunnittelu tehdään ajankohtaisten huoltotöiden ja muiden tehtävien mukaan. Työvoimaresursseja (+25 %) varataan valmistajien julkaisemien tai/ja kokemus- peräisten tietojen perusteella. Käyttösuunnittelussa ot",
+        "match_score": 0.03703070437841085
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 7,
+        "snippet": "1.3.2 Hyväksytty vastuuhenkilö\n**_1.3.2_**  **_Hyväksytty vastuuhenkilö_**  \nAnonyymi Oy on nimittänyt Anton Anonyymin Part-145.A.30b:n mukaiseksi vastuuhenkilöksi. Tehtävän ammattinimikkeenä on teknillinen johtaja.",
+        "match_score": 0.030263483269341265
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.028737047755746623
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 90,
+        "snippet": "3.4.1 Kelpuutusmenetelmät\n**_3.4.1_**  **_Kelpuutusmenetelmät_**  \n**Huoltotodisteen antajan ja tukihenkilöiden **on oltava vähintään 21 vuoden ikäinen ja hänen HTA- tehtävään valtuuttamisen, valtuutuksen laajentamisen tai uusimisen edellytyksenä on:  \n§  valtuutuksen mukaisen ilma-aluksen ja/tai laitteiden sekä niiden huollon riittävä tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  riittävä toistuvaiskoulutus kahden viimeisen vuoden aikana (r",
+        "match_score": 0.02840669694585573
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 71,
+        "snippet": "2.23 KRIITTISTEN HUOLTOTEHTÄVIEN VALVONTA\n**2.23**  **KRIITTISTEN HUOLTOTEHTÄVIEN VALVONTA**  \n**Toistuvan virheen kriittinen tehtävä**  \nKriittinen tehtävä syntyy, kun saman henkilön tekemä toistuva huoltotyö kohdistuu tai vaikuttaa yhtä useampaan järjestelmään ja toistuva virhe ko. työssä voi vaarantaa lentoturvallisuutta.  \nKriittisiä tehtävien syntyminen pyritään estämään huoltosuunnittelulla ja tarkoituksen mukaisella tehtävien jaolla (ts. että ko. työt tehdään eri henkilöiden toimesta). Jos em. ei ole mahdollista, niin ko. tehtäväsuorituksille tehdään lisätarkastus, kun kaikki toistuvat työvaiheet on tehty.  \nHuoltolistoihin/kortteihin tai työ- ja tarkastuslistoihin lisätään ylimääräinen kuittauskohta, jos ennakoidaan tai todetaan, että kriittinen tehtävätilanne syntyy. Samoin tehdää",
+        "match_score": 0.024904235418241376
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Huoltohenkilöstön on suoritettava vuotuinen fyysinen terveystarkastus. (Maintenance personnel must undergo an annual physical health examination.)\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) The regulation explicitly requires 'Huoltohenkilöstön on suoritettava vuotuinen fyysinen terveystarkastus' (Maintenance personnel must undergo an annual physical health examination). This pertains to the health and medical fitness of personnel.\n2) The MOE section 2.22, titled 'TYÖVOIMARESURSSIEN JA HUOLTOSUUNNITELMAN VERTAILU' (Comparison of Workforce Resources and Maintenance Plan), discusses the planning, allocation, and availability of workforce resources based on maintenance orders and plans. It details how the technical director creates a maintenance plan, ensures sufficient resources, and plans their operational use. It does not contain any provisions, statements, or mentions regarding physical health examinations, medical fitness, or any health-related requirements for maintenance personnel.\n3) The topics do not match. The regulation is about personnel health examinations, while the MOE section is about personnel resource planning and availability. Since the MOE does not mention or address the specific requirement for annual physical health examinations for maintenance personnel at all, it constitutes a GAP.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 70,
+        "similarity_score": 0.03703070437841085,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Huoltohenkilöstön on suoritettava vuotuinen fyysinen terveystarkastus. (Maintenance personnel must undergo an annual physical health examination.)\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis:\n1) The regulation explicitly requires 'Huoltohenkilöstön on suoritettava vuotuinen fyysinen terveystarkastus' (Maintenance personnel must undergo an annual physical health examination). This pertains to the health and medical fitness of personnel.\n2) The MOE section 2.22, titled 'TYÖVOIMARESURSSIEN JA HUOLTOSUUNNITELMAN VERTAILU' (Comparison of Workforce Resources and Maintenance Plan), discusses the planning, allocation, and availability of workforce resources based on maintenance orders and plans. It details how the technical director creates a maintenance plan, ensures sufficient resources, and plans their operational use. It does not contain any provisions, statements, or mentions regarding physical health examinations, medical fitness, or any health-related requirements for maintenance personnel.\n3) The topics do not match. The regulation is about personnel health examinations, while the MOE section is about personnel resource planning and availability. Since the MOE does not mention or address the specific requirement for annual physical health examinations for maintenance personnel at all, it constitutes a GAP.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "GAP-002",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.18 LENTOKELPOISUUDEN ESTEENÄ OLEVIEN VIKOJEN ILMOITTAMINEN\n**2.18**  **LENTOKELPOISUUDEN ESTEENÄ OLEVIEN VIKOJEN ILMOITTAMINEN**  \n**Sisäinen ilmoitusjärjestelmä**  \nKaikki lentokelpoisuuden esteenä ja lentoturvallisuutta vaarantavat viat ja huoltohavainnot raportoidaan, analysoidaan ja arvioidaan osana huolto-organisaation turvallisuus- ja laatutoimintaa.  \nVikahavainnon voi raportoida kuka tahansa organisaation henkilö. Havainnon analysoinnissa selvitetään sen riskit, syy- ja seuraussuhteet ",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: CONTRADICTION\nREGULATION REQUIREMENT: Kaikki turvallisuusraportit on toimitettava ilmailuviranomaiselle 48 tunnin kuluessa. (All safety reports must be submitted to the aviation authority within 48 hours.)\nMOE REQUIREMENT: Analysointi tehdään niin, että vaaditut ilmoitukset voidaan tarvittaessa tehdä 72 h kuluessa. (The analysis is performed so that required notifications can be made, if necessary, within 72 hours.)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) Topics match: Both texts address the reporting/notification of safety-related issues to an external authority within a specific timeframe. The regulation specifies 'All safety reports' to the 'aviation authority'. The MOE refers to 'required notifications' (vaaditut ilmoitukset) related to 'airworthiness-impairing defects', implying external regulatory reporting after internal analysis.\n2) Exact requirements: The regulation mandates submission within '48 tunnin kuluessa' (48 hours). The MOE states that analysis is performed so that 'vaaditut ilmoitukset voidaan tarvittaessa tehdä 72 h kuluessa' (required notifications can be made... within 72 hours).\n3) Why is it a contradiction? The MOE's allowed timeframe of 72 hours for making required notifications directly contradicts the regulation's mandatory 48-hour submission deadline to the aviation authority. The MOE's requirement is less stringent (longer timeframe) than the regulation's requirement.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 66,
+        "snippet": "2.18 LENTOKELPOISUUDEN ESTEENÄ OLEVIEN VIKOJEN ILMOITTAMINEN\n**2.18**  **LENTOKELPOISUUDEN ESTEENÄ OLEVIEN VIKOJEN ILMOITTAMINEN**  \n**Sisäinen ilmoitusjärjestelmä**  \nKaikki lentokelpoisuuden esteenä ja lentoturvallisuutta vaarantavat viat ja huoltohavainnot raportoidaan, analysoidaan ja arvioidaan osana huolto-organisaation turvallisuus- ja laatutoimintaa.  \nVikahavainnon voi raportoida kuka tahansa organisaation henkilö. Havainnon analysoinnissa selvitetään sen riskit, syy- ja seuraussuhteet sekä merkitys huoltotoimintaan ja lentokelpoisuuteen. Analysointi tehdään niin, että vaaditut ilmoitukset voidaan tarvittaessa tehdä 72 h kuluessa. Menettelystä vastaa teknillinen johtaja.  \nVikahavainnon voi raportoida kuka tahansa organisaation henkilö. Havainnon analysoinnissa selvitetään sen ris",
+        "match_score": 0.08537685749206811
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 37,
+        "snippet": "2.4.1 Yleistä\n**_2.4.1_**  **_Yleistä_**  \nOrganisaation työkalujen, mittalaitteiden ja varusteiden hankinnoista sekä niiden käyttöön hyväksynnästä ja ylläpidosta vastaa teknillinen johtaja. Hän tekee työkaluhankinnat siten, että ne täyttävät suunnitellun huoltotoiminnan vaatimukset määrällisesti ja laadullisesti.\n\n  \nKaikki työkalut ja varusteet (yksitellen tai ryhmässä) ovat kirjapidossa ja valvonnan piirissä. Erikoistyökaluista pidetään tiedostoa, johon on kerätty kaikki huolto-organisaatio käytössä olevat erikoistyökalut. Valvonnasta vastaa teknillinen johtaja.\n\n  \nHarvoin tarvittava työkalu voidaan hankkia myös vuokraamalla. Tällöin työkalun käyttöön saamisesta sovitaan vuokraussopimuksella. Vuokratyökalun hankintapaikka ja -menettely kirjataan huoltovalmiustarkasteluun. Menettelystä ",
+        "match_score": 0.05070549076969505
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 90,
+        "snippet": "3.4.1 Kelpuutusmenetelmät\n**_3.4.1_**  **_Kelpuutusmenetelmät_**  \n**Huoltotodisteen antajan ja tukihenkilöiden **on oltava vähintään 21 vuoden ikäinen ja hänen HTA- tehtävään valtuuttamisen, valtuutuksen laajentamisen tai uusimisen edellytyksenä on:  \n§  valtuutuksen mukaisen ilma-aluksen ja/tai laitteiden sekä niiden huollon riittävä tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  riittävä toistuvaiskoulutus kahden viimeisen vuoden aikana (r",
+        "match_score": 0.042852359499664996
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.03409515886843323
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 95,
+        "snippet": "3.7 TARKASTAJIEN KELPUUTTAMINEN\n**3.7**  **TARKASTAJIEN KELPUUTTAMINEN**  \nHuoltotodisteenantajan toimenkuvaan sisältyvät seuraavat huoltotoiminnan tarkastustehtävät:  \n§  kaksoistarkastus (kelpuuttamattoman henkilön tekemän ja kuittaaman työn varmennus).  \n§  aluetarkastus (ilma-alukset) kohdan 2.25 mukaan.  \n§  kriittisten töiden tarkastus kohdan 2.23 mukaan.  \n§  huoltotodisteen antotarkastus (vain nimetty HTA).  \n§  huoltotodisteen antotarkastus (vain nimetty HTA).\n\n  \nLisäksi HTA:t toimivat tarvittaessa luokan **B1 tai B2 tukihenkilönä, **jonka tehtävänä on tarvittaessa varmistaa, että kaikki tarvittavat tehtävät tai tarkastukset on suoritettu vaatimusten mukaisesti, ennen kuin luokan C valtuutettu huoltohenkilöstö antaa huoltotodisteen.",
+        "match_score": 0.03382166933116054
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: CONTRADICTION\nREGULATION REQUIREMENT: Kaikki turvallisuusraportit on toimitettava ilmailuviranomaiselle 48 tunnin kuluessa. (All safety reports must be submitted to the aviation authority within 48 hours.)\nMOE REQUIREMENT: Analysointi tehdään niin, että vaaditut ilmoitukset voidaan tarvittaessa tehdä 72 h kuluessa. (The analysis is performed so that required notifications can be made, if necessary, within 72 hours.)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) Topics match: Both texts address the reporting/notification of safety-related issues to an external authority within a specific timeframe. The regulation specifies 'All safety reports' to the 'aviation authority'. The MOE refers to 'required notifications' (vaaditut ilmoitukset) related to 'airworthiness-impairing defects', implying external regulatory reporting after internal analysis.\n2) Exact requirements: The regulation mandates submission within '48 tunnin kuluessa' (48 hours). The MOE states that analysis is performed so that 'vaaditut ilmoitukset voidaan tarvittaessa tehdä 72 h kuluessa' (required notifications can be made... within 72 hours).\n3) Why is it a contradiction? The MOE's allowed timeframe of 72 hours for making required notifications directly contradicts the regulation's mandatory 48-hour submission deadline to the aviation authority. The MOE's requirement is less stringent (longer timeframe) than the regulation's requirement.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 66,
+        "similarity_score": 0.08537685749206811,
+        "ai_analysis": "ISSUE TYPE: CONTRADICTION\nREGULATION REQUIREMENT: Kaikki turvallisuusraportit on toimitettava ilmailuviranomaiselle 48 tunnin kuluessa. (All safety reports must be submitted to the aviation authority within 48 hours.)\nMOE REQUIREMENT: Analysointi tehdään niin, että vaaditut ilmoitukset voidaan tarvittaessa tehdä 72 h kuluessa. (The analysis is performed so that required notifications can be made, if necessary, within 72 hours.)\nTOPICS MATCH: True\nANALYSIS: Step-by-step analysis:\n1) Topics match: Both texts address the reporting/notification of safety-related issues to an external authority within a specific timeframe. The regulation specifies 'All safety reports' to the 'aviation authority'. The MOE refers to 'required notifications' (vaaditut ilmoitukset) related to 'airworthiness-impairing defects', implying external regulatory reporting after internal analysis.\n2) Exact requirements: The regulation mandates submission within '48 tunnin kuluessa' (48 hours). The MOE states that analysis is performed so that 'vaaditut ilmoitukset voidaan tarvittaessa tehdä 72 h kuluessa' (required notifications can be made... within 72 hours).\n3) Why is it a contradiction? The MOE's allowed timeframe of 72 hours for making required notifications directly contradicts the regulation's mandatory 48-hour submission deadline to the aviation authority. The MOE's requirement is less stringent (longer timeframe) than the regulation's requirement.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "GAP-003",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "3.1.1 Laadunvarmennus\n**_3.1.1_**  **_Laadunvarmennus_**  \nLaadunvarmennuksen runkona ovat toistuvat auditoinnit ja laaduntarkastukset sekä niiden tuottamat korjaavat, ehkäisevät ja kehittävät toimenpiteet. Lisäksi organisaation jokainen henkilö on velvollinen ilmoittamaan havaitsemansa laatuongelman. Laadunhallintajärjestelmän toisena osana on johdon seuranta- ja palautejärjestelmä (tarkemmin 3.1.4).  \n++Auditoinnilla++ tarkoitetaan menettelyä, jonka tarkoituksena on ++riippumattomasti++ valvoa",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Chemicals used in maintenance operations must be registered with the environmental authority.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requirement: 'Huoltotoiminnassa käytettävät kemikaalit on rekisteröitävä ympäristöviranomaiselle.' (Chemicals used in maintenance operations must be registered with the environmental authority.)\n- MOE requirement: The MOE section 3.1.1 'Laadunvarmennus' (Quality Assurance) discusses recurring audits, quality checks, corrective/preventive/developmental actions, reporting quality problems, and management monitoring/feedback. It defines auditing as an independent procedure to monitor compliance with norms and requirements. It does not mention chemicals, registration, or environmental authorities at all.\n\nSTEP 2 - TOPIC MATCHING:\n- The regulation's topic is the registration of chemicals used in maintenance with the environmental authority.\n- The MOE's topic is quality assurance processes, audits, and reporting quality issues.\n- The topics do not match.\n\nSTEP 3 - DETECT ISSUE TYPE:\n- The regulation requires a specific action (registration of chemicals with the environmental authority). The MOE section provided does not address this requirement in any way. This constitutes a GAP.\n\nSTEP 4 - PRECISION CHECKS:\n- The regulation clearly states an obligation regarding chemicals and environmental authorities. The MOE section is entirely focused on quality assurance and audits, completely omitting any mention of chemical registration. This confirms a clear gap.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 79,
+        "snippet": "3.1.1 Laadunvarmennus\n**_3.1.1_**  **_Laadunvarmennus_**  \nLaadunvarmennuksen runkona ovat toistuvat auditoinnit ja laaduntarkastukset sekä niiden tuottamat korjaavat, ehkäisevät ja kehittävät toimenpiteet. Lisäksi organisaation jokainen henkilö on velvollinen ilmoittamaan havaitsemansa laatuongelman. Laadunhallintajärjestelmän toisena osana on johdon seuranta- ja palautejärjestelmä (tarkemmin 3.1.4).  \n++Auditoinnilla++ tarkoitetaan menettelyä, jonka tarkoituksena on ++riippumattomasti++ valvoa normien ja vaatimusten noudattamista sekä menetelmien riittävyyttä sen varmistamiseksi, että käytettävät menetelmät edistävät hyvää huoltokäytäntöä ja ylläpitävät ilma-alusten ja sen laitteiden/osien lento- kelpoisuutta. Riippumattoman auditoinnin tulee antaa puolueeton kuvaus koko organisaation to",
+        "match_score": 0.049375033541037526
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 98,
+        "snippet": "3.10 ORGANISAATION MENETTELYTAVOISTA POIKKEAMISEN HALLINTA\n**3.10**  **ORGANISAATION MENETTELYTAVOISTA POIKKEAMISEN HALLINTA**  \nHuoltotoiminnassa noudatetaan tämän kirjan (MOE) ohjeita ja menetelmiä. Mikäli ilmenee tarve poiketa tämän käsikirjan työ- ja toimintamenetelmistä, niin hyväksytty vastuuhenkilö laatii laatupäällikköä kuultuaan poikkeushakemuksen, josta ilmenee:  \n§  miksi tämän käsikirjan ohjeista ja menetelmistä poiketaan,  \n§  miten tullaan toimimaan menettelyjen, tarkastamisen ja valvonnan osalta,  \n§  miten tullaan toimimaan menettelyjen, tarkastamisen ja valvonnan osalta,  \n§  mitä on neuvoteltu ja sovittu NAA:n kanssa.\n\n  \nPoikkeusmenettely hyväksytetään NAA:ssa ja sen käyttöönottotoimenpiteistä vastaavat teknillinen johtaja. Poikkeusselvitys liitetään organisaation kirjan",
+        "match_score": 0.046422732656637884
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 97,
+        "snippet": "3.9 ILMA-ALUSTEN JA LAITTEIDEN HUOLTOJEN POIKKEUSMENETTELYJEN HALLINTA\n**3.9**  **ILMA-ALUSTEN JA LAITTEIDEN HUOLTOJEN POIKKEUSMENETTELYJEN HALLINTA**  \nIlma-alusten, laitteiden ja välineiden huoltotoiminnassa noudatetaan ko. ilma-aluksen huolto- ohjelman tai tyyppihyväksynnän haltijan julkaisemia huolto-ohjeita. Jos on tarve poiketa hyväksytyistä ohjelmasta tai ohjeista, niin se voidaan tehdä vain ilmailuviranomaisen tai tyyppihyväksynnän haltijan/valmistajan luvalla. Muutoksen hakee koneen operaattori.\n\n  \nKonetyypin HTA voi tarvittaessa laatia muutostarveselvityksen, josta ilmenee:  \n§  miksi hyväksytyistä ohjeista tai huolto-ohjelmista poiketaan,  \n§  miten tullaan toimimaan työn tekemisen, tarkastamisen ja valvonnan osalta,  \n§  miten tullaan toimimaan työn tekemisen, tarkastamisen ja",
+        "match_score": 0.04432980710747932
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 55,
+        "snippet": "2.13.2 Työasiakirjojen täyttäminen\n**_2.13.2_**  **_Työasiakirjojen täyttäminen_**  \nTyön valmistelun yhteydessä työasiakirjoihin kirjataan huollon laajuuden edellyttämät perustiedot. Huoltotyövaiheiden aikana asiakirjoihin merkitään suoritetut toimenpiteet, tarkastukset, mittaukset ja niiden tulokset. Mitta-arvo kirjataan kokonaisuudessaan.\n\n  \nTehdyn huoltotyön kuittaa teknillisen johtajan hyväksymässä laajuudessa asentaja, mekaanikko tai HTA. Kuittausoikeudet määritellään teknillinen johtajan ylläpitämässä listassa. Muissa tapauksissa käytetään kaksoiskuittausta, varmistuksen tekee HTA. Kuittaus tehdään nimikirjaimilla tai leimasimella. Merkinnän on oltava hyvin luettavissa ja poistamaton. Virheellinen merkintä voidaan yliviivata poistoperusteen tai korvaavan merkinnän avulla. Ei-koskev",
+        "match_score": 0.04018390224268635
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 7,
+        "snippet": "1.3.2 Hyväksytty vastuuhenkilö\n**_1.3.2_**  **_Hyväksytty vastuuhenkilö_**  \nAnonyymi Oy on nimittänyt Anton Anonyymin Part-145.A.30b:n mukaiseksi vastuuhenkilöksi. Tehtävän ammattinimikkeenä on teknillinen johtaja.",
+        "match_score": 0.031096618707372858
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Chemicals used in maintenance operations must be registered with the environmental authority.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requirement: 'Huoltotoiminnassa käytettävät kemikaalit on rekisteröitävä ympäristöviranomaiselle.' (Chemicals used in maintenance operations must be registered with the environmental authority.)\n- MOE requirement: The MOE section 3.1.1 'Laadunvarmennus' (Quality Assurance) discusses recurring audits, quality checks, corrective/preventive/developmental actions, reporting quality problems, and management monitoring/feedback. It defines auditing as an independent procedure to monitor compliance with norms and requirements. It does not mention chemicals, registration, or environmental authorities at all.\n\nSTEP 2 - TOPIC MATCHING:\n- The regulation's topic is the registration of chemicals used in maintenance with the environmental authority.\n- The MOE's topic is quality assurance processes, audits, and reporting quality issues.\n- The topics do not match.\n\nSTEP 3 - DETECT ISSUE TYPE:\n- The regulation requires a specific action (registration of chemicals with the environmental authority). The MOE section provided does not address this requirement in any way. This constitutes a GAP.\n\nSTEP 4 - PRECISION CHECKS:\n- The regulation clearly states an obligation regarding chemicals and environmental authorities. The MOE section is entirely focused on quality assurance and audits, completely omitting any mention of chemical registration. This confirms a clear gap.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 79,
+        "similarity_score": 0.049375033541037526,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Chemicals used in maintenance operations must be registered with the environmental authority.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: STEP 1 - EXTRACT EXACT REQUIREMENTS:\n- Regulation requirement: 'Huoltotoiminnassa käytettävät kemikaalit on rekisteröitävä ympäristöviranomaiselle.' (Chemicals used in maintenance operations must be registered with the environmental authority.)\n- MOE requirement: The MOE section 3.1.1 'Laadunvarmennus' (Quality Assurance) discusses recurring audits, quality checks, corrective/preventive/developmental actions, reporting quality problems, and management monitoring/feedback. It defines auditing as an independent procedure to monitor compliance with norms and requirements. It does not mention chemicals, registration, or environmental authorities at all.\n\nSTEP 2 - TOPIC MATCHING:\n- The regulation's topic is the registration of chemicals used in maintenance with the environmental authority.\n- The MOE's topic is quality assurance processes, audits, and reporting quality issues.\n- The topics do not match.\n\nSTEP 3 - DETECT ISSUE TYPE:\n- The regulation requires a specific action (registration of chemicals with the environmental authority). The MOE section provided does not address this requirement in any way. This constitutes a GAP.\n\nSTEP 4 - PRECISION CHECKS:\n- The regulation clearly states an obligation regarding chemicals and environmental authorities. The MOE section is entirely focused on quality assurance and audits, completely omitting any mention of chemical registration. This confirms a clear gap.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "GAP-004",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäil",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Huoltohenkilöstön on käytettävä biometrista tunnistautumista kaikissa huoltotiloissa.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis: 1) Topics do not match. The regulation requires maintenance personnel to use biometric authentication in all maintenance facilities (related to access control and personnel identification for facility entry). The MOE section 2.16.1 is titled 'Huoltotodisteen antaminen ilma-aluksille' (Issuance of Maintenance Release for Aircraft) and details the procedures for issuing a maintenance release, ensuring aircraft airworthiness, reviewing maintenance documents, and specifying personnel qualifications for issuing the release. These are distinct topics. 2) The regulation specifically requires 'biometrista tunnistautumista' (biometric authentication). The MOE section provided does not contain any mention of biometric authentication, facility access control, or any form of personnel identification for facility entry. 3) Since the MOE does not address the specific requirement of biometric authentication for maintenance personnel in facilities at all, it constitutes a GAP.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.03939617418899115
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 70,
+        "snippet": "2.22 TYÖVOIMARESURSSIEN JA HUOLTOSUUNNITELMAN VERTAILU\n**2.22**  **TYÖVOIMARESURSSIEN JA HUOLTOSUUNNITELMAN VERTAILU**  \nHuolto-organisaation asiakkailta saatujen ja muuten ennakoitujen vuosittaisten huoltotilaustietojen perusteella teknillinen johtaja laatii huoltosuunnitelman, jonka toteutukseen varataan riittävät työvoimaresurssit (2.28). Huoltosuunnitelman mukaiset työt ja huoltohenkilöstön käytettävyys esitetään vuosikalenteripohjaisessa huolto- ja resurssisuunnitelmassa. Suunnitelmaa tarkennetaan asiakkaiden ennakkotyötilausten mukaan.\n\n  \nTyövoimaresurssien operatiivinen käyttösuunnittelu tehdään ajankohtaisten huoltotöiden ja muiden tehtävien mukaan. Työvoimaresursseja (+25 %) varataan valmistajien julkaisemien tai/ja kokemus- peräisten tietojen perusteella. Käyttösuunnittelussa ot",
+        "match_score": 0.034932683531981285
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 7,
+        "snippet": "1.3.2 Hyväksytty vastuuhenkilö\n**_1.3.2_**  **_Hyväksytty vastuuhenkilö_**  \nAnonyymi Oy on nimittänyt Anton Anonyymin Part-145.A.30b:n mukaiseksi vastuuhenkilöksi. Tehtävän ammattinimikkeenä on teknillinen johtaja.",
+        "match_score": 0.028548867794144762
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 90,
+        "snippet": "3.4.1 Kelpuutusmenetelmät\n**_3.4.1_**  **_Kelpuutusmenetelmät_**  \n**Huoltotodisteen antajan ja tukihenkilöiden **on oltava vähintään 21 vuoden ikäinen ja hänen HTA- tehtävään valtuuttamisen, valtuutuksen laajentamisen tai uusimisen edellytyksenä on:  \n§  valtuutuksen mukaisen ilma-aluksen ja/tai laitteiden sekä niiden huollon riittävä tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  huolto-organisaation toiminnan ja menetelmien tuntemus,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  soveltuva huoltotyökokemus vähintään 6 kk viimeisen kahden vuoden aikana,  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  suoritettu Human Factors -koulutus (ref. 3.13),  \n§  riittävä toistuvaiskoulutus kahden viimeisen vuoden aikana (r",
+        "match_score": 0.02679728002087392
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 71,
+        "snippet": "2.23 KRIITTISTEN HUOLTOTEHTÄVIEN VALVONTA\n**2.23**  **KRIITTISTEN HUOLTOTEHTÄVIEN VALVONTA**  \n**Toistuvan virheen kriittinen tehtävä**  \nKriittinen tehtävä syntyy, kun saman henkilön tekemä toistuva huoltotyö kohdistuu tai vaikuttaa yhtä useampaan järjestelmään ja toistuva virhe ko. työssä voi vaarantaa lentoturvallisuutta.  \nKriittisiä tehtävien syntyminen pyritään estämään huoltosuunnittelulla ja tarkoituksen mukaisella tehtävien jaolla (ts. että ko. työt tehdään eri henkilöiden toimesta). Jos em. ei ole mahdollista, niin ko. tehtäväsuorituksille tehdään lisätarkastus, kun kaikki toistuvat työvaiheet on tehty.  \nHuoltolistoihin/kortteihin tai työ- ja tarkastuslistoihin lisätään ylimääräinen kuittauskohta, jos ennakoidaan tai todetaan, että kriittinen tehtävätilanne syntyy. Samoin tehdää",
+        "match_score": 0.02349325482932442
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Huoltohenkilöstön on käytettävä biometrista tunnistautumista kaikissa huoltotiloissa.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis: 1) Topics do not match. The regulation requires maintenance personnel to use biometric authentication in all maintenance facilities (related to access control and personnel identification for facility entry). The MOE section 2.16.1 is titled 'Huoltotodisteen antaminen ilma-aluksille' (Issuance of Maintenance Release for Aircraft) and details the procedures for issuing a maintenance release, ensuring aircraft airworthiness, reviewing maintenance documents, and specifying personnel qualifications for issuing the release. These are distinct topics. 2) The regulation specifically requires 'biometrista tunnistautumista' (biometric authentication). The MOE section provided does not contain any mention of biometric authentication, facility access control, or any form of personnel identification for facility entry. 3) Since the MOE does not address the specific requirement of biometric authentication for maintenance personnel in facilities at all, it constitutes a GAP.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 62,
+        "similarity_score": 0.03939617418899115,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Huoltohenkilöstön on käytettävä biometrista tunnistautumista kaikissa huoltotiloissa.\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis: 1) Topics do not match. The regulation requires maintenance personnel to use biometric authentication in all maintenance facilities (related to access control and personnel identification for facility entry). The MOE section 2.16.1 is titled 'Huoltotodisteen antaminen ilma-aluksille' (Issuance of Maintenance Release for Aircraft) and details the procedures for issuing a maintenance release, ensuring aircraft airworthiness, reviewing maintenance documents, and specifying personnel qualifications for issuing the release. These are distinct topics. 2) The regulation specifically requires 'biometrista tunnistautumista' (biometric authentication). The MOE section provided does not contain any mention of biometric authentication, facility access control, or any form of personnel identification for facility entry. 3) Since the MOE does not address the specific requirement of biometric authentication for maintenance personnel in facilities at all, it constitutes a GAP.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  },
+  {
+    "reg_id": "GAP-005",
+    "label": "not_allowed",
+    "source_book": "moe_real_parsed.json",
+    "source_line": "2.3.5 Romutus (mutilointi)\n**_2.3.5_**  **_Romutus (mutilointi)_**  \nKorjauskelvoton osa tai laite luovutetaan operaattorille asianmukaisesti merkittynä. Osa/laite voidaan myös romuttaa operaattorin toimeksiannosta, romutus tehdään soveltuvalla menetelmällä esimerkiksi  \n§  hiomalla  \n§  polttamalla  \n§  polttamalla  \n§  poistamalla korvake tai vastaava ominaisuus  \n§  poistamalla korvake tai vastaava ominaisuus  \n§  tekemällä pysyvä muodonmuutos  \n§  tekemällä reikä polttoleikkaamalla tai leikk",
+    "fix_suggestion": "COMPLIANCE ISSUE: ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Vanhentunut huoltokirjallisuus on hävitettävä polttamalla. (Outdated maintenance literature must be destroyed by burning.)\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis: 1) The regulation specifically addresses the destruction of 'vanhentunut huoltokirjallisuus' (outdated maintenance literature). The MOE section 2.3.5, titled 'Romutus (mutilointi)' (Scrapping (mutilation)), discusses the scrapping of 'korjauskelvoton osa tai laite' (unserviceable part or device). These are distinct subjects: one is about documents/literature, the other is about physical components/equipment. Therefore, the topics do not match. 2) The regulation's exact requirement is that outdated maintenance literature 'must be destroyed by burning'. The MOE section does not mention or provide any procedure for the destruction of 'maintenance literature' at all. 3) Since the MOE does not address the specific requirement for the destruction of outdated maintenance literature, it constitutes a GAP.",
+    "evidence_matches": [
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 35,
+        "snippet": "2.3.5 Romutus (mutilointi)\n**_2.3.5_**  **_Romutus (mutilointi)_**  \nKorjauskelvoton osa tai laite luovutetaan operaattorille asianmukaisesti merkittynä. Osa/laite voidaan myös romuttaa operaattorin toimeksiannosta, romutus tehdään soveltuvalla menetelmällä esimerkiksi  \n§  hiomalla  \n§  polttamalla  \n§  polttamalla  \n§  poistamalla korvake tai vastaava ominaisuus  \n§  poistamalla korvake tai vastaava ominaisuus  \n§  tekemällä pysyvä muodonmuutos  \n§  tekemällä reikä polttoleikkaamalla tai leikkuusahalla  \n§  tekemällä reikä polttoleikkaamalla tai leikkuusahalla  \n§  sulattamalla  \n§  sulattamalla  \n§  paloittelemalla  \n§  paloittelemalla  \n§  muu viranomaisen hyväksymä menetelmä.  \n§  muu viranomaisen hyväksymä menetelmä.\n\n  \nKorjauskelvoton osa tai laite voidaan sen omistajan luvalla luo",
+        "match_score": 0.05658281392311716
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 33,
+        "snippet": "2.3.3 Varastointi\n**_2.3.3_**  **_Varastointi_**  \nKukin varaosaryhmän osat (luokat 1, 2 ja 3) varastoidaan omiin lukittaviin kaappeihin. Varastokaappien sijainnit kuvataan vakinaisten huoltopaikkojen pohjapiirroksissa (1.8.1-2). Kukin varastotila merkitään luokituksensa mukaisesti. Tilapäisiin huoltopaikkoihin ei varastoida varaosia. Kaikki ESDS-laitteet tai -osat varastoidaan asianmukaisessa suojapussissa.\n\n  \nVakio-osat (luokka 4) ja yleismateriaalit (luokka 5) kirjataan tunnistettavasti ja säilytetään erikseen asianmukaisissa säilytyspaikoissa (varastoissa tai työpisteissä). Varastoinnin tekee HTA.\n\n  \nTeknillinen johtaja vastaa, että  \n§  materiaalien, osien ja laitteiden käyttöikää valvotaan manuaalisesti,  \n§  laitteiden muutos- ja lentokelpoisuusmääräystyöt tehdään tarvittaessa,  \n",
+        "match_score": 0.050730275161544026
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 7,
+        "snippet": "1.3.2 Hyväksytty vastuuhenkilö\n**_1.3.2_**  **_Hyväksytty vastuuhenkilö_**  \nAnonyymi Oy on nimittänyt Anton Anonyymin Part-145.A.30b:n mukaiseksi vastuuhenkilöksi. Tehtävän ammattinimikkeenä on teknillinen johtaja.",
+        "match_score": 0.034618936498801475
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 62,
+        "snippet": "2.16.1 Huoltotodisteen antaminen ilma-aluksille\n**_2.16.1_**  **_Huoltotodisteen antaminen ilma-aluksille_**  \nHuoltotodisteen antajan on ennen huoltotodisteen antamista varmistauduttava siitä, että huolto- organisaatio on tehnyt huollon käsikirjansa mukaisin menettelytavoin ja ilma-alus on lentokelpoinen työtilauksen ja huoltovaatimuksien edellyttämässä laajuudessa. Huollon asiakirjat tarkastetaan ja kootaan huoltopaketiksi ennen huoltotodisteena antamista. Huoltotodistetta ei anneta, jos epäillään että ilma-alus ei ole lentokelpoinen.\n\n  \nTehtäessä korjaamohuoltoa kohdan 1.9.2 mukaisille vaativille moottorikäyttöisille ilma-aluksille, huoltotodisteen antajana voi toimia ainoastaan valtuutettu huoltohenkilöstö, jolla on asianmukainen kelpuutus kyseistä ilma-alustyyppiä varten sekä AML-lup",
+        "match_score": 0.032872819779706484
+      },
+      {
+        "doc_id": "moe_real_parsed.json",
+        "page": 76,
+        "snippet": "2.28 TUOTANNON SUUNNITTELUMENETELMÄT\n**2.28**  **TUOTANNON SUUNNITTELUMENETELMÄT**  \nTuotannon suunnittelu perustuu sopimusasiakkailta saatuihin lentokaluston vuosittaisiin huoltosuunnitelmiin, jotka perustuvat koneiden käyttö- ja lennätyssuunnitelmiin. Muiden asiakkaiden työtarve ennakoidaan kokemusperusteisesti. Em. tietojen perusteella kootaan huolto-organisaatio huoltosuunnitelma, jonka toteutukseen varataan riittävät työvoimaresurssit. Mikäli työtilauksia tulee ennakoitua enemmän, niin resursseja lisätään vastaavasti.\n\n  \n**Huoltotoiminta ja henkilöresurssien käyttö suunnitellaan seuraavin menettelyin:**  \n\\*\\* \\*\\*  \na)  Vuosittain:  \n§  laaditaan huoltosuunnitelma ennakoitavien huoltotöiden laajuuden ja ajankohtien mukaan,  \n§  varmistetaan henkilöstön riittävyys ja käyttöperiaattee",
+        "match_score": 0.03038697076669316
+      }
+    ],
+    "confidence": 1.0,
+    "issue": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Vanhentunut huoltokirjallisuus on hävitettävä polttamalla. (Outdated maintenance literature must be destroyed by burning.)\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis: 1) The regulation specifically addresses the destruction of 'vanhentunut huoltokirjallisuus' (outdated maintenance literature). The MOE section 2.3.5, titled 'Romutus (mutilointi)' (Scrapping (mutilation)), discusses the scrapping of 'korjauskelvoton osa tai laite' (unserviceable part or device). These are distinct subjects: one is about documents/literature, the other is about physical components/equipment. Therefore, the topics do not match. 2) The regulation's exact requirement is that outdated maintenance literature 'must be destroyed by burning'. The MOE section does not mention or provide any procedure for the destruction of 'maintenance literature' at all. 3) Since the MOE does not address the specific requirement for the destruction of outdated maintenance literature, it constitutes a GAP.",
+    "ai_analysis_log": [
+      {
+        "moe_section": "moe_real_parsed.json",
+        "moe_page": 35,
+        "similarity_score": 0.05658281392311716,
+        "ai_analysis": "ISSUE TYPE: GAP\nREGULATION REQUIREMENT: Vanhentunut huoltokirjallisuus on hävitettävä polttamalla. (Outdated maintenance literature must be destroyed by burning.)\nMOE REQUIREMENT: Not addressed\nTOPICS MATCH: False\nANALYSIS: Step-by-step analysis: 1) The regulation specifically addresses the destruction of 'vanhentunut huoltokirjallisuus' (outdated maintenance literature). The MOE section 2.3.5, titled 'Romutus (mutilointi)' (Scrapping (mutilation)), discusses the scrapping of 'korjauskelvoton osa tai laite' (unserviceable part or device). These are distinct subjects: one is about documents/literature, the other is about physical components/equipment. Therefore, the topics do not match. 2) The regulation's exact requirement is that outdated maintenance literature 'must be destroyed by burning'. The MOE section does not mention or provide any procedure for the destruction of 'maintenance literature' at all. 3) Since the MOE does not address the specific requirement for the destruction of outdated maintenance literature, it constitutes a GAP.",
+        "issue_detected": true,
+        "ai_confidence": 1.0
+      }
+    ]
+  }
+]
