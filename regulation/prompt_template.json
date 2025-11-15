@@ -1,0 +1,41 @@
+{
+  "description": "EASA Part-145 clause parser template",
+  "instructions": "You are a regulation parser. Input: regulatory clause + optional documents. Output: JSON following the specified schema.",
+  "schema": {
+    "clause_id": "string",
+    "required_for_part145": "boolean",
+    "normativity": "MUST|SHOULD|MAY|INFO",
+    "summary": "string",
+    "keywords": ["string"],
+    "evidence_matches": [
+      {
+        "doc_id": "string",
+        "page": 0,
+        "snippet": "string",
+        "match_score": 0.0
+      }
+    ],
+    "gaps": [
+      {
+        "type": "procedure_missing|info_missing|unclear|other",
+        "text": "string"
+      }
+    ],
+    "confidence": 0.0
+  },
+  "example": {
+    "input_clause": "The organisation shall keep records for at least 36 months.",
+    "output_json": {
+      "clause_id": "EASA-145.A.30",
+      "required_for_part145": true,
+      "normativity": "MUST",
+      "summary": "Keep records for at least 36 months.",
+      "keywords": ["records","36 months","retention"],
+      "evidence_matches": [
+        {"doc_id":"MOE_v3.pdf","page":12,"snippet":"Qualification checks are performed every time...", "match_score":0.87}
+      ],
+      "gaps": [],
+      "confidence": 0.95
+    }
+  }
+}
