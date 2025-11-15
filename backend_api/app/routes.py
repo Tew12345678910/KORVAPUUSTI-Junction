@@ -80,3 +80,7 @@ def start_audit():
         "sectionCount": len(sections),
         "pages_info": pages_info  # Page-level text with positions for highlights
     })
+
+@bp.route("/ping")
+def ping():
+    return "pong"

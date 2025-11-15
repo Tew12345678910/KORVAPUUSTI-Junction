@@ -1,4 +1,4 @@
-def assess_requirements(requirement_ids, pages_info):
+def assess_requirement(requirement_ids, pages_info):
     # Dummy implementation, later replace with actual AI call
     findings = []
     for req_id in requirement_ids:
