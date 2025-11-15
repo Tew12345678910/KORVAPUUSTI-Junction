@@ -31,7 +31,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Verify that the audit belongs to the user, or create it if it doesn't exist
+    // IMPORTANT: Verify/create audit BEFORE storage upload
+    // Storage RLS policies check during upload, so audit must exist first
     const { data: audit, error: auditError } = await supabase
       .from("audits")
       .select("id, user_id")
@@ -39,10 +40,9 @@ export async function POST(request: NextRequest) {
       .single();
 
     let finalAuditId = auditId;
-    let auditUserId = user.id;
 
     if (auditError || !audit) {
-      // Audit doesn't exist, create it
+      // Audit doesn't exist, create it BEFORE file upload
       const newAuditData: any = {
         user_id: user.id,
         title: "New Audit",
@@ -81,24 +81,23 @@ export async function POST(request: NextRequest) {
       }
 
       finalAuditId = newAudit.id;
-      auditUserId = newAudit.user_id;
     } else {
-      // Audit exists, check permissions
+      // Audit exists, verify user has permission
       if (audit.user_id !== user.id) {
         return NextResponse.json(
           { error: "You don't have permission to upload files to this audit" },
           { status: 403 }
         );
       }
-      auditUserId = audit.user_id;
     }
 
-    // Generate unique file path
+    // Now that audit exists, generate file path and upload
     const timestamp = Date.now();
     const sanitizedFileName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
     const filePath = `${finalAuditId}/${timestamp}_${sanitizedFileName}`;
 
     // Upload file to Supabase Storage
+    // RLS policy will now succeed because audit exists and belongs to user
     const { data: uploadData, error: uploadError } = await supabase.storage
       .from("audit")
       .upload(filePath, file, {
