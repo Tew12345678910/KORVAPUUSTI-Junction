@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RegulationClause",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "description": "Unique id: e.g. EASA-145.A.30" },
+    "title": { "type": "string" },
+    "text": { "type": "string", "description": "Raw clause text" },
+    "section": { "type": "string", "description": "Higher-level section" },
+    "version": { "type": "string", "description": "Regulation version/date" },
+    "source": { "type": "string", "description": "URL or PDF id" },
+    "parsed": {
+      "type":"object",
+      "properties": {
+        "requirements": {
+          "type":"array",
+          "items": {
+            "type":"object",
+            "properties": {
+              "req_id": {"type":"string"},
+              "req_text": {"type":"string"},
+              "normativity": {"type":"string","enum":["MUST","SHOULD","MAY","INFO"]},
+              "keywords": {"type":"array","items":{"type":"string"}}
+            },
+            "required":["req_id","req_text","normativity"]
+          }
+        },
+        "related_amc_gm": {"type":"array","items":{"type":"string"}},
+        "examples": {"type":"array","items":{"type":"string"}}
+      }
+    },
+    "analysis": {
+      "type":"object",
+      "properties": {
+        "importance_score": {"type":"number","minimum":0,"maximum":1},
+        "category": {"type":"string","enum":["Safety","Maintenance","Personnel","Data","Documentation","Other"]},
+        "change_flag": {"type":"boolean"},
+        "change_description": {"type":"string"},
+        "required_for_part145": {"type":"boolean"},
+        "rationale": {"type":"string"}
+      }
+    },
+    "created_at":{"type":"string","format":"date-time"},
+    "updated_at":{"type":"string","format":"date-time"}
+  },
+  "required":["id","text","version"]
+}

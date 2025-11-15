@@ -1,0 +1,13 @@
+{
+  "clause_id": "EASA-145.A.30",
+  "required_for_part145": true,
+  "normativity": "MUST",
+  "summary": "The organization must verify qualifications before maintenance work. Procedures and records are required.",
+  "evidence_matches": [
+    {"doc_id": "MOE_v3.pdf", "page": 12, "snippet": "Qualification checks are performed every time...", "match_score": 0.87}
+  ],
+  "gaps": [
+    {"type": "procedure_missing", "text": "The retention period for record keeping is not specified"}
+  ],
+  "confidence": 0.88
+}

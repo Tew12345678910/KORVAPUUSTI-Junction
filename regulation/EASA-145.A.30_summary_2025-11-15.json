@@ -1,0 +1,14 @@
+{
+  "clause_id": "EASA-145.A.30",
+  "required_for_part145": true,
+  "normativity": "MUST",
+  "summary": "Keep records for at least 36 months.",
+  "keywords": ["records","36 months","retention"],
+  "evidence_matches": [],
+  "gaps": [
+    {"type":"procedure_missing","text":"Retention period not defined in manual"}
+  ],
+  "confidence": 0.9,
+  "manual_comparison": {},
+  "version_comparison": {}
+}
