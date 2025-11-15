@@ -78,7 +78,7 @@ export function FileUploadButton({
 
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.message || "Upload failed");
+        throw new Error(error.error || error.message || "Upload failed");
       }
 
       const data = await response.json();
@@ -145,7 +145,7 @@ export function FileUploadButton({
   };
 
   return (
-    <div className="space-y-3">
+    <div>
       <input
         ref={fileInputRef}
         type="file"

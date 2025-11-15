@@ -1,8 +1,8 @@
--- Create audit_files table to store file references
-CREATE TABLE IF NOT EXISTS audit_files (
+-- Create audit_file table to store file references
+CREATE TABLE IF NOT EXISTS audit_file (
   id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
-  audit_id UUID REFERENCES audits(id) ON DELETE CASCADE NOT NULL,
+  audit_id TEXT REFERENCES audits(id) ON DELETE CASCADE NOT NULL,
   file_name TEXT NOT NULL,
   file_path TEXT NOT NULL,
   file_url TEXT NOT NULL,
@@ -12,38 +12,38 @@ CREATE TABLE IF NOT EXISTS audit_files (
 );
 
 -- Enable Row Level Security
-ALTER TABLE audit_files ENABLE ROW LEVEL SECURITY;
+ALTER TABLE audit_file ENABLE ROW LEVEL SECURITY;
 
--- Create policies for audit_files
+-- Create policies for audit_file
 CREATE POLICY "Users can view files for their own audits"
-  ON audit_files FOR SELECT
+  ON audit_file FOR SELECT
   USING (
     EXISTS (
       SELECT 1 FROM audits
-      WHERE audits.id = audit_files.audit_id
+      WHERE audits.id = audit_file.audit_id
       AND audits.user_id = auth.uid()
     )
   );
 
 CREATE POLICY "Users can upload files to their own audits"
-  ON audit_files FOR INSERT
+  ON audit_file FOR INSERT
   WITH CHECK (
     EXISTS (
       SELECT 1 FROM audits
-      WHERE audits.id = audit_files.audit_id
+      WHERE audits.id = audit_file.audit_id
       AND audits.user_id = auth.uid()
     )
   );
 
 CREATE POLICY "Users can delete files from their own audits"
-  ON audit_files FOR DELETE
+  ON audit_file FOR DELETE
   USING (
     EXISTS (
       SELECT 1 FROM audits
-      WHERE audits.id = audit_files.audit_id
+      WHERE audits.id = audit_file.audit_id
       AND audits.user_id = auth.uid()
     )
   );
 
 -- Create index for faster queries
-CREATE INDEX idx_audit_files_audit_id ON audit_files(audit_id);
+CREATE INDEX idx_audit_file_audit_id ON audit_file(audit_id);

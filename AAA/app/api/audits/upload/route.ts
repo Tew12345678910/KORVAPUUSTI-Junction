@@ -31,32 +31,76 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Verify that the audit belongs to the user
+    // Verify that the audit belongs to the user, or create it if it doesn't exist
     const { data: audit, error: auditError } = await supabase
       .from("audits")
       .select("id, user_id")
       .eq("id", auditId)
       .single();
 
-    if (auditError || !audit) {
-      return NextResponse.json({ error: "Audit not found" }, { status: 404 });
-    }
+    let finalAuditId = auditId;
+    let auditUserId = user.id;
 
-    if (audit.user_id !== user.id) {
-      return NextResponse.json(
-        { error: "You don't have permission to upload files to this audit" },
-        { status: 403 }
-      );
+    if (auditError || !audit) {
+      // Audit doesn't exist, create it
+      const newAuditData: any = {
+        user_id: user.id,
+        title: "New Audit",
+        organization_name: "Organization",
+        regulation_names: ["Regulation"],
+        moe_version: "1.0",
+        status: "draft",
+      };
+
+      // Only set id if it's a valid custom ID format (not UUID)
+      if (
+        auditId &&
+        !auditId.match(
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+        )
+      ) {
+        newAuditData.id = auditId;
+      }
+
+      const { data: newAudit, error: createError } = await supabase
+        .from("audits")
+        .insert(newAuditData)
+        .select("id, user_id")
+        .single();
+
+      if (createError || !newAudit) {
+        console.error("Failed to create audit:", createError);
+        return NextResponse.json(
+          {
+            error: `Failed to create audit: ${
+              createError?.message || "Unknown error"
+            }`,
+          },
+          { status: 500 }
+        );
+      }
+
+      finalAuditId = newAudit.id;
+      auditUserId = newAudit.user_id;
+    } else {
+      // Audit exists, check permissions
+      if (audit.user_id !== user.id) {
+        return NextResponse.json(
+          { error: "You don't have permission to upload files to this audit" },
+          { status: 403 }
+        );
+      }
+      auditUserId = audit.user_id;
     }
 
     // Generate unique file path
     const timestamp = Date.now();
     const sanitizedFileName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
-    const filePath = `${auditId}/${timestamp}_${sanitizedFileName}`;
+    const filePath = `${finalAuditId}/${timestamp}_${sanitizedFileName}`;
 
     // Upload file to Supabase Storage
     const { data: uploadData, error: uploadError } = await supabase.storage
-      .from("audit-files")
+      .from("audit")
       .upload(filePath, file, {
         cacheControl: "3600",
         upsert: false,
@@ -65,7 +109,7 @@ export async function POST(request: NextRequest) {
     if (uploadError) {
       console.error("Upload error:", uploadError);
       return NextResponse.json(
-        { error: "Failed to upload file to storage" },
+        { error: `Failed to upload file to storage: ${uploadError.message}` },
         { status: 500 }
       );
     }
@@ -73,13 +117,13 @@ export async function POST(request: NextRequest) {
     // Get public URL
     const {
       data: { publicUrl },
-    } = supabase.storage.from("audit-files").getPublicUrl(filePath);
+    } = supabase.storage.from("audit").getPublicUrl(filePath);
 
     // Save file metadata to database
     const { data: fileRecord, error: dbError } = await supabase
-      .from("audit_files")
+      .from("audit_file")
       .insert({
-        audit_id: auditId,
+        audit_id: finalAuditId,
         file_name: file.name,
         file_path: filePath,
         file_url: publicUrl,
@@ -93,9 +137,9 @@ export async function POST(request: NextRequest) {
     if (dbError) {
       console.error("Database error:", dbError);
       // Try to clean up the uploaded file
-      await supabase.storage.from("audit-files").remove([filePath]);
+      await supabase.storage.from("audit").remove([filePath]);
       return NextResponse.json(
-        { error: "Failed to save file metadata" },
+        { error: `Failed to save file metadata: ${dbError.message}` },
         { status: 500 }
       );
     }

@@ -39,6 +39,7 @@ export async function PATCH(
       .single();
 
     if (fetchError || !existingAudit) {
+      console.error("Fetch error:", fetchError);
       return NextResponse.json({ error: "Audit not found" }, { status: 404 });
     }
 
@@ -49,11 +50,13 @@ export async function PATCH(
       );
     }
 
-    // Prepare update data
-    const updateData: any = {};
+    // Prepare update data - map frontend fields to database columns
+    const updateData: any = {
+      updated_at: new Date().toISOString(),
+    };
     if (title) updateData.title = title;
-    if (organization) updateData.organization = organization;
-    if (audit_type) updateData.audit_type = audit_type;
+    if (organization) updateData.organization_name = organization; // Map to correct column
+    // Note: audit_type doesn't exist in schema, so we skip it
     if (status) updateData.status = status;
 
     // Update the audit

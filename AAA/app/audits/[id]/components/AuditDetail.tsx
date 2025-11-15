@@ -22,7 +22,7 @@ interface AuditData {
   id: string;
   title: string;
   organization_name: string;
-  regulation_name: string;
+  regulation_names: string[];
   status: string;
 }
 
@@ -40,7 +40,7 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
       const supabase = createClient();
       const { data, error } = await supabase
         .from("audits")
-        .select("id, title, organization_name, regulation_name, status")
+        .select("id, title, organization_name, regulation_names, status")
         .eq("id", auditId)
         .single();
 
@@ -88,93 +88,124 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
     );
   }
 
-  if (!auditData) {
-    return (
-      <div className="flex items-center justify-center h-screen">
-        <div>Audit not found</div>
-      </div>
-    );
-  }
-
-  const statusBadge = getStatusBadge(auditData.status);
+  const auditNotFound = !auditData;
+  const statusBadge = auditData ? getStatusBadge(auditData.status) : null;
 
   return (
     <div className="h-screen flex flex-col">
       <div className="border-b bg-white p-6 space-y-2">
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-2xl">{auditData.title}</h1>
-            <p className="text-muted-foreground">
-              {auditData.organization_name}
-            </p>
-            <div className="flex items-center gap-3 mt-2">
-              <span className="text-sm text-muted-foreground"></span>
-              <span className="text-muted-foreground">•</span>
-              <span className="text-sm text-muted-foreground">
-                {auditData.regulation_name}
-              </span>
-            </div>
+            <h1 className="text-2xl">
+              {auditData?.title || "Start Your Audit"}
+            </h1>
+            {auditData ? (
+              <>
+                <p className="text-muted-foreground">
+                  {auditData.organization_name}
+                </p>
+                <div className="flex items-center gap-3 mt-2">
+                  <span className="text-sm text-muted-foreground"></span>
+                  <span className="text-muted-foreground">•</span>
+                  <span className="text-sm text-muted-foreground">
+                    {auditData.regulation_names?.join(", ") || "No regulations"}
+                  </span>
+                </div>
+              </>
+            ) : (
+              <p className="text-muted-foreground">
+                Upload your documents to begin the audit process
+              </p>
+            )}
           </div>
-          <div className="flex items-center gap-3">
-            <Badge className={statusBadge.className}>{statusBadge.label}</Badge>
-            <EditAuditDialog
-              auditId={auditId}
-              currentData={{
-                title: auditData.title,
-                organization: auditData.organization_name,
-                audit_type: auditData.regulation_name,
-                status: auditData.status,
-              }}
-            />
-            <FileUploadButton auditId={auditId} />
-            <Button variant="outline">
-              <Download className="w-4 h-4 mr-2" />
-              Export summary
-            </Button>
+          <div className="flex items-end justify-between gap-3">
+            {statusBadge && (
+              <Badge className={statusBadge.className}>
+                {statusBadge.label}
+              </Badge>
+            )}
+            <div className="flex items-center gap-3 h-10">
+              <EditAuditDialog
+                auditId={auditId}
+                currentData={
+                  auditData
+                    ? {
+                        title: auditData.title,
+                        organization: auditData.organization_name,
+                        audit_type: auditData.regulation_names?.[0] || "",
+                        status: auditData.status,
+                      }
+                    : {
+                        title: "",
+                        organization: "",
+                        audit_type: "",
+                        status: "draft",
+                      }
+                }
+              />
+              <FileUploadButton
+                auditId={auditId}
+                onUploadSuccess={fetchAuditData}
+              />
+              <Button
+                variant="outline"
+                disabled={auditNotFound}
+                className="h-10"
+              >
+                <Download className="w-4 h-4 mr-2" />
+                Export summary
+              </Button>
+            </div>
           </div>
         </div>
       </div>
 
       <Tabs
         value={activeTab}
-        onValueChange={setActiveTab}
+        onValueChange={auditNotFound ? undefined : setActiveTab}
         className="flex-1 flex flex-col"
       >
         <div className="border-b bg-white px-6">
           <TabsList className="bg-transparent h-12">
             <TabsTrigger
               value="overview"
-              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+              disabled={auditNotFound}
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Overview
             </TabsTrigger>
             <TabsTrigger
               value="coverage"
-              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+              disabled={auditNotFound}
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Clause coverage
             </TabsTrigger>
             <TabsTrigger
               value="questions"
-              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+              disabled={auditNotFound}
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Questions
             </TabsTrigger>
             <TabsTrigger
               value="structure"
-              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+              disabled={auditNotFound}
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none disabled:opacity-50 disabled:cursor-not-allowed"
             >
               MOE structure
             </TabsTrigger>
             <TabsTrigger
               value="review"
-              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+              disabled={auditNotFound}
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Review
             </TabsTrigger>
             <TabsTrigger
               value="notes"
-              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none"
+              disabled={auditNotFound}
+              className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Notes
             </TabsTrigger>
@@ -183,7 +214,19 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
 
         <div className="flex-1 overflow-auto bg-[#F8FAFC]">
           <TabsContent value="overview" className="m-0 h-full">
-            <OverviewTab />
+            {auditNotFound ? (
+              <div className="flex items-center justify-center h-full">
+                <div className="text-center space-y-4 p-8 max-w-md">
+                  <div className="text-lg font-medium">Start Auditing</div>
+                  <p className="text-muted-foreground">
+                    Upload your documents using the upload button above to begin
+                    the audit process.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <OverviewTab />
+            )}
           </TabsContent>
           <TabsContent value="coverage" className="m-0 h-full">
             <ClauseCoverageTab />
