@@ -1,7 +1,14 @@
-'use client'
+"use client";
 
 import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import Image from "next/image";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "./ui/card";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
@@ -13,12 +20,14 @@ export function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSignUp, setIsSignUp] = useState(false);
-  const [selectedRole, setSelectedRole] = useState<"auditor" | "organisation" | null>(null);
+  const [selectedRole, setSelectedRole] = useState<
+    "auditor" | "organisation" | null
+  >(null);
   const { signIn, signUp } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!selectedRole) {
       toast.error("Please select a role");
       return;
@@ -32,10 +41,18 @@ export function LoginScreen() {
     }
 
     // Warn about test domains
-    const testDomains = ['test.com', 'test.org', 'example.com', 'hi.com', 'temp.com'];
-    const emailDomain = email.split('@')[1]?.toLowerCase();
+    const testDomains = [
+      "test.com",
+      "test.org",
+      "example.com",
+      "hi.com",
+      "temp.com",
+    ];
+    const emailDomain = email.split("@")[1]?.toLowerCase();
     if (testDomains.includes(emailDomain)) {
-      toast.error("Please use a real email domain (e.g., @gmail.com, @outlook.com)");
+      toast.error(
+        "Please use a real email domain (e.g., @gmail.com, @outlook.com)"
+      );
       return;
     }
 
@@ -47,7 +64,9 @@ export function LoginScreen() {
     try {
       if (isSignUp) {
         await signUp(email, password, selectedRole);
-        toast.success("Account created successfully! Please check your email to verify.");
+        toast.success(
+          "Account created successfully! Please check your email to verify."
+        );
       } else {
         await signIn(email, password);
         toast.success("Signed in successfully!");
@@ -62,7 +81,16 @@ export function LoginScreen() {
       <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-8">
         <Card className="w-full max-w-md rounded-3xl border shadow-lg">
           <CardHeader className="text-center space-y-2 pb-8">
-            <CardTitle className="text-3xl">Part-145 Audit Copilot</CardTitle>
+            <div className="flex justify-center mb-4">
+              <Image
+                src="/Traficom_logo.png"
+                alt="Traficom"
+                width={180}
+                height={54}
+                priority
+              />
+            </div>
+            <CardTitle className="text-2xl">Part-145 Audit Copilot</CardTitle>
             <CardDescription className="text-base">
               AI-assisted MOE compliance checking
             </CardDescription>
@@ -78,7 +106,7 @@ export function LoginScreen() {
                 <div className="text-base">Sign in as Traficom Auditor</div>
               </div>
             </Button>
-            
+
             <Button
               onClick={() => setSelectedRole("organisation")}
               variant="outline"
@@ -87,10 +115,12 @@ export function LoginScreen() {
             >
               <Building2 className="w-6 h-6" />
               <div className="text-left">
-                <div className="text-base">Sign in as Organisation (Test Bench)</div>
+                <div className="text-base">
+                  Sign in as Organisation (Test Bench)
+                </div>
               </div>
             </Button>
-            
+
             <p className="text-center text-sm text-muted-foreground mt-6">
               Demo mode – no real authority data.
             </p>

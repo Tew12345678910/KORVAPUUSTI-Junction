@@ -1,6 +1,5 @@
 "use client";
 
-import { Sidebar } from "@/components/Sidebar";
 import { TestBench } from "@/components/TestBench";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { redirect } from "next/navigation";
@@ -21,10 +20,8 @@ export default function TestBenchPage() {
   }
 
   return (
-    <div className="flex h-screen bg-[#F8FAFC]">
-      <Sidebar activeScreen="test-bench" />
-
-      <div className="flex-1 overflow-hidden">
+    <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 overflow-y-auto min-h-screen bg-[#F8FAFC]">
         <TestBench />
       </div>
     </div>

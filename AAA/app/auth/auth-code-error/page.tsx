@@ -11,5 +11,5 @@ export default function AuthCodeError() {
         </a>
       </div>
     </div>
-  )
+  );
 }
