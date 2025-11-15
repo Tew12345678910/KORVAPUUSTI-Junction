@@ -4,6 +4,44 @@ DROP TABLE IF EXISTS audit_clause_findings CASCADE;
 DROP TABLE IF EXISTS audit_clauses CASCADE;
 DROP TABLE IF EXISTS audits CASCADE;
 
+-- Ensure profiles table exists (create if needed)
+CREATE TABLE IF NOT EXISTS profiles (
+  id UUID REFERENCES auth.users ON DELETE CASCADE PRIMARY KEY,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
+  email TEXT NOT NULL,
+  full_name TEXT,
+  avatar_url TEXT,
+  role TEXT CHECK (role IN ('auditor', 'admin', 'viewer')) DEFAULT 'auditor',
+  metadata JSONB
+);
+
+-- Enable Row Level Security for profiles
+ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
+
+-- Create policies for profiles
+DROP POLICY IF EXISTS "Users can view their own profile" ON profiles;
+CREATE POLICY "Users can view their own profile"
+  ON profiles FOR SELECT
+  USING (auth.uid() = id);
+
+DROP POLICY IF EXISTS "Users can update their own profile" ON profiles;
+CREATE POLICY "Users can update their own profile"
+  ON profiles FOR UPDATE
+  USING (auth.uid() = id);
+
+DROP POLICY IF EXISTS "Users can insert their own profile" ON profiles;
+CREATE POLICY "Users can insert their own profile"
+  ON profiles FOR INSERT
+  WITH CHECK (auth.uid() = id);
+
+-- Create trigger for profiles updated_at
+DROP TRIGGER IF EXISTS set_updated_at ON profiles;
+CREATE TRIGGER set_updated_at
+  BEFORE UPDATE ON profiles
+  FOR EACH ROW
+  EXECUTE FUNCTION handle_updated_at();
+
 -- Create audits table with enhanced fields
 CREATE TABLE audits (
   id TEXT PRIMARY KEY,
@@ -13,7 +51,6 @@ CREATE TABLE audits (
   
   -- Basic audit information
   title TEXT NOT NULL,
-  organization_id UUID REFERENCES organizations(id) ON DELETE SET NULL,
   organization_name TEXT NOT NULL,
   
   -- Regulation and version info
@@ -234,9 +271,10 @@ CREATE TRIGGER set_updated_at
   EXECUTE FUNCTION handle_updated_at();
 
 -- Create indexes for better performance
+CREATE INDEX idx_profiles_email ON profiles(email);
 CREATE INDEX idx_audits_user_id ON audits(user_id);
 CREATE INDEX idx_audits_status ON audits(status);
-CREATE INDEX idx_audits_organization_id ON audits(organization_id);
+CREATE INDEX idx_audits_organization_name ON audits(organization_name);
 CREATE INDEX idx_audit_clauses_audit_id ON audit_clauses(audit_id);
 CREATE INDEX idx_audit_clauses_status ON audit_clauses(status);
 CREATE INDEX idx_audit_clause_findings_audit_clause_id ON audit_clause_findings(audit_clause_id);

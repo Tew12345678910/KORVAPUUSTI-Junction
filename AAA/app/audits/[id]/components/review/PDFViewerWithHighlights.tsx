@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Document, Page } from "react-pdf";
-import "react-pdf/dist/Page/AnnotationLayer.css";
-import "react-pdf/dist/Page/TextLayer.css";
+import { Viewer, Worker } from "@react-pdf-viewer/core";
+import type { Plugin } from "@react-pdf-viewer/core";
+import "@react-pdf-viewer/core/lib/styles/index.css";
 import "@/lib/pdf-config"; // Import PDF.js configuration
 
 interface HighlightData {
@@ -37,34 +37,71 @@ export default function PDFViewerWithHighlights({
   highlights,
   onHighlightClick,
 }: PDFViewerWithHighlightsProps) {
-  const [numPages, setNumPages] = useState<number>(0);
-  const [pageWidth, setPageWidth] = useState<number>(800);
   const [foundHighlights, setFoundHighlights] = useState<FoundHighlight[]>([]);
-  const pageRefs = useRef<Map<number, HTMLDivElement>>(new Map());
-  const containerRef = useRef<HTMLDivElement>(null);
 
-  // Handle document load
-  const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
-    setNumPages(numPages);
+  // Custom plugin to render highlights
+  const highlightPlugin = (): Plugin => {
+    return {
+      renderPageLayer: (props) => {
+        const pageNumber = props.pageIndex + 1;
+        
+        // Process highlights for this page after text layer loads
+        useEffect(() => {
+          const timer = setTimeout(() => {
+            processHighlightsForPage(pageNumber, props.canvasLayerRef.current);
+          }, 500);
+          return () => clearTimeout(timer);
+        }, [props.pageIndex]);
+
+        // Render highlight overlays
+        const pageHighlights = foundHighlights.filter(
+          (h) => h.pageNumber === pageNumber
+        );
+
+        return (
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              pointerEvents: "none",
+            }}
+          >
+            {pageHighlights.map((highlight) => (
+              <div
+                key={highlight.highlightId}
+                className="pdf-highlight"
+                style={{
+                  position: "absolute",
+                  left: `${highlight.rect.x}px`,
+                  top: `${highlight.rect.y}px`,
+                  width: `${highlight.rect.width}px`,
+                  height: `${highlight.rect.height}px`,
+                  pointerEvents: "auto",
+                }}
+                onClick={() =>
+                  onHighlightClick(highlight.errorId, highlight.highlightId)
+                }
+                title="Click to view related error"
+              />
+            ))}
+          </div>
+        );
+      },
+    };
   };
 
-  // Handle window resize
-  useEffect(() => {
-    const updateWidth = () => {
-      if (containerRef.current) {
-        setPageWidth(containerRef.current.offsetWidth - 40);
-      }
-    };
+  // Process highlights for a specific page
+  const processHighlightsForPage = (
+    pageNumber: number,
+    canvasElement: HTMLCanvasElement | null
+  ) => {
+    if (!canvasElement) return;
 
-    updateWidth();
-    window.addEventListener("resize", updateWidth);
-    return () => window.removeEventListener("resize", updateWidth);
-  }, []);
-
-  // Process highlights after pages render
-  const processHighlights = (pageNumber: number) => {
-    const pageElement = pageRefs.current.get(pageNumber);
-    if (!pageElement) return;
+    const pageContainer = canvasElement.closest(".rpv-core__page-layer");
+    if (!pageContainer) return;
 
     const pageHighlights = highlights.filter(
       (h) => h.pageNumber === pageNumber
@@ -72,12 +109,11 @@ export default function PDFViewerWithHighlights({
     const newFoundHighlights: FoundHighlight[] = [];
 
     pageHighlights.forEach((highlight) => {
-      const textLayer = pageElement.querySelector(
-        ".react-pdf__Page__textContent"
-      );
+      // Find text layer
+      const textLayer = pageContainer.querySelector(".rpv-core__text-layer");
       if (!textLayer) return;
 
-      // Search for text
+      // Search for text in text layer spans
       const textElements = Array.from(textLayer.querySelectorAll("span"));
       const matches: { element: Element; rect: DOMRect }[] = [];
 
@@ -85,7 +121,7 @@ export default function PDFViewerWithHighlights({
         const text = element.textContent || "";
         if (text.toLowerCase().includes(highlight.searchText.toLowerCase())) {
           const rect = element.getBoundingClientRect();
-          matches.push({ element, rect: rect });
+          matches.push({ element, rect });
         }
       });
 
@@ -93,7 +129,7 @@ export default function PDFViewerWithHighlights({
       if (matches.length > 0) {
         const index = highlight.occurrenceIndex ?? 0;
         if (matches[index]) {
-          const pageRect = pageElement.getBoundingClientRect();
+          const pageRect = pageContainer.getBoundingClientRect();
           const rect = matches[index].rect;
           newFoundHighlights.push({
             highlightId: highlight.highlightId,
@@ -116,83 +152,13 @@ export default function PDFViewerWithHighlights({
     ]);
   };
 
-  // Render highlight overlays
-  const renderHighlights = (pageNumber: number) => {
-    const pageHighlights = foundHighlights.filter(
-      (h) => h.pageNumber === pageNumber
-    );
-
-    return pageHighlights.map((highlight) => {
-      return (
-        <div
-          key={highlight.highlightId}
-          className="pdf-highlight"
-          style={{
-            left: `${highlight.rect.x}px`,
-            top: `${highlight.rect.y}px`,
-            width: `${highlight.rect.width}px`,
-            height: `${highlight.rect.height}px`,
-          }}
-          onClick={() =>
-            onHighlightClick(highlight.errorId, highlight.highlightId)
-          }
-          title="Click to view related error"
-        />
-      );
-    });
-  };
+  const highlightPluginInstance = highlightPlugin();
 
   return (
-    <div ref={containerRef} className="h-full overflow-auto bg-gray-100 p-4">
-      <Document
-        file={documentUrl}
-        onLoadSuccess={onDocumentLoadSuccess}
-        loading={
-          <div className="flex items-center justify-center h-full">
-            <div className="text-lg">Loading PDF...</div>
-          </div>
-        }
-        error={
-          <div className="flex items-center justify-center h-full">
-            <div className="text-lg text-red-600">Failed to load PDF</div>
-          </div>
-        }
-      >
-        {Array.from(new Array(numPages), (el, index) => {
-          const pageNumber = index + 1;
-          return (
-            <div
-              key={`page_${pageNumber}`}
-              className="mb-4 relative shadow-lg"
-              data-page-number={pageNumber}
-              ref={(el) => {
-                if (el) pageRefs.current.set(pageNumber, el);
-              }}
-            >
-              <Page
-                pageNumber={pageNumber}
-                width={pageWidth}
-                onLoadSuccess={() => {
-                  // Wait for text layer to render
-                  setTimeout(() => processHighlights(pageNumber), 300);
-                }}
-                renderTextLayer={true}
-                renderAnnotationLayer={true}
-              />
-              {/* Highlight overlay */}
-              <div className="absolute inset-0 pointer-events-none">
-                <div className="relative w-full h-full pointer-events-auto">
-                  {renderHighlights(pageNumber)}
-                </div>
-              </div>
-              {/* Page number label */}
-              <div className="absolute top-2 right-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded text-sm">
-                Page {pageNumber} of {numPages}
-              </div>
-            </div>
-          );
-        })}
-      </Document>
+    <div className="h-full bg-gray-100">
+      <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js">
+        <Viewer fileUrl={documentUrl} plugins={[highlightPluginInstance]} />
+      </Worker>
     </div>
   );
 }
