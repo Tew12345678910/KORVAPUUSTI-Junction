@@ -4,7 +4,12 @@ from .services.assessment import assess_requirement
 
 bp = Blueprint("routes", __name__)
 
-# 1. MOEアップロード
+ALLOWED_EXTENSIONS = {"pdf"}
+
+def allowed_file(filename):
+    return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+
+# 1. Upload MOE
 @bp.route("/moe/upload", methods=["POST"])
 def upload_moe():
     file = request.files.get("file")
@@ -13,9 +18,17 @@ def upload_moe():
 
     if not file or not org_name:
         return jsonify({"error": "Missing file or orgName"}), 400
+    
+    if not allowed_file(file.filename):
+        return jsonify({"error": "Invalid file type, only PDF allowed"}), 400
+    
+    try:
+        file_path = save_uploaded_file(file)
+    except Exception as e:
+        return jsonify({"error": f"Failed to save file: {str(e)}"}), 500
 
     file_path = save_uploaded_file(file)
-    # セクション分割や埋め込みはAIチーム担当、ここではダミー返却
+    # This is still dummy
     section_count = 10
     return jsonify({
         "moeId": "moe_001",
