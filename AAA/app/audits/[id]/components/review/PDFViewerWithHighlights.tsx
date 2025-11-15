@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { Viewer, Worker } from "@react-pdf-viewer/core";
-import type { Plugin } from "@react-pdf-viewer/core";
+import type { Plugin, PluginOnDocumentLoad } from "@react-pdf-viewer/core";
 import "@react-pdf-viewer/core/lib/styles/index.css";
-import "@/lib/pdf-config"; // Import PDF.js configuration
+import "@/lib/pdf-config";
 
 interface HighlightData {
   highlightId: string;
@@ -38,20 +38,87 @@ export default function PDFViewerWithHighlights({
   onHighlightClick,
 }: PDFViewerWithHighlightsProps) {
   const [foundHighlights, setFoundHighlights] = useState<FoundHighlight[]>([]);
+  const [processedPages, setProcessedPages] = useState<Set<number>>(new Set());
+
+  // Process highlights for a specific page
+  const processHighlightsForPage = useCallback(
+    (pageNumber: number, container: HTMLElement) => {
+      // Skip if already processed
+      if (processedPages.has(pageNumber)) return;
+
+      const pageHighlights = highlights.filter(
+        (h) => h.pageNumber === pageNumber
+      );
+      if (pageHighlights.length === 0) return;
+
+      const newFoundHighlights: FoundHighlight[] = [];
+
+      pageHighlights.forEach((highlight) => {
+        // Find text layer
+        const textLayer = container.querySelector(".rpv-core__text-layer");
+        if (!textLayer) return;
+
+        // Search for text in text layer spans
+        const textElements = Array.from(textLayer.querySelectorAll("span"));
+        const matches: { element: Element; rect: DOMRect }[] = [];
+
+        textElements.forEach((element) => {
+          const text = element.textContent || "";
+          if (text.toLowerCase().includes(highlight.searchText.toLowerCase())) {
+            const rect = element.getBoundingClientRect();
+            matches.push({ element, rect });
+          }
+        });
+
+        // Handle single or multiple occurrences
+        if (matches.length > 0) {
+          const index = highlight.occurrenceIndex ?? 0;
+          if (matches[index]) {
+            const pageRect = container.getBoundingClientRect();
+            const rect = matches[index].rect;
+            newFoundHighlights.push({
+              highlightId: highlight.highlightId,
+              pageNumber,
+              rect: {
+                x: rect.left - pageRect.left,
+                y: rect.top - pageRect.top,
+                width: rect.width,
+                height: rect.height,
+              },
+              errorId: highlight.errorId,
+            });
+          }
+        }
+      });
+
+      if (newFoundHighlights.length > 0) {
+        setFoundHighlights((prev) => [...prev, ...newFoundHighlights]);
+        setProcessedPages((prev) => new Set([...prev, pageNumber]));
+      }
+    },
+    [highlights, processedPages]
+  );
 
   // Custom plugin to render highlights
-  const highlightPlugin = (): Plugin => {
+  const highlightPlugin = useCallback((): Plugin => {
     return {
+      onDocumentLoad: (props: PluginOnDocumentLoad) => {
+        // Reset when document loads
+        setFoundHighlights([]);
+        setProcessedPages(new Set());
+      },
       renderPageLayer: (props) => {
         const pageNumber = props.pageIndex + 1;
-        
-        // Process highlights for this page after text layer loads
-        useEffect(() => {
-          const timer = setTimeout(() => {
-            processHighlightsForPage(pageNumber, props.canvasLayerRef.current);
+        const pageContainer = props.canvasLayerRef.current?.closest(
+          ".rpv-core__page-layer"
+        ) as HTMLElement;
+
+        // Schedule highlight processing after render
+        if (pageContainer) {
+          setTimeout(() => {
+            processHighlightsForPage(pageNumber, pageContainer);
           }, 500);
-          return () => clearTimeout(timer);
-        }, [props.pageIndex]);
+        }
 
         // Render highlight overlays
         const pageHighlights = foundHighlights.filter(
@@ -91,66 +158,7 @@ export default function PDFViewerWithHighlights({
         );
       },
     };
-  };
-
-  // Process highlights for a specific page
-  const processHighlightsForPage = (
-    pageNumber: number,
-    canvasElement: HTMLCanvasElement | null
-  ) => {
-    if (!canvasElement) return;
-
-    const pageContainer = canvasElement.closest(".rpv-core__page-layer");
-    if (!pageContainer) return;
-
-    const pageHighlights = highlights.filter(
-      (h) => h.pageNumber === pageNumber
-    );
-    const newFoundHighlights: FoundHighlight[] = [];
-
-    pageHighlights.forEach((highlight) => {
-      // Find text layer
-      const textLayer = pageContainer.querySelector(".rpv-core__text-layer");
-      if (!textLayer) return;
-
-      // Search for text in text layer spans
-      const textElements = Array.from(textLayer.querySelectorAll("span"));
-      const matches: { element: Element; rect: DOMRect }[] = [];
-
-      textElements.forEach((element) => {
-        const text = element.textContent || "";
-        if (text.toLowerCase().includes(highlight.searchText.toLowerCase())) {
-          const rect = element.getBoundingClientRect();
-          matches.push({ element, rect });
-        }
-      });
-
-      // Handle single or multiple occurrences
-      if (matches.length > 0) {
-        const index = highlight.occurrenceIndex ?? 0;
-        if (matches[index]) {
-          const pageRect = pageContainer.getBoundingClientRect();
-          const rect = matches[index].rect;
-          newFoundHighlights.push({
-            highlightId: highlight.highlightId,
-            pageNumber,
-            rect: {
-              x: rect.left - pageRect.left,
-              y: rect.top - pageRect.top,
-              width: rect.width,
-              height: rect.height,
-            },
-            errorId: highlight.errorId,
-          });
-        }
-      }
-    });
-
-    setFoundHighlights((prev) => [
-      ...prev.filter((h) => h.pageNumber !== pageNumber),
-      ...newFoundHighlights,
-    ]);
-  };
+  }, [foundHighlights, onHighlightClick, processHighlightsForPage]);
 
   const highlightPluginInstance = highlightPlugin();
 

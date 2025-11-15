@@ -12,10 +12,7 @@ export async function POST() {
     } = await supabase.auth.getUser();
 
     if (authError || !user) {
-      return NextResponse.json(
-        { error: "Unauthorized" },
-        { status: 401 }
-      );
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     // Mock audit data
@@ -26,7 +23,6 @@ export async function POST() {
         title: "Annual Part-145 Compliance Audit",
         organization_name: "Nordic Aviation Services Oy",
         regulation_name: "Part-145 (2024)",
-        moe_version: "v2.3",
         status: "in_progress",
         start_date: "2024-11-01",
         total_clauses: 200,
@@ -44,7 +40,6 @@ export async function POST() {
         title: "Annual Part-145 Compliance Audit",
         organization_name: "Helsinki Aircraft Maintenance",
         regulation_name: "Part-145 (2024)",
-        moe_version: "v1.8",
         status: "completed",
         start_date: "2024-10-15",
         total_clauses: 195,
@@ -62,7 +57,6 @@ export async function POST() {
         title: "Annual Part-145 Compliance Audit",
         organization_name: "Finnair Technical Services",
         regulation_name: "Part-145 (2024)",
-        moe_version: "v3.1",
         status: "in_progress",
         start_date: "2024-11-05",
         total_clauses: 210,
@@ -80,7 +74,6 @@ export async function POST() {
         title: "Annual Part-145 Compliance Audit",
         organization_name: "Turku Aerospace Solutions",
         regulation_name: "Part-145 (2024)",
-        moe_version: "v2.1",
         status: "in_progress",
         start_date: "2024-10-28",
         total_clauses: 198,
@@ -98,7 +91,6 @@ export async function POST() {
         title: "Annual Part-145 Compliance Audit",
         organization_name: "Scandinavian MRO Ltd",
         regulation_name: "Part-145 (2024)",
-        moe_version: "v1.5",
         status: "completed",
         start_date: "2024-10-01",
         total_clauses: 190,
@@ -116,7 +108,6 @@ export async function POST() {
         title: "Annual Part-145 Compliance Audit",
         organization_name: "Baltic Aviation Center",
         regulation_name: "Part-145 (2024)",
-        moe_version: "v2.7",
         status: "in_progress",
         start_date: "2024-10-20",
         total_clauses: 205,
@@ -134,7 +125,6 @@ export async function POST() {
         title: "Annual Part-145 Compliance Audit",
         organization_name: "Nordic Helicopter Services",
         regulation_name: "Part-145 (2024)",
-        moe_version: "v1.9",
         status: "completed",
         start_date: "2024-09-25",
         total_clauses: 185,
@@ -152,7 +142,6 @@ export async function POST() {
         title: "Annual Part-145 Compliance Audit",
         organization_name: "Arctic Aviation Maintenance",
         regulation_name: "Part-145 (2024)",
-        moe_version: "v3.0",
         status: "in_progress",
         start_date: "2024-11-03",
         total_clauses: 208,
@@ -170,7 +159,6 @@ export async function POST() {
         title: "Annual Part-145 Compliance Audit",
         organization_name: "Finnish Air Services",
         regulation_name: "Part-145 (2024)",
-        moe_version: "v2.4",
         status: "in_progress",
         start_date: "2024-11-08",
         total_clauses: 197,
@@ -188,7 +176,6 @@ export async function POST() {
         title: "Annual Part-145 Compliance Audit",
         organization_name: "Lapland Aircraft Repair",
         regulation_name: "Part-145 (2024)",
-        moe_version: "v1.6",
         status: "completed",
         start_date: "2024-09-15",
         total_clauses: 180,
@@ -206,7 +193,6 @@ export async function POST() {
         title: "Annual Part-145 Compliance Audit",
         organization_name: "Gulf of Finland MRO",
         regulation_name: "Part-145 (2024)",
-        moe_version: "v2.2",
         status: "in_progress",
         start_date: "2024-10-18",
         total_clauses: 202,
@@ -224,7 +210,6 @@ export async function POST() {
         title: "Annual Part-145 Compliance Audit",
         organization_name: "Tampere Aviation Hub",
         regulation_name: "Part-145 (2024)",
-        moe_version: "v1.7",
         status: "completed",
         start_date: "2024-09-10",
         total_clauses: 188,

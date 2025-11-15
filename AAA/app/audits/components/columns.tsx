@@ -8,7 +8,6 @@ export type Audit = {
   id: string;
   organisation: string;
   regulation: string;
-  moeVersion: string;
   status: string;
   updated: string;
 };
@@ -33,10 +32,6 @@ export const auditColumns: ColumnDef<Audit>[] = [
   {
     accessorKey: "regulation",
     header: "Regulation",
-  },
-  {
-    accessorKey: "moeVersion",
-    header: "MOE Version",
   },
   {
     accessorKey: "status",

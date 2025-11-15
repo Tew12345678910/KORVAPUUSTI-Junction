@@ -1,119 +1,135 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { DataTable } from "@/components/data-table";
 import { auditColumns, Audit } from "./columns";
+import { createClient } from "@/lib/supabase/client";
 
 interface AuditorDashboardProps {
   onNewAudit: () => void;
   onOpenAudit: (auditId: string) => void;
 }
 
-const mockAudits: Audit[] = [
-  {
-    id: "AUD-2024-001",
-    organisation: "Nordic Aviation Services Oy",
-    regulation: "Part-145 (2024)",
-    moeVersion: "v2.3",
-    status: "In Progress",
-    updated: "2024-11-14",
-  },
-  {
-    id: "AUD-2024-002",
-    organisation: "Helsinki Aircraft Maintenance",
-    regulation: "Part-145 (2024)",
-    moeVersion: "v1.8",
-    status: "Completed",
-    updated: "2024-11-10",
-  },
-  {
-    id: "AUD-2024-003",
-    organisation: "Finnair Technical Services",
-    regulation: "Part-145 (2024)",
-    moeVersion: "v3.1",
-    status: "In Progress",
-    updated: "2024-11-13",
-  },
-  {
-    id: "AUD-2024-004",
-    organisation: "Turku Aerospace Solutions",
-    regulation: "Part-145 (2024)",
-    moeVersion: "v2.1",
-    status: "In Progress",
-    updated: "2024-11-12",
-  },
-  {
-    id: "AUD-2024-005",
-    organisation: "Scandinavian MRO Ltd",
-    regulation: "Part-145 (2024)",
-    moeVersion: "v1.5",
-    status: "Completed",
-    updated: "2024-11-09",
-  },
-  {
-    id: "AUD-2024-006",
-    organisation: "Baltic Aviation Center",
-    regulation: "Part-145 (2024)",
-    moeVersion: "v2.7",
-    status: "In Progress",
-    updated: "2024-11-11",
-  },
-  {
-    id: "AUD-2024-007",
-    organisation: "Nordic Helicopter Services",
-    regulation: "Part-145 (2024)",
-    moeVersion: "v1.9",
-    status: "Completed",
-    updated: "2024-11-08",
-  },
-  {
-    id: "AUD-2024-008",
-    organisation: "Arctic Aviation Maintenance",
-    regulation: "Part-145 (2024)",
-    moeVersion: "v3.0",
-    status: "In Progress",
-    updated: "2024-11-13",
-  },
-  {
-    id: "AUD-2024-009",
-    organisation: "Finnish Air Services",
-    regulation: "Part-145 (2024)",
-    moeVersion: "v2.4",
-    status: "In Progress",
-    updated: "2024-11-14",
-  },
-  {
-    id: "AUD-2024-010",
-    organisation: "Lapland Aircraft Repair",
-    regulation: "Part-145 (2024)",
-    moeVersion: "v1.6",
-    status: "Completed",
-    updated: "2024-11-07",
-  },
-  {
-    id: "AUD-2024-011",
-    organisation: "Gulf of Finland MRO",
-    regulation: "Part-145 (2024)",
-    moeVersion: "v2.2",
-    status: "In Progress",
-    updated: "2024-11-10",
-  },
-  {
-    id: "AUD-2024-012",
-    organisation: "Tampere Aviation Hub",
-    regulation: "Part-145 (2024)",
-    moeVersion: "v1.7",
-    status: "Completed",
-    updated: "2024-11-06",
-  },
-];
-
 export function AuditorDashboard({
   onNewAudit,
   onOpenAudit,
 }: AuditorDashboardProps) {
+  const [audits, setAudits] = useState<Audit[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [stats, setStats] = useState({
+    openAudits: 0,
+    avgCoverage: 0,
+    lastAnalysis: "",
+  });
+
+  useEffect(() => {
+    fetchAudits();
+  }, []);
+
+  const fetchAudits = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const supabase = createClient();
+
+      // Check if user is authenticated
+      const {
+        data: { user },
+        error: authError,
+      } = await supabase.auth.getUser();
+
+      if (authError) {
+        console.error("Authentication error:", authError);
+        setError("Authentication error. Please log in.");
+        setLoading(false);
+        return;
+      }
+
+      if (!user) {
+        console.error("No authenticated user");
+        setError("Please log in to view audits.");
+        setLoading(false);
+        return;
+      }
+
+      console.log("Fetching audits for user:", user.id);
+
+      // Fetch all audits
+      const { data, error } = await supabase
+        .from("audits")
+        .select("*")
+        .order("updated_at", { ascending: false });
+
+      if (error) {
+        console.error("Error fetching audits:", error);
+        setError(`Failed to fetch audits: ${error.message}`);
+        return;
+      }
+
+      console.log("Fetched audits:", data);
+      console.log("Number of audits:", data?.length);
+
+      if (data && data.length === 0) {
+        console.warn("No audits found. This could mean:");
+        console.warn("1. No audits exist in the database");
+        console.warn(
+          "2. Audits exist but have a different user_id than:",
+          user.id
+        );
+        console.warn("3. RLS policies are blocking access");
+      }
+
+      if (data) {
+        // Transform database data to match frontend Audit type
+        const transformedAudits: Audit[] = data.map((audit: any) => ({
+          id: audit.id,
+          organisation: audit.organization_name || "N/A",
+          regulation: audit.regulation_name || "N/A",
+          status:
+            audit.status === "in_progress"
+              ? "In Progress"
+              : audit.status === "completed"
+              ? "Completed"
+              : "Draft",
+          updated: new Date(audit.updated_at).toISOString().split("T")[0],
+        }));
+
+        setAudits(transformedAudits);
+
+        // Calculate stats
+        const openCount = data.filter((a) => a.status === "in_progress").length;
+        const avgCov = 0; // TODO: Add coverage calculation when data structure is updated
+        const lastUpdate =
+          data.length > 0
+            ? new Date(data[0].updated_at).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+              })
+            : "N/A";
+
+        setStats({
+          openAudits: openCount,
+          avgCoverage: Math.round(avgCov),
+          lastAnalysis: lastUpdate,
+        });
+      }
+    } catch (error) {
+      console.error("Unexpected error:", error);
+      setError(
+        `Unexpected error: ${
+          error instanceof Error ? error.message : "Unknown error"
+        }`
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <div className="p-8 space-y-6">
       <div className="flex items-center justify-between">
@@ -133,7 +149,7 @@ export function AuditorDashboard({
             <div className="text-sm text-muted-foreground mb-2">
               Open audits
             </div>
-            <div className="text-3xl">2</div>
+            <div className="text-3xl">{stats.openAudits}</div>
           </CardContent>
         </Card>
 
@@ -142,7 +158,7 @@ export function AuditorDashboard({
             <div className="text-sm text-muted-foreground mb-2">
               Average MOE coverage
             </div>
-            <div className="text-3xl">87%</div>
+            <div className="text-3xl">{stats.avgCoverage}%</div>
           </CardContent>
         </Card>
 
@@ -151,19 +167,34 @@ export function AuditorDashboard({
             <div className="text-sm text-muted-foreground mb-2">
               Last analysis
             </div>
-            <div className="text-lg">Nov 14, 2024</div>
+            <div className="text-lg">{stats.lastAnalysis}</div>
           </CardContent>
         </Card>
       </div>
 
       <Card className="rounded-2xl">
         <CardContent className="p-6">
-          <DataTable
-            columns={auditColumns}
-            data={mockAudits}
-            pageSize={10}
-            onRowClick={(audit) => onOpenAudit(audit.id)}
-          />
+          {loading ? (
+            <div className="text-center py-8">Loading audits...</div>
+          ) : error ? (
+            <div className="text-center py-8 text-red-500">
+              <p>{error}</p>
+              <p className="text-sm mt-2 text-gray-500">
+                Check browser console for details
+              </p>
+            </div>
+          ) : audits.length === 0 ? (
+            <div className="text-center py-8 text-gray-500">
+              No audits found. Create your first audit to get started.
+            </div>
+          ) : (
+            <DataTable
+              columns={auditColumns}
+              data={audits}
+              pageSize={10}
+              onRowClick={(audit) => onOpenAudit(audit.id)}
+            />
+          )}
         </CardContent>
       </Card>
     </div>
