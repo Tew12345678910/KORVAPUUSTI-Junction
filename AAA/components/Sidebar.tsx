@@ -1,72 +1,116 @@
-'use client'
+"use client";
 
-import { FileText, Book, TestTube, HelpCircle, LogOut } from "lucide-react";
+import { FileText, Book, TestTube, HelpCircle } from "lucide-react";
 import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
-import { useRouter, usePathname } from "next/navigation";
-import { useAuth } from "@/lib/auth/auth-provider";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import {
+  Sidebar as ShadcnSidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "./ui/sidebar";
+import { NavUser } from "./NavUser";
 
-interface SidebarProps {
-  activeScreen: string;
-}
-
-export function Sidebar({ activeScreen }: SidebarProps) {
-  const router = useRouter();
+export function Sidebar() {
   const pathname = usePathname();
-  const { signOut } = useAuth();
 
-  const menuItems = [
-    { id: "audits", label: "Audits", icon: FileText, path: "/audits" },
-    { id: "regulations", label: "Regulations", icon: Book, path: "/regulations" },
-    { id: "test-bench", label: "Test Bench", icon: TestTube, path: "/test-bench" },
-    { id: "help", label: "Help", icon: HelpCircle, path: "/help" },
+  const menuGroups = [
+    {
+      title: "Main",
+      items: [
+        { id: "audits", label: "Audits", icon: FileText, path: "/audits" },
+        {
+          id: "regulations",
+          label: "Regulations",
+          icon: Book,
+          path: "/regulations",
+        },
+      ],
+    },
+    {
+      title: "Tools",
+      items: [
+        {
+          id: "test-bench",
+          label: "Test Bench",
+          icon: TestTube,
+          path: "/test-bench",
+        },
+        { id: "help", label: "Help", icon: HelpCircle, path: "/help" },
+      ],
+    },
   ];
 
-  const handleSignOut = async () => {
-    await signOut();
-  };
-
   return (
-    <div className="w-64 bg-[#0F172A] h-screen flex flex-col text-white">
-      <div className="p-6 border-b border-white/10">
-        <h1 className="text-white mb-2">Part-145 Audit Copilot</h1>
-        <Badge variant="secondary" className="bg-white/10 text-white border-0">
-          Beta
-        </Badge>
-      </div>
-      
-      <nav className="flex-1 p-4">
-        {menuItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeScreen === item.id || pathname === item.path;
-          
-          return (
-            <button
-              key={item.id}
-              onClick={() => router.push(item.path)}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-colors ${
-                isActive
-                  ? "bg-white/10 text-white"
-                  : "text-white/70 hover:bg-white/5 hover:text-white"
-              }`}
-            >
-              <Icon className="w-5 h-5" />
-              <span>{item.label}</span>
-            </button>
-          );
-        })}
-      </nav>
+    <ShadcnSidebar className="bg-white border-r border-gray-200">
+      <SidebarHeader className="border-b border-gray-200 p-6">
+        <Link href="/audits" className="block">
+          <Image
+            src="/Traficom_logo.png"
+            alt="Traficom"
+            width={160}
+            height={48}
+            className="mb-3"
+            priority
+          />
+          <p className="text-sm text-gray-600 mb-2">Part-145 Audit Copilot</p>
+          <Badge
+            variant="secondary"
+            className="bg-primary/10 text-primary border-0 w-fit"
+          >
+            Beta
+          </Badge>
+        </Link>
+      </SidebarHeader>
 
-      <div className="p-4 border-t border-white/10">
-        <Button
-          onClick={handleSignOut}
-          variant="ghost"
-          className="w-full justify-start text-white/70 hover:text-white hover:bg-white/5"
-        >
-          <LogOut className="w-5 h-5 mr-3" />
-          Sign Out
-        </Button>
-      </div>
-    </div>
+      <SidebarContent>
+        {menuGroups.map((group) => (
+          <SidebarGroup key={group.title}>
+            <SidebarGroupLabel className="text-gray-500">
+              {group.title}
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = pathname === item.path;
+
+                  return (
+                    <SidebarMenuItem key={item.id}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={isActive}
+                        className={
+                          isActive
+                            ? "bg-primary/10 text-primary hover:bg-primary/10"
+                            : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                        }
+                      >
+                        <Link href={item.path}>
+                          <Icon className="w-4 h-4" />
+                          <span>{item.label}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                })}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
+      </SidebarContent>
+
+      <SidebarFooter className="border-t border-gray-200 p-4">
+        <NavUser />
+      </SidebarFooter>
+    </ShadcnSidebar>
   );
 }

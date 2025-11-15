@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "./ui/card";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
@@ -25,7 +31,7 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisProgress, setAnalysisProgress] = useState(0);
-  
+
   const [formData, setFormData] = useState({
     organisation: "",
     title: "",
@@ -52,21 +58,24 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
     ];
 
     steps.forEach((stepData, index) => {
-      setTimeout(() => {
-        setAnalysisProgress(stepData.progress);
-        if (stepData.progress === 100) {
-          setTimeout(() => {
-            setIsAnalyzing(false);
-            onComplete("AUD-2024-004");
-          }, 500);
-        }
-      }, steps.slice(0, index).reduce((acc, s) => acc + s.delay, stepData.delay));
+      setTimeout(
+        () => {
+          setAnalysisProgress(stepData.progress);
+          if (stepData.progress === 100) {
+            setTimeout(() => {
+              setIsAnalyzing(false);
+              onComplete("AUD-2024-004");
+            }, 500);
+          }
+        },
+        steps.slice(0, index).reduce((acc, s) => acc + s.delay, stepData.delay)
+      );
     });
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] p-8 flex items-center justify-center">
-      <Card className="w-full max-w-2xl rounded-3xl">
+    <>
+      <Card className="border-0 shadow-none">
         <CardHeader>
           <CardTitle>
             {step === 1 ? "Create new audit" : "Upload MOE manual"}
@@ -92,9 +101,15 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
                     <SelectValue placeholder="Select organisation" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="nordic-aviation">Nordic Aviation Services Oy</SelectItem>
-                    <SelectItem value="helsinki-aircraft">Helsinki Aircraft Maintenance</SelectItem>
-                    <SelectItem value="finnair-technical">Finnair Technical Services</SelectItem>
+                    <SelectItem value="nordic-aviation">
+                      Nordic Aviation Services Oy
+                    </SelectItem>
+                    <SelectItem value="helsinki-aircraft">
+                      Helsinki Aircraft Maintenance
+                    </SelectItem>
+                    <SelectItem value="finnair-technical">
+                      Finnair Technical Services
+                    </SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -105,7 +120,9 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
                   id="title"
                   placeholder="e.g., Annual Part-145 Compliance Audit"
                   value={formData.title}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, title: e.target.value })
+                  }
                 />
               </div>
 
@@ -121,9 +138,15 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
                     <SelectValue placeholder="Select regulation" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="part-145-2024">Part-145 (2024)</SelectItem>
-                    <SelectItem value="part-145-2023">Part-145 (2023)</SelectItem>
-                    <SelectItem value="part-145-2022">Part-145 (2022)</SelectItem>
+                    <SelectItem value="part-145-2024">
+                      Part-145 (2024)
+                    </SelectItem>
+                    <SelectItem value="part-145-2023">
+                      Part-145 (2023)
+                    </SelectItem>
+                    <SelectItem value="part-145-2022">
+                      Part-145 (2022)
+                    </SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -134,7 +157,11 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
                 </Button>
                 <Button
                   onClick={() => setStep(2)}
-                  disabled={!formData.organisation || !formData.title || !formData.regulation}
+                  disabled={
+                    !formData.organisation ||
+                    !formData.title ||
+                    !formData.regulation
+                  }
                   className="bg-[#0F172A] hover:bg-[#1E293B]"
                 >
                   Next
@@ -147,7 +174,9 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
                 <Label>MOE Manual (PDF)</Label>
                 <div
                   className="border-2 border-dashed rounded-xl p-12 text-center hover:border-primary/50 transition-colors cursor-pointer"
-                  onClick={() => document.getElementById("file-upload")?.click()}
+                  onClick={() =>
+                    document.getElementById("file-upload")?.click()
+                  }
                 >
                   {uploadedFile ? (
                     <div className="space-y-2">
@@ -163,7 +192,9 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
                       <p className="text-muted-foreground">
                         Drag and drop your MOE manual here, or click to browse
                       </p>
-                      <p className="text-sm text-muted-foreground">PDF files only</p>
+                      <p className="text-sm text-muted-foreground">
+                        PDF files only
+                      </p>
                     </div>
                   )}
                   <input
@@ -172,6 +203,7 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
                     accept=".pdf"
                     className="hidden"
                     onChange={handleFileUpload}
+                    aria-label="Upload PDF file"
                   />
                 </div>
               </div>
@@ -195,7 +227,10 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
                       id="baseline"
                       checked={formData.useBaseline}
                       onCheckedChange={(checked) =>
-                        setFormData({ ...formData, useBaseline: checked === true })
+                        setFormData({
+                          ...formData,
+                          useBaseline: checked === true,
+                        })
                       }
                     />
                     <Label htmlFor="baseline" className="cursor-pointer">
@@ -272,6 +307,6 @@ export function NewAuditWizard({ onBack, onComplete }: NewAuditWizardProps) {
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   );
 }

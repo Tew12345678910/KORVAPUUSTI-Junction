@@ -35,7 +35,9 @@ export function OverviewTab() {
       <div className="grid grid-cols-3 gap-6">
         <Card className="rounded-2xl">
           <CardContent className="pt-6">
-            <div className="text-sm text-muted-foreground mb-2">MOE Coverage</div>
+            <div className="text-sm text-muted-foreground mb-2">
+              MOE Coverage
+            </div>
             <div className="text-3xl">78%</div>
             <div className="text-sm text-green-600 mt-1">Above average</div>
           </CardContent>
@@ -43,7 +45,9 @@ export function OverviewTab() {
 
         <Card className="rounded-2xl">
           <CardContent className="pt-6">
-            <div className="text-sm text-muted-foreground mb-2">Non-Conformities</div>
+            <div className="text-sm text-muted-foreground mb-2">
+              Non-Conformities
+            </div>
             <div className="text-3xl">12</div>
             <div className="text-sm text-red-600 mt-1">Require attention</div>
           </CardContent>
@@ -51,9 +55,13 @@ export function OverviewTab() {
 
         <Card className="rounded-2xl">
           <CardContent className="pt-6">
-            <div className="text-sm text-muted-foreground mb-2">AI Confidence Level</div>
+            <div className="text-sm text-muted-foreground mb-2">
+              AI Confidence Level
+            </div>
             <div className="text-3xl">82%</div>
-            <div className="text-sm text-muted-foreground mt-1">High confidence</div>
+            <div className="text-sm text-muted-foreground mt-1">
+              High confidence
+            </div>
           </CardContent>
         </Card>
       </div>
@@ -64,7 +72,27 @@ export function OverviewTab() {
             <CardTitle>Coverage Analysis</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="h-64">
+            <ChartContainer
+              config={{
+                compliant: {
+                  label: "Compliant",
+                  color: "#86efac",
+                },
+                partial: {
+                  label: "Partial",
+                  color: "#fde047",
+                },
+                missing: {
+                  label: "Missing",
+                  color: "#fca5a5",
+                },
+                inconclusive: {
+                  label: "Inconclusive",
+                  color: "#d1d5db",
+                },
+              }}
+              className="h-64"
+            >
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
@@ -83,7 +111,7 @@ export function OverviewTab() {
                   <ChartTooltip content={<ChartTooltipContent />} />
                 </PieChart>
               </ResponsiveContainer>
-            </div>
+            </ChartContainer>
             <div className="grid grid-cols-2 gap-4 mt-4">
               {coverageData.map((item) => (
                 <div key={item.name} className="flex items-center gap-2">
@@ -91,7 +119,9 @@ export function OverviewTab() {
                     className="w-3 h-3 rounded-full"
                     style={{ backgroundColor: item.color }}
                   />
-                  <span className="text-sm">{item.name}: {item.value}</span>
+                  <span className="text-sm">
+                    {item.name}: {item.value}
+                  </span>
                 </div>
               ))}
             </div>
@@ -107,7 +137,10 @@ export function OverviewTab() {
           </CardHeader>
           <CardContent className="space-y-4">
             {topRisks.map((risk) => (
-              <div key={risk.clause} className="flex items-start justify-between p-4 bg-muted/50 rounded-lg">
+              <div
+                key={risk.clause}
+                className="flex items-start justify-between p-4 bg-muted/50 rounded-lg"
+              >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span>{risk.clause}</span>
