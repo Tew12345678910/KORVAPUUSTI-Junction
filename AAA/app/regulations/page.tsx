@@ -187,17 +187,17 @@ export default function RegulationsPage() {
                   variant="outline"
                   onClick={() => setShowDeleteDialog(true)}
                   className="gap-2"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                    Delete All
-                  </Button>
-                )}
-                <Button
-                  onClick={() => fileInputRef.current?.click()}
-                  disabled={uploading}
-                  className="gap-2"
                 >
-                  {uploading ? (
+                  <Trash2 className="w-4 h-4" />
+                  Delete All
+                </Button>
+              )}
+              <Button
+                onClick={() => fileInputRef.current?.click()}
+                disabled={uploading}
+                className="gap-2"
+              >
+                {uploading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
                     Uploading...
@@ -318,7 +318,10 @@ export default function RegulationsPage() {
               <AlertDialogTitle>Delete All Regulations?</AlertDialogTitle>
               <AlertDialogDescription>
                 This action cannot be undone. This will permanently delete all{" "}
-                {regulationSources.reduce((sum, source) => sum + source.count, 0)}{" "}
+                {regulationSources.reduce(
+                  (sum, source) => sum + source.count,
+                  0
+                )}{" "}
                 regulation(s) from the database.
               </AlertDialogDescription>
             </AlertDialogHeader>

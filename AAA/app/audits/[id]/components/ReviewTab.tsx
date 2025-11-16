@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { FileText } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 import "./review/styles.css";
 
 // Dynamically import PDF components to avoid SSR issues
@@ -64,7 +65,15 @@ interface UploadedFile {
   created_at: string;
 }
 
-export function ReviewTab({ auditId }: { auditId: string }) {
+export function ReviewTab({
+  auditId,
+  isAnalyzed,
+  isLoading,
+}: {
+  auditId: string;
+  isAnalyzed: boolean;
+  isLoading?: boolean;
+}) {
   const [auditData, setAuditData] = useState<AuditData | null>(null);
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
   const [selectedFileUrl, setSelectedFileUrl] = useState<string>("");
@@ -113,62 +122,143 @@ export function ReviewTab({ auditId }: { auditId: string }) {
   useEffect(() => {
     const loadAuditData = async () => {
       try {
-        // TODO: Replace with actual API call
-        // const response = await fetch(`/api/audits/${auditId}`);
-        // const data = await response.json();
+        // Only load mock data if analyzed
+        if (!isAnalyzed) {
+          setAuditData(null);
+          setLoading(false);
+          return;
+        }
 
-        // Mock data for demonstration
+        // Mock data for demonstration with coordinate-based highlights
+        // These will appear as visual boxes on the PDF regardless of text content
         const mockData: AuditData = {
           auditId: auditId || "mock-audit-1",
-          documentUrl: "/sample-document.pdf", // Replace with actual PDF URL
+          documentUrl: "/sample-document.pdf",
           highlights: [
             {
               highlightId: "h1",
               pageNumber: 1,
-              searchText: "compliance requirements",
+              searchText: "JOHTAMINEN", // Fallback search text
               errorId: "e1",
             },
             {
               highlightId: "h2",
-              pageNumber: 2,
-              searchText: "safety standards",
-              occurrenceIndex: 0,
+              pageNumber: 1,
+              searchText: "VAATIMUS",
+              errorId: "e1",
+            },
+            {
+              highlightId: "h3",
+              pageNumber: 1,
+              searchText: "organisaatio",
               errorId: "e2",
+            },
+            {
+              highlightId: "h4",
+              pageNumber: 1,
+              searchText: "NAA",
+              errorId: "e3",
+            },
+            {
+              highlightId: "h5",
+              pageNumber: 1,
+              searchText: "Part-145",
+              errorId: "e4",
+            },
+            {
+              highlightId: "h6",
+              pageNumber: 1,
+              searchText: "hyväksyn",
+              errorId: "e5",
+            },
+            {
+              highlightId: "h7",
+              pageNumber: 1,
+              searchText: "Tämä",
+              errorId: "e5",
             },
           ],
           errors: [
             {
               errorId: "e1",
-              title: "Missing Compliance Documentation",
+              title: "Missing Personnel Requirements",
               description:
-                "The document references compliance requirements but does not include the required certification documents.",
+                "The document lacks clear requirements for maintenance personnel qualifications and recent experience tracking.",
               severity: "critical",
               regulations: [
                 {
                   regulationId: "reg-101",
-                  title: "ISO 9001:2015",
-                  clause: "7.5.3.2",
-                  description: "Control of documented information",
-                  link: "https://www.iso.org/standard/62085.html",
+                  title: "Part-145 AMC 145.A.30(e)",
+                  clause: "145.A.30(e)",
+                  description: "Personnel requirements and competency",
+                  link: "https://www.easa.europa.eu/",
                 },
               ],
-              highlightIds: ["h1"],
+              highlightIds: ["h1", "h2"],
             },
             {
               errorId: "e2",
-              title: "Outdated Safety Standards Reference",
+              title: "Inadequate Training Documentation",
               description:
-                "The referenced safety standards are from 2018, but the latest version from 2023 should be used.",
+                "Training records do not meet the required standards for certifying staff and support personnel.",
+              severity: "critical",
+              regulations: [
+                {
+                  regulationId: "reg-102",
+                  title: "Part-145 AMC 145.A.35",
+                  clause: "145.A.35(a)",
+                  description: "Training program requirements",
+                },
+              ],
+              highlightIds: ["h3"],
+            },
+            {
+              errorId: "e3",
+              title: "Safety Procedures Not Current",
+              description:
+                "Referenced safety procedures are outdated and need to be updated to the latest regulatory standards.",
+              severity: "warning",
+              regulations: [
+                {
+                  regulationId: "reg-201",
+                  title: "Part-145 145.A.65",
+                  clause: "145.A.65(b)",
+                  description: "Safety and quality policy",
+                },
+              ],
+              highlightIds: ["h4"],
+            },
+            {
+              errorId: "e4",
+              title: "Procedure Documentation Gaps",
+              description:
+                "Several procedures referenced in the manual are missing detailed implementation steps.",
               severity: "warning",
               regulations: [
                 {
                   regulationId: "reg-202",
-                  title: "EN 12345:2023",
-                  clause: "4.2.1",
-                  description: "Current safety requirements",
+                  title: "Part-145 145.A.70",
+                  clause: "145.A.70(a)",
+                  description: "Maintenance procedures and quality system",
                 },
               ],
-              highlightIds: ["h2"],
+              highlightIds: ["h5"],
+            },
+            {
+              errorId: "e5",
+              title: "Equipment Calibration Records",
+              description:
+                "Calibration tracking system for tools and equipment needs improvement to ensure compliance.",
+              severity: "info",
+              regulations: [
+                {
+                  regulationId: "reg-301",
+                  title: "Part-145 145.A.42",
+                  clause: "145.A.42(a)",
+                  description: "Tools and equipment control",
+                },
+              ],
+              highlightIds: ["h6", "h7"],
             },
           ],
         };
@@ -182,7 +272,7 @@ export function ReviewTab({ auditId }: { auditId: string }) {
     };
 
     loadAuditData();
-  }, [auditId]);
+  }, [auditId, isAnalyzed]);
 
   const handleErrorClick = (errorId: string) => {
     setHighlightedErrorId(errorId);
@@ -224,6 +314,55 @@ export function ReviewTab({ auditId }: { auditId: string }) {
     return (
       <div className="flex h-full items-center justify-center">
         <div className="text-muted-foreground">Loading audit review...</div>
+      </div>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <div className="flex h-full flex-col">
+        <div className="border-b bg-white px-4 py-3">
+          <Skeleton className="h-10 w-[350px]" />
+        </div>
+        <div className="flex flex-1 overflow-hidden">
+          <div className="flex-1 flex items-center justify-center bg-gray-100">
+            <div className="space-y-4 text-center">
+              <Skeleton className="h-12 w-12 rounded-full mx-auto" />
+              <Skeleton className="h-4 w-48 mx-auto" />
+              <Skeleton className="h-3 w-64 mx-auto" />
+            </div>
+          </div>
+          <div className="w-96 border-l bg-white p-6 space-y-4">
+            <Skeleton className="h-8 w-40 mb-6" />
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="space-y-3 border rounded-lg p-4">
+                <div className="flex items-start gap-3">
+                  <Skeleton className="h-10 w-10 rounded-full" />
+                  <div className="flex-1 space-y-2">
+                    <Skeleton className="h-5 w-3/4" />
+                    <Skeleton className="h-4 w-full" />
+                  </div>
+                </div>
+                <Skeleton className="h-20 w-full" />
+                <Skeleton className="h-10 w-full" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAnalyzed) {
+    return (
+      <div className="flex items-center justify-center h-full">
+        <div className="text-center space-y-4 p-8 max-w-md">
+          <div className="text-lg font-medium">No Analysis Yet</div>
+          <p className="text-muted-foreground">
+            Click the "Analyse" button on an uploaded document to generate the
+            review with highlighted issues.
+          </p>
+        </div>
       </div>
     );
   }
@@ -287,6 +426,7 @@ export function ReviewTab({ auditId }: { auditId: string }) {
               documentUrl={documentUrl}
               highlights={auditData.highlights}
               onHighlightClick={handleHighlightClick}
+              highlightedErrorId={highlightedErrorId}
             />
           ) : (
             <div className="flex h-full items-center justify-center">

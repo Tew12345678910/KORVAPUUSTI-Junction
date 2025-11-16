@@ -52,7 +52,10 @@ export default function AuditsPage() {
         </div>
 
         {/* New Audit Modal */}
-        <Dialog open={isNewAuditModalOpen} onOpenChange={setIsNewAuditModalOpen}>
+        <Dialog
+          open={isNewAuditModalOpen}
+          onOpenChange={setIsNewAuditModalOpen}
+        >
           <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
             <NewAuditWizard
               onBack={() => setIsNewAuditModalOpen(false)}

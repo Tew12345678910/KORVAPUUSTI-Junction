@@ -89,7 +89,7 @@ export function AuditorDashboard({
         const transformedAudits: Audit[] = data.map((audit: any) => ({
           id: audit.id,
           organisation: audit.organization_name || "N/A",
-          regulation: audit.regulation_name || "N/A",
+          regulation: audit.regulation_names?.join(", ") || "N/A",
           status:
             audit.status === "in_progress"
               ? "In Progress"

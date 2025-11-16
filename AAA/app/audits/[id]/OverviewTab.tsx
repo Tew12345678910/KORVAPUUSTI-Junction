@@ -10,6 +10,7 @@ import {
 import { PieChart, Pie, Cell } from "recharts";
 import { createClient } from "@/lib/supabase/client";
 import { useParams } from "next/navigation";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface AuditData {
   id: string;
@@ -26,7 +27,12 @@ interface AuditData {
   ai_confidence_level: number;
 }
 
-export function OverviewTab() {
+interface OverviewTabProps {
+  isAnalyzed: boolean;
+  isLoading?: boolean;
+}
+
+export function OverviewTab({ isAnalyzed, isLoading }: OverviewTabProps) {
   const params = useParams();
   const auditId = params.id as string;
   const [auditData, setAuditData] = useState<AuditData | null>(null);
@@ -70,6 +76,53 @@ export function OverviewTab() {
     return (
       <div className="flex items-center justify-center h-full">
         <div>Audit not found</div>
+      </div>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <div className="p-8 space-y-6">
+        <div className="grid grid-cols-3 gap-6">
+          {[1, 2, 3].map((i) => (
+            <Card key={i} className="rounded-2xl">
+              <CardContent className="pt-6">
+                <Skeleton className="h-4 w-24 mb-2" />
+                <Skeleton className="h-8 w-16 mb-1" />
+                <Skeleton className="h-3 w-20" />
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+        <Card className="rounded-2xl">
+          <CardHeader>
+            <Skeleton className="h-6 w-40" />
+          </CardHeader>
+          <CardContent>
+            <div className="flex justify-center">
+              <Skeleton className="h-64 w-64 rounded-full" />
+            </div>
+            <div className="grid grid-cols-2 gap-4 m-4">
+              {[1, 2, 3, 4].map((i) => (
+                <Skeleton key={i} className="h-4 w-32" />
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  if (!isAnalyzed || auditData.total_clauses === 0) {
+    return (
+      <div className="flex items-center justify-center h-full">
+        <div className="text-center space-y-4 p-8 max-w-md">
+          <div className="text-lg font-medium">No Analysis Yet</div>
+          <p className="text-muted-foreground">
+            Click the "Analyse" button on an uploaded document to generate the
+            audit overview.
+          </p>
+        </div>
       </div>
     );
   }

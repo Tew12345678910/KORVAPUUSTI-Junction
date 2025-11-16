@@ -16,6 +16,12 @@ import { Search } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { DataTable } from "@/components/data-table";
 import { clauseColumns, Clause } from "./clause-columns";
+import { Skeleton } from "@/components/ui/skeleton";
+
+interface ClauseCoverageTabProps {
+  isAnalyzed: boolean;
+  isLoading?: boolean;
+}
 
 const mockClauses: Clause[] = [
   {
@@ -116,8 +122,11 @@ const mockClauses: Clause[] = [
   },
 ];
 
-export function ClauseCoverageTab() {
-  const [selectedClause, setSelectedClause] = useState(mockClauses[0]);
+export function ClauseCoverageTab({
+  isAnalyzed,
+  isLoading,
+}: ClauseCoverageTabProps) {
+  const [selectedClause, setSelectedClause] = useState<Clause>(mockClauses[0]);
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -131,6 +140,47 @@ export function ClauseCoverageTab() {
         return "bg-gray-100 text-gray-800 hover:bg-gray-100";
     }
   };
+
+  if (isLoading) {
+    return (
+      <div className="h-full flex">
+        <div className="flex-1 border-r bg-white flex flex-col">
+          <div className="p-4 border-b space-y-4">
+            <Skeleton className="h-10 w-full" />
+            <div className="flex gap-2">
+              <Skeleton className="h-10 w-[180px]" />
+              <Skeleton className="h-10 w-[180px]" />
+            </div>
+          </div>
+          <div className="flex-1 p-4 space-y-3">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <Skeleton key={i} className="h-16 w-full" />
+            ))}
+          </div>
+        </div>
+        <div className="w-[500px] bg-white p-6 space-y-6">
+          <Skeleton className="h-8 w-40" />
+          <Skeleton className="h-32 w-full" />
+          <Skeleton className="h-32 w-full" />
+          <Skeleton className="h-32 w-full" />
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAnalyzed) {
+    return (
+      <div className="flex items-center justify-center h-full">
+        <div className="text-center space-y-4 p-8 max-w-md">
+          <div className="text-lg font-medium">No Analysis Yet</div>
+          <p className="text-muted-foreground">
+            Click the "Analyse" button on an uploaded document to generate
+            clause coverage data.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="h-full flex">

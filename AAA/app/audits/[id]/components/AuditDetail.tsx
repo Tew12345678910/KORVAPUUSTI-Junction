@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
-import { Download, FileText, X } from "lucide-react";
+import { Download, FileText, X, Sparkles, Loader2 } from "lucide-react";
 import { OverviewTab } from "../OverviewTab";
 import { ClauseCoverageTab } from "./ClauseCoverageTab";
 import { QuestionsTab } from "./QuestionsTab";
@@ -40,6 +40,9 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
   const [auditData, setAuditData] = useState<AuditData | null>(null);
   const [auditFiles, setAuditFiles] = useState<AuditFile[]>([]);
   const [loading, setLoading] = useState(true);
+  const [analyzingFileId, setAnalyzingFileId] = useState<string | null>(null);
+  const [isAnalyzed, setIsAnalyzed] = useState(false);
+  const [isLoadingAnalysis, setIsLoadingAnalysis] = useState(false);
 
   useEffect(() => {
     fetchAuditData();
@@ -104,6 +107,43 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
       fetchAuditFiles();
     } catch (error) {
       console.error("Error:", error);
+    }
+  };
+
+  const handleAnalyzeFile = async (fileId: string) => {
+    setAnalyzingFileId(fileId);
+    setIsLoadingAnalysis(true);
+
+    // Simulate backend processing with delays
+    try {
+      // Step 1: Analyzing document (3 seconds)
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+
+      // Step 2: Generate mock data for overview
+      const supabase = createClient();
+      await supabase
+        .from("audits")
+        .update({
+          total_clauses: 47,
+          compliant_clauses: 28,
+          partial_clauses: 12,
+          missing_clauses: 7,
+          inconclusive_clauses: 0,
+          coverage_percentage: 85,
+          ai_confidence_level: 87,
+        })
+        .eq("id", auditId);
+
+      // Step 3: Processing complete (2 seconds)
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      setIsAnalyzed(true);
+      fetchAuditData();
+    } catch (error) {
+      console.error("Error analyzing file:", error);
+    } finally {
+      setAnalyzingFileId(null);
+      setIsLoadingAnalysis(false);
     }
   };
 
@@ -235,7 +275,7 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
             {auditFiles.map((file) => (
               <Card
                 key={file.id}
-                className="flex-shrink-0 w-64 relative group hover:shadow-md transition-shadow"
+                className="flex-shrink-0 w-80 relative group hover:shadow-md transition-shadow"
               >
                 <button
                   onClick={() => handleDeleteFile(file.id)}
@@ -244,32 +284,55 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
                 >
                   <X className="w-4 h-4 text-red-600" />
                 </button>
-                <a
-                  href={file.file_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block p-4"
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center">
-                      <FileText className="w-5 h-5 text-blue-600" />
+                <div className="p-4">
+                  <a
+                    href={file.file_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block"
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className="flex-shrink-0 w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center">
+                        <FileText className="w-5 h-5 text-blue-600" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p
+                          className="text-sm font-medium truncate"
+                          title={file.file_name}
+                        >
+                          {file.file_name}
+                        </p>
+                        <p className="text-xs text-muted-foreground mt-1">
+                          {formatFileSize(file.file_size)}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          {new Date(file.created_at).toLocaleDateString()}
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <p
-                        className="text-sm font-medium truncate"
-                        title={file.file_name}
-                      >
-                        {file.file_name}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        {formatFileSize(file.file_size)}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {new Date(file.created_at).toLocaleDateString()}
-                      </p>
-                    </div>
+                  </a>
+                  <div className="mt-3 pt-3 border-t">
+                    <Button
+                      onClick={() => handleAnalyzeFile(file.id)}
+                      disabled={analyzingFileId === file.id}
+                      className="w-full"
+                      size="sm"
+                      variant={isAnalyzed ? "outline" : "default"}
+                    >
+                      {analyzingFileId === file.id ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          Analyzing...
+                        </>
+                      ) : (
+                        <>
+                          <Sparkles className="w-4 h-4 mr-2" />
+                          {isAnalyzed ? "Re-analyze" : "Analyse"}
+                        </>
+                      )}
+                    </Button>
                   </div>
-                </a>
+                </div>
               </Card>
             ))}
           </div>
@@ -327,17 +390,30 @@ export function AuditDetail({ auditId }: AuditDetailProps) {
                 </div>
               </div>
             ) : (
-              <OverviewTab />
+              <OverviewTab
+                isAnalyzed={isAnalyzed}
+                isLoading={isLoadingAnalysis}
+              />
             )}
           </TabsContent>
           <TabsContent value="coverage" className="m-0 h-full">
-            <ClauseCoverageTab />
+            <ClauseCoverageTab
+              isAnalyzed={isAnalyzed}
+              isLoading={isLoadingAnalysis}
+            />
           </TabsContent>
           <TabsContent value="questions" className="m-0 h-full">
-            <QuestionsTab />
+            <QuestionsTab
+              isAnalyzed={isAnalyzed}
+              isLoading={isLoadingAnalysis}
+            />
           </TabsContent>
           <TabsContent value="review" className="m-0 h-full">
-            <ReviewTab auditId={auditId} />
+            <ReviewTab
+              auditId={auditId}
+              isAnalyzed={isAnalyzed}
+              isLoading={isLoadingAnalysis}
+            />
           </TabsContent>
         </div>
       </Tabs>
