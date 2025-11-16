@@ -137,43 +137,43 @@ export function ReviewTab({
           highlights: [
             {
               highlightId: "h1",
-              pageNumber: 1,
+              pageNumber: 5,
               searchText: "JOHTAMINEN", // Fallback search text
               errorId: "e1",
             },
             {
               highlightId: "h2",
-              pageNumber: 1,
+              pageNumber: 5,
               searchText: "VAATIMUS",
               errorId: "e1",
             },
             {
               highlightId: "h3",
-              pageNumber: 1,
+              pageNumber: 5,
               searchText: "organisaatio",
               errorId: "e2",
             },
             {
               highlightId: "h4",
-              pageNumber: 1,
+              pageNumber: 5,
               searchText: "NAA",
               errorId: "e3",
             },
             {
               highlightId: "h5",
-              pageNumber: 1,
+              pageNumber: 5,
               searchText: "Part-145",
               errorId: "e4",
             },
             {
               highlightId: "h6",
-              pageNumber: 1,
+              pageNumber: 6,
               searchText: "hyväksyn",
               errorId: "e5",
             },
             {
               highlightId: "h7",
-              pageNumber: 1,
+              pageNumber: 6,
               searchText: "Tämä",
               errorId: "e5",
             },
