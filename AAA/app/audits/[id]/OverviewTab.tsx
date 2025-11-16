@@ -40,7 +40,7 @@ export function OverviewTab({ isAnalyzed, isLoading }: OverviewTabProps) {
 
   useEffect(() => {
     fetchAuditData();
-  }, [auditId]);
+  }, [auditId, isAnalyzed]);
 
   const fetchAuditData = async () => {
     try {

@@ -100,14 +100,19 @@ export default function PDFViewerWithHighlights({
 
         // Get all text content to debug
         const allText = textLayer.textContent || "";
-        console.log(`Page ${pageNumber} text content sample:`, allText.substring(0, 200));
+        console.log(
+          `Page ${pageNumber} text content sample:`,
+          allText.substring(0, 200)
+        );
 
         // Search for text in text layer spans and divs
         const textElements = Array.from(
           textLayer.querySelectorAll("span, div")
         );
-        console.log(`Found ${textElements.length} text elements on page ${pageNumber}`);
-        
+        console.log(
+          `Found ${textElements.length} text elements on page ${pageNumber}`
+        );
+
         const matches: { element: Element; rect: DOMRect }[] = [];
 
         textElements.forEach((element) => {
@@ -196,7 +201,9 @@ export default function PDFViewerWithHighlights({
           (h) => h.pageNumber === pageNumber
         );
 
-        console.log(`Rendering ${pageHighlights.length} highlights on page ${pageNumber}`);
+        console.log(
+          `Rendering ${pageHighlights.length} highlights on page ${pageNumber}`
+        );
 
         return (
           <div

@@ -90,7 +90,7 @@ export function LoginScreen() {
                 priority
               />
             </div>
-            <CardTitle className="text-2xl">Part-145 Audit Copilot</CardTitle>
+            <CardTitle className="text-2xl">AuditMax</CardTitle>
             <CardDescription className="text-base">
               AI-assisted MOE compliance checking
             </CardDescription>

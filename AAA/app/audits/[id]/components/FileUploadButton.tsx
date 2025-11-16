@@ -2,27 +2,12 @@
 
 import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Upload,
-  Loader2,
-  FileText,
-  ChevronDown,
-  ChevronUp,
-  X,
-} from "lucide-react";
+import { Upload, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { Card, CardContent } from "@/components/ui/card";
 
 interface FileUploadButtonProps {
   auditId: string;
   onUploadSuccess?: () => void;
-}
-
-interface UploadedFile {
-  name: string;
-  size: number;
-  type: string;
-  uploadedAt: Date;
 }
 
 export function FileUploadButton({
@@ -30,10 +15,6 @@ export function FileUploadButton({
   onUploadSuccess,
 }: FileUploadButtonProps) {
   const [isUploading, setIsUploading] = useState(false);
-  const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
-  const [expandedFileIndex, setExpandedFileIndex] = useState<number | null>(
-    null
-  );
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileSelect = async (
@@ -83,18 +64,7 @@ export function FileUploadButton({
 
       const data = await response.json();
 
-      // Add file to uploaded files list
-      setUploadedFiles((prev) => [
-        ...prev,
-        {
-          name: file.name,
-          size: file.size,
-          type: file.type,
-          uploadedAt: new Date(),
-        },
-      ]);
-
-      toast.success(`${file.name} has been uploaded successfully.`);
+      toast.success(`File has been uploaded successfully.`);
 
       // Reset file input
       if (fileInputRef.current) {
@@ -113,35 +83,6 @@ export function FileUploadButton({
     } finally {
       setIsUploading(false);
     }
-  };
-
-  const formatFileSize = (bytes: number) => {
-    if (bytes === 0) return "0 Bytes";
-    const k = 1024;
-    const sizes = ["Bytes", "KB", "MB", "GB"];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + " " + sizes[i];
-  };
-
-  const formatDate = (date: Date) => {
-    return new Intl.DateTimeFormat("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).format(date);
-  };
-
-  const removeFile = (index: number) => {
-    setUploadedFiles((prev) => prev.filter((_, i) => i !== index));
-    if (expandedFileIndex === index) {
-      setExpandedFileIndex(null);
-    }
-  };
-
-  const toggleExpand = (index: number) => {
-    setExpandedFileIndex(expandedFileIndex === index ? null : index);
   };
 
   return (
@@ -172,73 +113,6 @@ export function FileUploadButton({
           </>
         )}
       </Button>
-
-      {uploadedFiles.length > 0 && (
-        <div className="space-y-2 mt-3">
-          {uploadedFiles.map((file, index) => (
-            <Card key={index} className="overflow-hidden">
-              <CardContent className="p-3">
-                <div
-                  className="flex items-center justify-between cursor-pointer"
-                  onClick={() => toggleExpand(index)}
-                >
-                  <div className="flex items-center gap-3 flex-1">
-                    <FileText className="w-5 h-5 text-blue-600" />
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate">
-                        {file.name}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {formatFileSize(file.size)}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        removeFile(index);
-                      }}
-                    >
-                      <X className="w-4 h-4" />
-                    </Button>
-                    {expandedFileIndex === index ? (
-                      <ChevronUp className="w-4 h-4 text-muted-foreground" />
-                    ) : (
-                      <ChevronDown className="w-4 h-4 text-muted-foreground" />
-                    )}
-                  </div>
-                </div>
-
-                {expandedFileIndex === index && (
-                  <div className="mt-3 pt-3 border-t space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">File type:</span>
-                      <span className="font-medium">
-                        {file.type.split("/")[1]?.toUpperCase() || "Unknown"}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Uploaded:</span>
-                      <span className="font-medium">
-                        {formatDate(file.uploadedAt)}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Status:</span>
-                      <span className="font-medium text-green-600">
-                        Uploaded
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
